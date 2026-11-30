@@ -1,33 +1,31 @@
 {
   "season": 20262027,
-  "checkedAt": "2026-10-31T03:33:23.913126",
+  "checkedAt": "2026-11-30T04:08:21.282521",
   "mode": "refresh",
   "parquetAvailable": [
     "pbp",
     "roster",
     "shifts"
   ],
-  "completedScheduleGames": 216,
+  "completedScheduleGames": 429,
   "ready": true,
   "officialFallbackGames": [
-    2026020214,
-    2026020215,
-    2026020216
+    2026020428,
+    2026020429
   ],
-  "status": "refreshed",
-  "completedGames": 216,
-  "statesThisSeason": 2702,
-  "episodesThisSeason": 158,
-  "coachAssignments": 216,
-  "dataThrough": "2026-10-30",
-  "updatedAt": "2026-10-31T07:34:24.879126+00:00",
-  "gamesAdded": 3,
-  "previousAcceptedRetained": 213,
+  "status": "validated",
+  "completedGames": 429,
+  "statesThisSeason": 5548,
+  "episodesThisSeason": 331,
+  "coachAssignments": 429,
+  "dataThrough": "2026-11-29",
+  "updatedAt": "2026-11-30T09:08:54.304741+00:00",
+  "gamesAdded": 2,
+  "previousAcceptedRetained": 427,
   "originalBaselineRetained": 184,
-  "coachAssignmentCount": 432,
-  "independentAudit": "independent_audit.json",
-  "browserCheck": "Chromium was unavailable; the full interactive browser checks did not run.",
-  "coachAssignmentMethod": "Dated tenures with bounded official corroboration; not physical bench attendance verification for every game.",
-  "rankingsDataThrough": "2026-10-30",
-  "opponentAdjustmentDataThrough": "2026-10-30"
+  "coachAssignmentCount": 858,
+  "checkedThroughToronto": "2026-11-29",
+  "rankingsDataThrough": "2026-11-29",
+  "opponentAdjustmentDataThrough": "2026-11-29",
+  "browserCheck": "Unavailable: Chromium missing; engine and static checks passed."
 }
