@@ -1,5 +1,9 @@
 # NHL Late Game Lab — working model v2
 
+## Latest verified data: December 1, 2026
+
+Updated 2026-12-02T08:36:48.624567+00:00. 444 completed current-season games; 9 added, all 435 prior games retained, including the original 184-game baseline. Complete official daily and weekly schedules agree. The secondary schedule also agrees at 444 games. New games were verified from official sources. Final scores, play-by-play totals, rosters, shifts, regulation endings and dated coach assignments verified for all 444 games and 888 team-game assignments. Both descriptive rankings and the experimental adjustment share this cutoff and remain separate from prediction odds. No new predictive validation is claimed. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
+
 ## Latest verified data: November 30, 2026
 
 Updated 2026-12-01T08:57:10.835139+00:00. 435 completed current-season games; 6 added, all 429 prior games retained, including the original 184-game baseline. Complete official daily and weekly schedules agree. The secondary schedule also agrees at 435 games. New games were verified from official sources. Final scores, play-by-play totals, rosters, shifts, regulation endings and dated coach assignments verified for all 435 games and 870 team-game assignments. Both descriptive rankings and the experimental adjustment share this cutoff and remain separate from prediction odds. No new predictive validation is claimed. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
