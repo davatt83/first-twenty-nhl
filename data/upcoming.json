@@ -1,97 +1,10 @@
 {
   "source": "NHL official daily score endpoint",
   "timezone": "America/Toronto",
-  "fetchedAt": "2026-12-01T08:59:56.200Z",
-  "date": "2026-12-01",
-  "through": "2026-12-08",
+  "fetchedAt": "2026-12-02T06:32:34.843Z",
+  "date": "2026-12-02",
+  "through": "2026-12-09",
   "days": [
-    {
-      "date": "2026-12-01",
-      "games": [
-        {
-          "id": "2026020436",
-          "date": "2026-12-01",
-          "away": "CGY",
-          "home": "DET",
-          "startUTC": "2026-12-02T00:00:00Z",
-          "status": "FUT",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020438",
-          "date": "2026-12-01",
-          "away": "FLA",
-          "home": "NYI",
-          "startUTC": "2026-12-02T00:00:00Z",
-          "status": "FUT",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020439",
-          "date": "2026-12-01",
-          "away": "VAN",
-          "home": "WSH",
-          "startUTC": "2026-12-02T00:00:00Z",
-          "status": "FUT",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020437",
-          "date": "2026-12-01",
-          "away": "SJS",
-          "home": "NJD",
-          "startUTC": "2026-12-02T00:30:00Z",
-          "status": "FUT",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020440",
-          "date": "2026-12-01",
-          "away": "COL",
-          "home": "BOS",
-          "startUTC": "2026-12-02T01:00:00Z",
-          "status": "FUT",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020441",
-          "date": "2026-12-01",
-          "away": "BUF",
-          "home": "EDM",
-          "startUTC": "2026-12-02T01:00:00Z",
-          "status": "FUT",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020442",
-          "date": "2026-12-01",
-          "away": "DAL",
-          "home": "SEA",
-          "startUTC": "2026-12-02T02:40:00Z",
-          "status": "FUT",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020443",
-          "date": "2026-12-01",
-          "away": "MIN",
-          "home": "ANA",
-          "startUTC": "2026-12-02T03:00:00Z",
-          "status": "FUT",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020444",
-          "date": "2026-12-01",
-          "away": "VGK",
-          "home": "LAK",
-          "startUTC": "2026-12-02T03:00:00Z",
-          "status": "FUT",
-          "scheduleState": "OK"
-        }
-      ],
-      "excluded": []
-    },
     {
       "date": "2026-12-02",
       "games": [
@@ -587,6 +500,39 @@
           "away": "SEA",
           "home": "SJS",
           "startUTC": "2026-12-09T03:00:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        }
+      ],
+      "excluded": []
+    },
+    {
+      "date": "2026-12-09",
+      "games": [
+        {
+          "id": "2026020496",
+          "date": "2026-12-09",
+          "away": "DET",
+          "home": "NJD",
+          "startUTC": "2026-12-10T00:00:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020497",
+          "date": "2026-12-09",
+          "away": "TOR",
+          "home": "DAL",
+          "startUTC": "2026-12-10T00:30:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020498",
+          "date": "2026-12-09",
+          "away": "SJS",
+          "home": "LAK",
+          "startUTC": "2026-12-10T02:30:00Z",
           "status": "FUT",
           "scheduleState": "OK"
         }
