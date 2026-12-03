@@ -6024,18 +6024,59 @@
       "sourceMethods": [
         "gamecenter"
       ]
+    },
+    {
+      "id": "2026-12-02_PIT_STL",
+      "gameId": "2026020446",
+      "date": "2026-12-02",
+      "away": "PIT",
+      "home": "STL",
+      "hp1": 1,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-02_TBL_MTL",
+      "gameId": "2026020445",
+      "date": "2026-12-02",
+      "away": "TBL",
+      "home": "MTL",
+      "hp1": 0,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-02_WPG_UTA",
+      "gameId": "2026020447",
+      "date": "2026-12-02",
+      "away": "WPG",
+      "home": "UTA",
+      "hp1": 2,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "gamecenter"
+      ]
     }
   ],
   "meta": {
-    "checkedAt": "2026-12-02T10:16:31.132Z",
-    "checkedThrough": "2026-12-01",
-    "lastGameDate": "2026-12-01",
-    "verifiedGames": 444,
-    "officialFinalCount": 444,
-    "datesChecked": 64,
-    "daysExpected": 64,
-    "daysComplete": 64,
-    "newOrVerifiedRecords": 0,
+    "checkedAt": "2026-12-03T10:58:37.731Z",
+    "checkedThrough": "2026-12-02",
+    "lastGameDate": "2026-12-02",
+    "verifiedGames": 447,
+    "officialFinalCount": 447,
+    "datesChecked": 65,
+    "daysExpected": 65,
+    "daysComplete": 65,
+    "newOrVerifiedRecords": 3,
     "complete": true,
     "errors": []
   }
