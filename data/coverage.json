@@ -1,14 +1,14 @@
 {
   "meta": {
-    "checkedAt": "2026-12-03T14:36:45.666Z",
-    "checkedThrough": "2026-12-02",
-    "lastGameDate": "2026-12-02",
-    "verifiedGames": 447,
-    "officialFinalCount": 447,
-    "datesChecked": 65,
-    "daysExpected": 65,
-    "daysComplete": 65,
-    "newOrVerifiedRecords": 0,
+    "checkedAt": "2026-12-04T08:48:16.147Z",
+    "checkedThrough": "2026-12-03",
+    "lastGameDate": "2026-12-03",
+    "verifiedGames": 459,
+    "officialFinalCount": 459,
+    "datesChecked": 66,
+    "daysExpected": 66,
+    "daysComplete": 66,
+    "newOrVerifiedRecords": 12,
     "complete": true,
     "errors": []
   },
@@ -466,6 +466,13 @@
       "scheduled": 3,
       "final": 3,
       "verified": 3,
+      "pending": 0
+    },
+    {
+      "date": "2026-12-03",
+      "scheduled": 12,
+      "final": 12,
+      "verified": 12,
       "pending": 0
     }
   ]
