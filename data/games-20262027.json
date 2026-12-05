@@ -6233,18 +6233,74 @@
         "score",
         "gamecenter"
       ]
+    },
+    {
+      "id": "2026-12-04_BUF_VAN",
+      "gameId": "2026020462",
+      "date": "2026-12-04",
+      "away": "BUF",
+      "home": "VAN",
+      "hp1": 3,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-04_CHI_STL",
+      "gameId": "2026020461",
+      "date": "2026-12-04",
+      "away": "CHI",
+      "home": "STL",
+      "hp1": 1,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-04_SEA_ANA",
+      "gameId": "2026020463",
+      "date": "2026-12-04",
+      "away": "SEA",
+      "home": "ANA",
+      "hp1": 3,
+      "ap1": 2,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-04_SJS_NYI",
+      "gameId": "2026020460",
+      "date": "2026-12-04",
+      "away": "SJS",
+      "home": "NYI",
+      "hp1": 1,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
     }
   ],
   "meta": {
-    "checkedAt": "2026-12-04T20:24:25.023Z",
-    "checkedThrough": "2026-12-03",
-    "lastGameDate": "2026-12-03",
-    "verifiedGames": 459,
-    "officialFinalCount": 459,
-    "datesChecked": 66,
-    "daysExpected": 66,
-    "daysComplete": 66,
-    "newOrVerifiedRecords": 0,
+    "checkedAt": "2026-12-05T09:30:57.284Z",
+    "checkedThrough": "2026-12-04",
+    "lastGameDate": "2026-12-04",
+    "verifiedGames": 463,
+    "officialFinalCount": 463,
+    "datesChecked": 67,
+    "daysExpected": 67,
+    "daysComplete": 67,
+    "newOrVerifiedRecords": 4,
     "complete": true,
     "errors": []
   }
