@@ -6460,7 +6460,7 @@
     }
   ],
   "meta": {
-    "checkedAt": "2026-12-06T17:39:25.018Z",
+    "checkedAt": "2026-12-06T19:56:49.464Z",
     "checkedThrough": "2026-12-05",
     "lastGameDate": "2026-12-05",
     "verifiedGames": 475,
@@ -6468,7 +6468,7 @@
     "datesChecked": 68,
     "daysExpected": 68,
     "daysComplete": 68,
-    "newOrVerifiedRecords": 12,
+    "newOrVerifiedRecords": 0,
     "complete": true,
     "errors": []
   }

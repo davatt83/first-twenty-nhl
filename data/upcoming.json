@@ -1,7 +1,7 @@
 {
   "source": "NHL official daily score endpoint",
   "timezone": "America/Toronto",
-  "fetchedAt": "2026-12-06T17:39:25.678Z",
+  "fetchedAt": "2026-12-06T19:56:50.169Z",
   "date": "2026-12-06",
   "through": "2026-12-13",
   "days": [
@@ -14,7 +14,7 @@
           "away": "SJS",
           "home": "PIT",
           "startUTC": "2026-12-06T20:00:00Z",
-          "status": "FUT",
+          "status": "PRE",
           "scheduleState": "OK"
         },
         {
