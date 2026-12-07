@@ -1,5 +1,13 @@
 # NHL Late Game Lab — working model v2
 
+## Latest verified data: December 6, 2026
+
+Updated 2026-12-07T09:32:39.319755+00:00. 481 completed current-season games; 6 added, all 475 prior games retained, including the original 184-game baseline. Complete official daily and weekly schedules agree. The secondary schedule also agrees at 481 games. New games were verified from official sources. Final scores, play-by-play totals, rosters, shifts, regulation endings and dated coach assignments verified for all 481 games and 962 team-game assignments. Both descriptive rankings and the experimental adjustment share this cutoff and remain separate from prediction odds. No new predictive validation is claimed. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
+
+## Latest verified data: December 5, 2026
+
+Updated 2026-12-06T09:13:20.008824+00:00. 475 completed current-season games; 12 added, all 463 prior games retained, including the original 184-game baseline. Complete official daily and weekly schedules agree. The secondary schedule also agrees at 475 games. New games were verified from official sources. Final scores, play-by-play totals, rosters, shifts, regulation endings and dated coach assignments verified for all 475 games and 950 team-game assignments. Both descriptive rankings and the experimental adjustment share this cutoff and remain separate from prediction odds. No new predictive validation is claimed. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
+
 ## Latest verified data: December 4, 2026
 
 Updated 2026-12-05T09:28:22.115309+00:00. 463 completed current-season games; 4 added, all 459 prior games retained, including the original 184-game baseline. Complete official daily and weekly schedules agree. The secondary schedule also agrees at 463 games. New games were verified from official sources. Final scores, play-by-play totals, rosters, shifts, regulation endings and dated coach assignments verified for all 463 games and 926 team-game assignments. Both descriptive rankings and the experimental adjustment share this cutoff and remain separate from prediction odds. No new predictive validation is claimed. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.

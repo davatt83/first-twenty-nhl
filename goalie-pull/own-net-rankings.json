@@ -1,5 +1,5 @@
 {
-  "dataThrough": "2026-12-04",
+  "dataThrough": "2026-12-06",
   "views": {
     "2025": {
       "teams": [
@@ -1654,10 +1654,57 @@
     "2026": {
       "teams": [
         {
+          "team": "NSH",
+          "index": 129.62415799844806,
+          "attack": 0.018933272780918192,
+          "defence": 0.27730830720356237,
+          "gf": 2,
+          "ga": 0,
+          "episodes": 9,
+          "seconds": 728,
+          "gfPer2": 0.32967032967032966,
+          "gaPer2": 0.0,
+          "rawNetPer2": 0.32967032967032966,
+          "secondsPerGA": null,
+          "gfPerEpisode": 0.2222222222222222,
+          "gaPerEpisode": 0.0,
+          "provisional": true,
+          "timing": [
+            {
+              "deficit": 1,
+              "games": 5,
+              "medianPullSeconds": 106.0,
+              "recovered": 2,
+              "recoveryRate": 0.4
+            },
+            {
+              "deficit": 2,
+              "games": 2,
+              "medianPullSeconds": 161.5,
+              "recovered": 0,
+              "recoveryRate": 0.0
+            },
+            {
+              "deficit": 3,
+              "games": 0,
+              "medianPullSeconds": null,
+              "recovered": 0,
+              "recoveryRate": null
+            },
+            {
+              "deficit": 4,
+              "games": 0,
+              "medianPullSeconds": null,
+              "recovered": 0,
+              "recoveryRate": null
+            }
+          ]
+        },
+        {
           "team": "COL",
-          "index": 122.68954844356257,
-          "attack": 0.13123421361754234,
-          "defence": 0.09566127081808339,
+          "index": 122.83000371303434,
+          "attack": 0.13265962642571913,
+          "defence": 0.09564041070462431,
           "gf": 3,
           "ga": 2,
           "episodes": 6,
@@ -1702,27 +1749,27 @@
         },
         {
           "team": "WPG",
-          "index": 122.08831988936006,
-          "attack": 0.07125207812894621,
-          "defence": 0.14963112076465446,
+          "index": 122.55333380354116,
+          "attack": 0.0698899257409129,
+          "defence": 0.1556434122944987,
           "gf": 3,
           "ga": 3,
-          "episodes": 9,
-          "seconds": 791,
-          "gfPer2": 0.45512010113780027,
-          "gaPer2": 0.45512010113780027,
+          "episodes": 10,
+          "seconds": 805,
+          "gfPer2": 0.4472049689440994,
+          "gaPer2": 0.4472049689440994,
           "rawNetPer2": 0.0,
-          "secondsPerGA": 263.6666666666667,
-          "gfPerEpisode": 0.3333333333333333,
-          "gaPerEpisode": 0.3333333333333333,
+          "secondsPerGA": 268.3333333333333,
+          "gfPerEpisode": 0.3,
+          "gaPerEpisode": 0.3,
           "provisional": true,
           "timing": [
             {
               "deficit": 1,
-              "games": 4,
-              "medianPullSeconds": 111.5,
+              "games": 5,
+              "medianPullSeconds": 117.0,
               "recovered": 1,
-              "recoveryRate": 0.25
+              "recoveryRate": 0.2
             },
             {
               "deficit": 2,
@@ -1748,75 +1795,28 @@
           ]
         },
         {
-          "team": "NSH",
-          "index": 121.82001971965303,
-          "attack": -0.024567081369634983,
-          "defence": 0.2427672785661653,
-          "gf": 1,
-          "ga": 0,
-          "episodes": 7,
-          "seconds": 573,
-          "gfPer2": 0.2094240837696335,
-          "gaPer2": 0.0,
-          "rawNetPer2": 0.2094240837696335,
-          "secondsPerGA": null,
-          "gfPerEpisode": 0.14285714285714285,
-          "gaPerEpisode": 0.0,
-          "provisional": true,
-          "timing": [
-            {
-              "deficit": 1,
-              "games": 3,
-              "medianPullSeconds": 106.0,
-              "recovered": 1,
-              "recoveryRate": 0.3333333333333333
-            },
-            {
-              "deficit": 2,
-              "games": 2,
-              "medianPullSeconds": 161.5,
-              "recovered": 0,
-              "recoveryRate": 0.0
-            },
-            {
-              "deficit": 3,
-              "games": 0,
-              "medianPullSeconds": null,
-              "recovered": 0,
-              "recoveryRate": null
-            },
-            {
-              "deficit": 4,
-              "games": 0,
-              "medianPullSeconds": null,
-              "recovered": 0,
-              "recoveryRate": null
-            }
-          ]
-        },
-        {
           "team": "FLA",
-          "index": 120.0747982890997,
-          "attack": 0.12353893298226232,
-          "defence": 0.07720904990873474,
+          "index": 116.26891334679783,
+          "attack": 0.1041192875243757,
+          "defence": 0.05856984594360265,
           "gf": 4,
-          "ga": 4,
-          "episodes": 10,
-          "seconds": 895,
-          "gfPer2": 0.5363128491620112,
-          "gaPer2": 0.5363128491620112,
-          "rawNetPer2": 0.0,
-          "secondsPerGA": 223.75,
-          "gfPerEpisode": 0.4,
-          "gaPerEpisode": 0.4,
+          "ga": 5,
+          "episodes": 11,
+          "seconds": 1021,
+          "gfPer2": 0.4701273261508325,
+          "gaPer2": 0.5876591576885406,
+          "rawNetPer2": -0.11753183153770813,
+          "secondsPerGA": 204.2,
+          "gfPerEpisode": 0.36363636363636365,
+          "gaPerEpisode": 0.45454545454545453,
           "provisional": true,
           "timing": [
             {
               "deficit": 1,
-              "games": 3,
-              "medianPullSeconds": 152.0,
+              "games": 4,
+              "medianPullSeconds": 148.5,
               "recovered": 2,
-              "recoveryRate": 0.6666666666666666
+              "recoveryRate": 0.5
             },
             {
               "deficit": 2,
@@ -1843,19 +1843,19 @@
         },
         {
           "team": "DET",
-          "index": 116.81382492435137,
-          "attack": -0.010632593537806675,
-          "defence": 0.17877084278132035,
+          "index": 115.58638359552705,
+          "attack": -0.01732498047503958,
+          "defence": 0.1731888164303101,
           "gf": 3,
-          "ga": 4,
-          "episodes": 16,
-          "seconds": 1590,
-          "gfPer2": 0.22641509433962265,
-          "gaPer2": 0.3018867924528302,
-          "rawNetPer2": -0.07547169811320754,
-          "secondsPerGA": 397.5,
-          "gfPerEpisode": 0.1875,
-          "gaPerEpisode": 0.25,
+          "ga": 5,
+          "episodes": 17,
+          "seconds": 1714,
+          "gfPer2": 0.2100350058343057,
+          "gaPer2": 0.3500583430571762,
+          "rawNetPer2": -0.14002333722287047,
+          "secondsPerGA": 342.8,
+          "gfPerEpisode": 0.17647058823529413,
+          "gaPerEpisode": 0.29411764705882354,
           "provisional": true,
           "timing": [
             {
@@ -1867,8 +1867,8 @@
             },
             {
               "deficit": 2,
-              "games": 2,
-              "medianPullSeconds": 188.5,
+              "games": 3,
+              "medianPullSeconds": 217.0,
               "recovered": 0,
               "recoveryRate": 0.0
             },
@@ -1878,53 +1878,6 @@
               "medianPullSeconds": null,
               "recovered": 0,
               "recoveryRate": null
-            },
-            {
-              "deficit": 4,
-              "games": 0,
-              "medianPullSeconds": null,
-              "recovered": 0,
-              "recoveryRate": null
-            }
-          ]
-        },
-        {
-          "team": "PIT",
-          "index": 113.83248230500112,
-          "attack": 0.021532291479605965,
-          "defence": 0.1167925315704053,
-          "gf": 4,
-          "ga": 6,
-          "episodes": 17,
-          "seconds": 1586,
-          "gfPer2": 0.3026481715006305,
-          "gaPer2": 0.45397225725094575,
-          "rawNetPer2": -0.15132408575031525,
-          "secondsPerGA": 264.3333333333333,
-          "gfPerEpisode": 0.23529411764705882,
-          "gaPerEpisode": 0.35294117647058826,
-          "provisional": true,
-          "timing": [
-            {
-              "deficit": 1,
-              "games": 8,
-              "medianPullSeconds": 136.0,
-              "recovered": 2,
-              "recoveryRate": 0.25
-            },
-            {
-              "deficit": 2,
-              "games": 4,
-              "medianPullSeconds": 232.0,
-              "recovered": 0,
-              "recoveryRate": 0.0
-            },
-            {
-              "deficit": 3,
-              "games": 1,
-              "medianPullSeconds": 386.0,
-              "recovered": 0,
-              "recoveryRate": 0.0
             },
             {
               "deficit": 4,
@@ -1937,9 +1890,9 @@
         },
         {
           "team": "ANA",
-          "index": 113.55976984755664,
-          "attack": 0.06478030564934205,
-          "defence": 0.07081739282622435,
+          "index": 114.80403819390621,
+          "attack": 0.06750307853521566,
+          "defence": 0.08053730340384647,
           "gf": 4,
           "ga": 5,
           "episodes": 11,
@@ -1984,9 +1937,9 @@
         },
         {
           "team": "DAL",
-          "index": 113.53108227633118,
-          "attack": 0.11412583705219484,
-          "defence": 0.021184985711116936,
+          "index": 114.11512647376874,
+          "attack": 0.11571100874082792,
+          "defence": 0.025440255996859496,
           "gf": 4,
           "ga": 5,
           "episodes": 15,
@@ -2030,10 +1983,57 @@
           ]
         },
         {
+          "team": "MTL",
+          "index": 111.33531217994147,
+          "attack": 0.14396669848050933,
+          "defence": -0.030613576681094608,
+          "gf": 4,
+          "ga": 5,
+          "episodes": 13,
+          "seconds": 727,
+          "gfPer2": 0.6602475928473177,
+          "gaPer2": 0.8253094910591472,
+          "rawNetPer2": -0.16506189821182943,
+          "secondsPerGA": 145.4,
+          "gfPerEpisode": 0.3076923076923077,
+          "gaPerEpisode": 0.38461538461538464,
+          "provisional": true,
+          "timing": [
+            {
+              "deficit": 1,
+              "games": 5,
+              "medianPullSeconds": 112.0,
+              "recovered": 1,
+              "recoveryRate": 0.2
+            },
+            {
+              "deficit": 2,
+              "games": 3,
+              "medianPullSeconds": 194.0,
+              "recovered": 1,
+              "recoveryRate": 0.3333333333333333
+            },
+            {
+              "deficit": 3,
+              "games": 1,
+              "medianPullSeconds": 275.0,
+              "recovered": 0,
+              "recoveryRate": 0.0
+            },
+            {
+              "deficit": 4,
+              "games": 0,
+              "medianPullSeconds": null,
+              "recovered": 0,
+              "recoveryRate": null
+            }
+          ]
+        },
+        {
           "team": "EDM",
-          "index": 109.5310839869054,
-          "attack": 0.0840894271052579,
-          "defence": 0.011221412763796164,
+          "index": 110.53046788817055,
+          "attack": 0.08589492800864054,
+          "defence": 0.019409750873064936,
           "gf": 3,
           "ga": 4,
           "episodes": 11,
@@ -2077,57 +2077,10 @@
           ]
         },
         {
-          "team": "MTL",
-          "index": 109.13031915900767,
-          "attack": 0.16784878497279324,
-          "defence": -0.07654559338271652,
-          "gf": 4,
-          "ga": 5,
-          "episodes": 12,
-          "seconds": 620,
-          "gfPer2": 0.7741935483870968,
-          "gaPer2": 0.967741935483871,
-          "rawNetPer2": -0.1935483870967742,
-          "secondsPerGA": 124.0,
-          "gfPerEpisode": 0.3333333333333333,
-          "gaPerEpisode": 0.4166666666666667,
-          "provisional": true,
-          "timing": [
-            {
-              "deficit": 1,
-              "games": 4,
-              "medianPullSeconds": 112.5,
-              "recovered": 1,
-              "recoveryRate": 0.25
-            },
-            {
-              "deficit": 2,
-              "games": 3,
-              "medianPullSeconds": 194.0,
-              "recovered": 1,
-              "recoveryRate": 0.3333333333333333
-            },
-            {
-              "deficit": 3,
-              "games": 1,
-              "medianPullSeconds": 275.0,
-              "recovered": 0,
-              "recoveryRate": 0.0
-            },
-            {
-              "deficit": 4,
-              "games": 0,
-              "medianPullSeconds": null,
-              "recovered": 0,
-              "recoveryRate": null
-            }
-          ]
-        },
-        {
           "team": "VAN",
-          "index": 108.41101428614394,
-          "attack": 0.042268256150975,
-          "defence": 0.04184188671046431,
+          "index": 108.91991902997415,
+          "attack": 0.04393576758941731,
+          "defence": 0.045263422710324165,
           "gf": 4,
           "ga": 8,
           "episodes": 19,
@@ -2171,10 +2124,57 @@
           ]
         },
         {
+          "team": "PIT",
+          "index": 107.1736334640382,
+          "attack": 0.021301990029532925,
+          "defence": 0.050434344610849086,
+          "gf": 4,
+          "ga": 8,
+          "episodes": 19,
+          "seconds": 1671,
+          "gfPer2": 0.2872531418312388,
+          "gaPer2": 0.5745062836624776,
+          "rawNetPer2": -0.2872531418312388,
+          "secondsPerGA": 208.875,
+          "gfPerEpisode": 0.21052631578947367,
+          "gaPerEpisode": 0.42105263157894735,
+          "provisional": true,
+          "timing": [
+            {
+              "deficit": 1,
+              "games": 9,
+              "medianPullSeconds": 144.0,
+              "recovered": 2,
+              "recoveryRate": 0.2222222222222222
+            },
+            {
+              "deficit": 2,
+              "games": 4,
+              "medianPullSeconds": 232.0,
+              "recovered": 0,
+              "recoveryRate": 0.0
+            },
+            {
+              "deficit": 3,
+              "games": 1,
+              "medianPullSeconds": 386.0,
+              "recovered": 0,
+              "recoveryRate": 0.0
+            },
+            {
+              "deficit": 4,
+              "games": 0,
+              "medianPullSeconds": null,
+              "recovered": 0,
+              "recoveryRate": null
+            }
+          ]
+        },
+        {
           "team": "MIN",
-          "index": 105.49612355355131,
-          "attack": -0.03826808802089888,
-          "defence": 0.09322932355641199,
+          "index": 105.52711201972957,
+          "attack": -0.03837837816273291,
+          "defence": 0.09364949836002866,
           "gf": 0,
           "ga": 0,
           "episodes": 3,
@@ -2219,9 +2219,9 @@
         },
         {
           "team": "CAR",
-          "index": 103.77813599599233,
-          "attack": -0.06565316575973859,
-          "defence": 0.10343452571966186,
+          "index": 104.02607012833097,
+          "attack": -0.06495051709924034,
+          "defence": 0.10521121838255004,
           "gf": 0,
           "ga": 1,
           "episodes": 3,
@@ -2265,104 +2265,10 @@
           ]
         },
         {
-          "team": "CBJ",
-          "index": 101.67512585659506,
-          "attack": -0.13688110952345317,
-          "defence": 0.1536323680894037,
-          "gf": 0,
-          "ga": 5,
-          "episodes": 14,
-          "seconds": 1189,
-          "gfPer2": 0.0,
-          "gaPer2": 0.5046257359125316,
-          "rawNetPer2": -0.5046257359125316,
-          "secondsPerGA": 237.8,
-          "gfPerEpisode": 0.0,
-          "gaPerEpisode": 0.35714285714285715,
-          "provisional": true,
-          "timing": [
-            {
-              "deficit": 1,
-              "games": 6,
-              "medianPullSeconds": 108.5,
-              "recovered": 0,
-              "recoveryRate": 0.0
-            },
-            {
-              "deficit": 2,
-              "games": 3,
-              "medianPullSeconds": 208.0,
-              "recovered": 0,
-              "recoveryRate": 0.0
-            },
-            {
-              "deficit": 3,
-              "games": 2,
-              "medianPullSeconds": 275.0,
-              "recovered": 0,
-              "recoveryRate": 0.0
-            },
-            {
-              "deficit": 4,
-              "games": 0,
-              "medianPullSeconds": null,
-              "recovered": 0,
-              "recoveryRate": null
-            }
-          ]
-        },
-        {
-          "team": "STL",
-          "index": 101.40236149979728,
-          "attack": -0.028550696909455497,
-          "defence": 0.04257431190742827,
-          "gf": 2,
-          "ga": 3,
-          "episodes": 9,
-          "seconds": 780,
-          "gfPer2": 0.3076923076923077,
-          "gaPer2": 0.46153846153846156,
-          "rawNetPer2": -0.15384615384615385,
-          "secondsPerGA": 260.0,
-          "gfPerEpisode": 0.2222222222222222,
-          "gaPerEpisode": 0.3333333333333333,
-          "provisional": true,
-          "timing": [
-            {
-              "deficit": 1,
-              "games": 3,
-              "medianPullSeconds": 110.0,
-              "recovered": 0,
-              "recoveryRate": 0.0
-            },
-            {
-              "deficit": 2,
-              "games": 2,
-              "medianPullSeconds": 292.0,
-              "recovered": 0,
-              "recoveryRate": 0.0
-            },
-            {
-              "deficit": 3,
-              "games": 2,
-              "medianPullSeconds": 498.5,
-              "recovered": 1,
-              "recoveryRate": 0.5
-            },
-            {
-              "deficit": 4,
-              "games": 0,
-              "medianPullSeconds": null,
-              "recovered": 0,
-              "recoveryRate": null
-            }
-          ]
-        },
-        {
           "team": "SEA",
-          "index": 101.38280866905156,
-          "attack": 0.05279142496676398,
-          "defence": -0.038963338276248385,
+          "index": 103.21582871650932,
+          "attack": 0.05585217472545856,
+          "defence": -0.02369388756036534,
           "gf": 2,
           "ga": 3,
           "episodes": 7,
@@ -2406,42 +2312,89 @@
           ]
         },
         {
-          "team": "BUF",
-          "index": 101.0754742689798,
-          "attack": -0.08309019997651691,
-          "defence": 0.09384494266631495,
-          "gf": 0,
-          "ga": 2,
+          "team": "STL",
+          "index": 102.99859044880586,
+          "attack": -0.025912148208006986,
+          "defence": 0.055898052696065535,
+          "gf": 2,
+          "ga": 3,
           "episodes": 9,
-          "seconds": 526,
-          "gfPer2": 0.0,
-          "gaPer2": 0.45627376425855515,
-          "rawNetPer2": -0.45627376425855515,
-          "secondsPerGA": 263.0,
-          "gfPerEpisode": 0.0,
-          "gaPerEpisode": 0.2222222222222222,
+          "seconds": 780,
+          "gfPer2": 0.3076923076923077,
+          "gaPer2": 0.46153846153846156,
+          "rawNetPer2": -0.15384615384615385,
+          "secondsPerGA": 260.0,
+          "gfPerEpisode": 0.2222222222222222,
+          "gaPerEpisode": 0.3333333333333333,
           "provisional": true,
           "timing": [
             {
               "deficit": 1,
-              "games": 2,
-              "medianPullSeconds": 123.5,
+              "games": 3,
+              "medianPullSeconds": 110.0,
               "recovered": 0,
               "recoveryRate": 0.0
             },
             {
               "deficit": 2,
-              "games": 4,
-              "medianPullSeconds": 147.5,
+              "games": 2,
+              "medianPullSeconds": 292.0,
               "recovered": 0,
               "recoveryRate": 0.0
             },
             {
               "deficit": 3,
+              "games": 2,
+              "medianPullSeconds": 498.5,
+              "recovered": 1,
+              "recoveryRate": 0.5
+            },
+            {
+              "deficit": 4,
               "games": 0,
               "medianPullSeconds": null,
               "recovered": 0,
               "recoveryRate": null
+            }
+          ]
+        },
+        {
+          "team": "CBJ",
+          "index": 101.97304870361526,
+          "attack": -0.1359182449211572,
+          "defence": 0.1556487319573098,
+          "gf": 0,
+          "ga": 5,
+          "episodes": 14,
+          "seconds": 1189,
+          "gfPer2": 0.0,
+          "gaPer2": 0.5046257359125316,
+          "rawNetPer2": -0.5046257359125316,
+          "secondsPerGA": 237.8,
+          "gfPerEpisode": 0.0,
+          "gaPerEpisode": 0.35714285714285715,
+          "provisional": true,
+          "timing": [
+            {
+              "deficit": 1,
+              "games": 6,
+              "medianPullSeconds": 108.5,
+              "recovered": 0,
+              "recoveryRate": 0.0
+            },
+            {
+              "deficit": 2,
+              "games": 3,
+              "medianPullSeconds": 208.0,
+              "recovered": 0,
+              "recoveryRate": 0.0
+            },
+            {
+              "deficit": 3,
+              "games": 2,
+              "medianPullSeconds": 275.0,
+              "recovered": 0,
+              "recoveryRate": 0.0
             },
             {
               "deficit": 4,
@@ -2454,9 +2407,9 @@
         },
         {
           "team": "UTA",
-          "index": 98.53966744381088,
-          "attack": 0.06430965232121115,
-          "defence": -0.07891297788310232,
+          "index": 98.95085907217951,
+          "attack": 0.06556087992651782,
+          "defence": -0.07605228920472272,
           "gf": 3,
           "ga": 6,
           "episodes": 13,
@@ -2501,9 +2454,9 @@
         },
         {
           "team": "TOR",
-          "index": 97.07081633548937,
-          "attack": 0.008977430042249258,
-          "defence": -0.03826926668735559,
+          "index": 97.45147467203383,
+          "attack": 0.010584166145604113,
+          "defence": -0.03606941942526584,
           "gf": 2,
           "ga": 5,
           "episodes": 17,
@@ -2548,27 +2501,27 @@
         },
         {
           "team": "PHI",
-          "index": 95.21650729186241,
-          "attack": -0.059649993061252196,
-          "defence": 0.011815065979876287,
+          "index": 96.81926806936708,
+          "attack": -0.06389734551451497,
+          "defence": 0.03209002620818574,
           "gf": 1,
           "ga": 5,
-          "episodes": 12,
-          "seconds": 848,
-          "gfPer2": 0.14150943396226415,
-          "gaPer2": 0.7075471698113207,
-          "rawNetPer2": -0.5660377358490566,
-          "secondsPerGA": 169.6,
-          "gfPerEpisode": 0.08333333333333333,
-          "gaPerEpisode": 0.4166666666666667,
+          "episodes": 13,
+          "seconds": 901,
+          "gfPer2": 0.13318534961154274,
+          "gaPer2": 0.6659267480577137,
+          "rawNetPer2": -0.532741398446171,
+          "secondsPerGA": 180.2,
+          "gfPerEpisode": 0.07692307692307693,
+          "gaPerEpisode": 0.38461538461538464,
           "provisional": true,
           "timing": [
             {
               "deficit": 1,
-              "games": 6,
-              "medianPullSeconds": 109.5,
+              "games": 7,
+              "medianPullSeconds": 105.0,
               "recovered": 1,
-              "recoveryRate": 0.16666666666666666
+              "recoveryRate": 0.14285714285714285
             },
             {
               "deficit": 2,
@@ -2594,42 +2547,42 @@
           ]
         },
         {
-          "team": "BOS",
-          "index": 92.96478964980321,
-          "attack": 0.027830071403090323,
-          "defence": -0.09818217490505825,
-          "gf": 2,
-          "ga": 6,
+          "team": "BUF",
+          "index": 96.48537522577617,
+          "attack": -0.09130121472053966,
+          "defence": 0.05615496697830133,
+          "gf": 0,
+          "ga": 3,
           "episodes": 10,
-          "seconds": 698,
-          "gfPer2": 0.3438395415472779,
-          "gaPer2": 1.0315186246418337,
-          "rawNetPer2": -0.6876790830945558,
-          "secondsPerGA": 116.33333333333333,
-          "gfPerEpisode": 0.2,
-          "gaPerEpisode": 0.6,
+          "seconds": 609,
+          "gfPer2": 0.0,
+          "gaPer2": 0.5911330049261084,
+          "rawNetPer2": -0.5911330049261084,
+          "secondsPerGA": 203.0,
+          "gfPerEpisode": 0.0,
+          "gaPerEpisode": 0.3,
           "provisional": true,
           "timing": [
             {
               "deficit": 1,
-              "games": 5,
-              "medianPullSeconds": 115.0,
-              "recovered": 2,
-              "recoveryRate": 0.4
+              "games": 3,
+              "medianPullSeconds": 95.0,
+              "recovered": 0,
+              "recoveryRate": 0.0
             },
             {
               "deficit": 2,
-              "games": 3,
-              "medianPullSeconds": 219.0,
+              "games": 4,
+              "medianPullSeconds": 147.5,
               "recovered": 0,
               "recoveryRate": 0.0
             },
             {
               "deficit": 3,
-              "games": 1,
-              "medianPullSeconds": 307.0,
+              "games": 0,
+              "medianPullSeconds": null,
               "recovered": 0,
-              "recoveryRate": 0.0
+              "recoveryRate": null
             },
             {
               "deficit": 4,
@@ -2642,9 +2595,9 @@
         },
         {
           "team": "OTT",
-          "index": 92.95723738822697,
-          "attack": 0.02579565896614717,
-          "defence": -0.09622328508387752,
+          "index": 93.97341147092786,
+          "attack": 0.02775670248169003,
+          "defence": -0.08802258777241145,
           "gf": 2,
           "ga": 6,
           "episodes": 12,
@@ -2688,10 +2641,104 @@
           ]
         },
         {
+          "team": "BOS",
+          "index": 93.65660438020203,
+          "attack": 0.029378466661312164,
+          "defence": -0.09281242285929198,
+          "gf": 2,
+          "ga": 6,
+          "episodes": 10,
+          "seconds": 698,
+          "gfPer2": 0.3438395415472779,
+          "gaPer2": 1.0315186246418337,
+          "rawNetPer2": -0.6876790830945558,
+          "secondsPerGA": 116.33333333333333,
+          "gfPerEpisode": 0.2,
+          "gaPerEpisode": 0.6,
+          "provisional": true,
+          "timing": [
+            {
+              "deficit": 1,
+              "games": 5,
+              "medianPullSeconds": 115.0,
+              "recovered": 2,
+              "recoveryRate": 0.4
+            },
+            {
+              "deficit": 2,
+              "games": 3,
+              "medianPullSeconds": 219.0,
+              "recovered": 0,
+              "recoveryRate": 0.0
+            },
+            {
+              "deficit": 3,
+              "games": 1,
+              "medianPullSeconds": 307.0,
+              "recovered": 0,
+              "recoveryRate": 0.0
+            },
+            {
+              "deficit": 4,
+              "games": 0,
+              "medianPullSeconds": null,
+              "recovered": 0,
+              "recoveryRate": null
+            }
+          ]
+        },
+        {
+          "team": "WSH",
+          "index": 88.71192003731679,
+          "attack": -0.08258608497927353,
+          "defence": -0.030294714647558556,
+          "gf": 1,
+          "ga": 8,
+          "episodes": 17,
+          "seconds": 1097,
+          "gfPer2": 0.10938924339106655,
+          "gaPer2": 0.8751139471285324,
+          "rawNetPer2": -0.7657247037374658,
+          "secondsPerGA": 137.125,
+          "gfPerEpisode": 0.058823529411764705,
+          "gaPerEpisode": 0.47058823529411764,
+          "provisional": true,
+          "timing": [
+            {
+              "deficit": 1,
+              "games": 4,
+              "medianPullSeconds": 116.0,
+              "recovered": 0,
+              "recoveryRate": 0.0
+            },
+            {
+              "deficit": 2,
+              "games": 8,
+              "medianPullSeconds": 167.0,
+              "recovered": 0,
+              "recoveryRate": 0.0
+            },
+            {
+              "deficit": 3,
+              "games": 0,
+              "medianPullSeconds": null,
+              "recovered": 0,
+              "recoveryRate": null
+            },
+            {
+              "deficit": 4,
+              "games": 0,
+              "medianPullSeconds": null,
+              "recovered": 0,
+              "recoveryRate": null
+            }
+          ]
+        },
+        {
           "team": "VGK",
-          "index": 88.39478315078783,
-          "attack": -0.05367052101292424,
-          "defence": -0.062381647479197506,
+          "index": 88.31575966627585,
+          "attack": -0.05267327969663923,
+          "defence": -0.06416912364060218,
           "gf": 0,
           "ga": 3,
           "episodes": 4,
@@ -2736,9 +2783,9 @@
         },
         {
           "team": "LAK",
-          "index": 87.7632555668488,
-          "attack": 0.01097848084080525,
-          "defence": -0.13334592517231728,
+          "index": 88.19432770620264,
+          "attack": 0.012692681881795868,
+          "defence": -0.13074940481976943,
           "gf": 2,
           "ga": 7,
           "episodes": 13,
@@ -2782,57 +2829,10 @@
           ]
         },
         {
-          "team": "WSH",
-          "index": 87.60720358672638,
-          "attack": -0.08392760650213249,
-          "defence": -0.04000035763060363,
-          "gf": 1,
-          "ga": 8,
-          "episodes": 17,
-          "seconds": 1097,
-          "gfPer2": 0.10938924339106655,
-          "gaPer2": 0.8751139471285324,
-          "rawNetPer2": -0.7657247037374658,
-          "secondsPerGA": 137.125,
-          "gfPerEpisode": 0.058823529411764705,
-          "gaPerEpisode": 0.47058823529411764,
-          "provisional": true,
-          "timing": [
-            {
-              "deficit": 1,
-              "games": 4,
-              "medianPullSeconds": 116.0,
-              "recovered": 0,
-              "recoveryRate": 0.0
-            },
-            {
-              "deficit": 2,
-              "games": 8,
-              "medianPullSeconds": 167.0,
-              "recovered": 0,
-              "recoveryRate": 0.0
-            },
-            {
-              "deficit": 3,
-              "games": 0,
-              "medianPullSeconds": null,
-              "recovered": 0,
-              "recoveryRate": null
-            },
-            {
-              "deficit": 4,
-              "games": 0,
-              "medianPullSeconds": null,
-              "recovered": 0,
-              "recoveryRate": null
-            }
-          ]
-        },
-        {
           "team": "NJD",
-          "index": 84.37207122288382,
-          "attack": -0.043462576353521985,
-          "defence": -0.11281671141763984,
+          "index": 84.25067571124845,
+          "attack": -0.042790944950035735,
+          "defence": -0.1147022979374798,
           "gf": 0,
           "ga": 3,
           "episodes": 4,
@@ -2876,57 +2876,10 @@
           ]
         },
         {
-          "team": "CHI",
-          "index": 83.92444647383779,
-          "attack": -0.040354793274031985,
-          "defence": -0.1204007419875901,
-          "gf": 1,
-          "ga": 7,
-          "episodes": 13,
-          "seconds": 708,
-          "gfPer2": 0.1694915254237288,
-          "gaPer2": 1.1864406779661016,
-          "rawNetPer2": -1.0169491525423728,
-          "secondsPerGA": 101.14285714285714,
-          "gfPerEpisode": 0.07692307692307693,
-          "gaPerEpisode": 0.5384615384615384,
-          "provisional": true,
-          "timing": [
-            {
-              "deficit": 1,
-              "games": 4,
-              "medianPullSeconds": 119.5,
-              "recovered": 0,
-              "recoveryRate": 0.0
-            },
-            {
-              "deficit": 2,
-              "games": 5,
-              "medianPullSeconds": 190.0,
-              "recovered": 0,
-              "recoveryRate": 0.0
-            },
-            {
-              "deficit": 3,
-              "games": 2,
-              "medianPullSeconds": 272.0,
-              "recovered": 0,
-              "recoveryRate": 0.0
-            },
-            {
-              "deficit": 4,
-              "games": 0,
-              "medianPullSeconds": null,
-              "recovered": 0,
-              "recoveryRate": null
-            }
-          ]
-        },
-        {
           "team": "CGY",
-          "index": 81.41883452383064,
-          "attack": -0.1118334434560851,
-          "defence": -0.07397821130560849,
+          "index": 82.30935254817027,
+          "attack": -0.11046373522034342,
+          "defence": -0.066442739297954,
           "gf": 0,
           "ga": 6,
           "episodes": 10,
@@ -2970,10 +2923,57 @@
           ]
         },
         {
+          "team": "CHI",
+          "index": 79.90594493338938,
+          "attack": -0.04753780847244246,
+          "defence": -0.15340274219366368,
+          "gf": 1,
+          "ga": 8,
+          "episodes": 14,
+          "seconds": 781,
+          "gfPer2": 0.15364916773367476,
+          "gaPer2": 1.229193341869398,
+          "rawNetPer2": -1.0755441741357235,
+          "secondsPerGA": 97.625,
+          "gfPerEpisode": 0.07142857142857142,
+          "gaPerEpisode": 0.5714285714285714,
+          "provisional": true,
+          "timing": [
+            {
+              "deficit": 1,
+              "games": 5,
+              "medianPullSeconds": 128.0,
+              "recovered": 0,
+              "recoveryRate": 0.0
+            },
+            {
+              "deficit": 2,
+              "games": 5,
+              "medianPullSeconds": 190.0,
+              "recovered": 0,
+              "recoveryRate": 0.0
+            },
+            {
+              "deficit": 3,
+              "games": 2,
+              "medianPullSeconds": 272.0,
+              "recovered": 0,
+              "recoveryRate": 0.0
+            },
+            {
+              "deficit": 4,
+              "games": 0,
+              "medianPullSeconds": null,
+              "recovered": 0,
+              "recoveryRate": null
+            }
+          ]
+        },
+        {
           "team": "NYI",
-          "index": 77.21849246192899,
-          "attack": -0.014332895377025869,
-          "defence": -0.21348218000368424,
+          "index": 77.79856409504137,
+          "attack": -0.01273047139733932,
+          "defence": -0.20928388765224692,
           "gf": 1,
           "ga": 6,
           "episodes": 10,
@@ -3018,9 +3018,9 @@
         },
         {
           "team": "NYR",
-          "index": 76.06772260537248,
-          "attack": -0.02731199659242863,
-          "defence": -0.21201077735384655,
+          "index": 76.67399712263972,
+          "attack": -0.025936306402535927,
+          "defence": -0.20732372237106694,
           "gf": 1,
           "ga": 7,
           "episodes": 9,
@@ -3064,57 +3064,10 @@
           ]
         },
         {
-          "team": "TBL",
-          "index": 75.38672900981261,
-          "attack": -0.08171383970360194,
-          "defence": -0.16441887019827195,
-          "gf": 0,
-          "ga": 5,
-          "episodes": 6,
-          "seconds": 405,
-          "gfPer2": 0.0,
-          "gaPer2": 1.4814814814814814,
-          "rawNetPer2": -1.4814814814814814,
-          "secondsPerGA": 81.0,
-          "gfPerEpisode": 0.0,
-          "gaPerEpisode": 0.8333333333333334,
-          "provisional": true,
-          "timing": [
-            {
-              "deficit": 1,
-              "games": 2,
-              "medianPullSeconds": 122.0,
-              "recovered": 0,
-              "recoveryRate": 0.0
-            },
-            {
-              "deficit": 2,
-              "games": 1,
-              "medianPullSeconds": 169.0,
-              "recovered": 0,
-              "recoveryRate": 0.0
-            },
-            {
-              "deficit": 3,
-              "games": 1,
-              "medianPullSeconds": 131.0,
-              "recovered": 0,
-              "recoveryRate": 0.0
-            },
-            {
-              "deficit": 4,
-              "games": 0,
-              "medianPullSeconds": null,
-              "recovered": 0,
-              "recoveryRate": null
-            }
-          ]
-        },
-        {
           "team": "SJS",
-          "index": 72.21413212906509,
-          "attack": -0.1231873113942719,
-          "defence": -0.15467136731507708,
+          "index": 72.64267423569272,
+          "attack": -0.12156492184148872,
+          "defence": -0.15200833580158402,
           "gf": 0,
           "ga": 10,
           "episodes": 14,
@@ -3156,36 +3109,83 @@
               "recoveryRate": null
             }
           ]
+        },
+        {
+          "team": "TBL",
+          "index": 68.30731341222477,
+          "attack": -0.09026594292478947,
+          "defence": -0.2266609229529628,
+          "gf": 0,
+          "ga": 6,
+          "episodes": 7,
+          "seconds": 451,
+          "gfPer2": 0.0,
+          "gaPer2": 1.5964523281596452,
+          "rawNetPer2": -1.5964523281596452,
+          "secondsPerGA": 75.16666666666667,
+          "gfPerEpisode": 0.0,
+          "gaPerEpisode": 0.8571428571428571,
+          "provisional": true,
+          "timing": [
+            {
+              "deficit": 1,
+              "games": 2,
+              "medianPullSeconds": 122.0,
+              "recovered": 0,
+              "recoveryRate": 0.0
+            },
+            {
+              "deficit": 2,
+              "games": 1,
+              "medianPullSeconds": 169.0,
+              "recovered": 0,
+              "recoveryRate": 0.0
+            },
+            {
+              "deficit": 3,
+              "games": 2,
+              "medianPullSeconds": 327.0,
+              "recovered": 0,
+              "recoveryRate": 0.0
+            },
+            {
+              "deficit": 4,
+              "games": 0,
+              "medianPullSeconds": null,
+              "recovered": 0,
+              "recoveryRate": null
+            }
+          ]
         }
       ],
       "timingBands": [
         {
           "deficit": 1,
           "band": "0\u201360s",
-          "games": 8,
+          "games": 9,
           "recovered": 1,
-          "rate": 0.125
+          "rate": 0.1111111111111111
         },
         {
           "deficit": 1,
           "band": "61\u2013120s",
-          "games": 71,
+          "games": 74,
           "recovered": 10,
-          "rate": 0.14084507042253522
+          "rate": 0.13513513513513514
         },
         {
           "deficit": 1,
           "band": "121\u2013180s",
-          "games": 55,
-          "recovered": 11,
-          "rate": 0.2
+          "games": 59,
+          "recovered": 12,
+          "rate": 0.2033898305084746
         },
         {
           "deficit": 1,
           "band": "181\u2013300s",
-          "games": 4,
+          "games": 5,
           "recovered": 1,
-          "rate": 0.25
+          "rate": 0.2
         },
         {
           "deficit": 1,
@@ -3218,9 +3218,9 @@
         {
           "deficit": 2,
           "band": "181\u2013300s",
-          "games": 43,
+          "games": 44,
           "recovered": 2,
-          "rate": 0.046511627906976744
+          "rate": 0.045454545454545456
         },
         {
           "deficit": 2,
@@ -3260,9 +3260,9 @@
         {
           "deficit": 3,
           "band": "301\u2013600s",
-          "games": 13,
+          "games": 14,
           "recovered": 1,
-          "rate": 0.07692307692307693
+          "rate": 0.07142857142857142
         },
         {
           "deficit": 4,
@@ -3305,9 +3305,9 @@
       "teams": [
         {
           "team": "EDM",
-          "index": 120.41491079665059,
-          "attack": 0.07018503544585507,
-          "defence": 0.13396407252065076,
+          "index": 120.89271842827736,
+          "attack": 0.07104824938141395,
+          "defence": 0.1378789349013596,
           "gf": 9,
           "ga": 14,
           "episodes": 36,
@@ -3352,9 +3352,9 @@
         },
         {
           "team": "VGK",
-          "index": 120.15623647099322,
-          "attack": 0.011505877202336954,
-          "defence": 0.19005648750759524,
+          "index": 120.12290047711409,
+          "attack": 0.01192656265579452,
+          "defence": 0.18930244211534625,
           "gf": 6,
           "ga": 11,
           "episodes": 31,
@@ -3399,9 +3399,9 @@
         },
         {
           "team": "OTT",
-          "index": 118.67442658826113,
-          "attack": -0.025047422229349997,
-          "defence": 0.2117916881119613,
+          "index": 119.13321605709635,
+          "attack": -0.024162036419797268,
+          "defence": 0.21549419699076075,
           "gf": 6,
           "ga": 13,
           "episodes": 41,
@@ -3446,27 +3446,27 @@
         },
         {
           "team": "MTL",
-          "index": 118.31161775040685,
-          "attack": 0.14465957435362528,
-          "defence": 0.03845660315044323,
+          "index": 119.12950022463312,
+          "attack": 0.13375833871657464,
+          "defence": 0.05753666352975646,
           "gf": 11,
           "ga": 17,
-          "episodes": 45,
-          "seconds": 2687,
-          "gfPer2": 0.4912541868254559,
-          "gaPer2": 0.7592110160029772,
-          "rawNetPer2": -0.2679568291775214,
-          "secondsPerGA": 158.05882352941177,
-          "gfPerEpisode": 0.24444444444444444,
-          "gaPerEpisode": 0.37777777777777777,
+          "episodes": 46,
+          "seconds": 2794,
+          "gfPer2": 0.47244094488188976,
+          "gaPer2": 0.7301360057265569,
+          "rawNetPer2": -0.25769506084466715,
+          "secondsPerGA": 164.35294117647058,
+          "gfPerEpisode": 0.2391304347826087,
+          "gaPerEpisode": 0.3695652173913043,
           "provisional": false,
           "timing": [
             {
               "deficit": 1,
-              "games": 19,
-              "medianPullSeconds": 112.0,
+              "games": 20,
+              "medianPullSeconds": 111.5,
               "recovered": 5,
-              "recoveryRate": 0.2631578947368421
+              "recoveryRate": 0.25
             },
             {
               "deficit": 2,
@@ -3493,9 +3493,9 @@
         },
         {
           "team": "ANA",
-          "index": 115.77182471528873,
-          "attack": 0.11235192394748193,
-          "defence": 0.045366323205405415,
+          "index": 116.36140763628438,
+          "attack": 0.11364208004280543,
+          "defence": 0.04997199632003842,
           "gf": 13,
           "ga": 22,
           "episodes": 50,
@@ -3539,57 +3539,10 @@
           ]
         },
         {
-          "team": "PIT",
-          "index": 115.37160882385972,
-          "attack": 0.07780133651157024,
-          "defence": 0.07591475172702689,
-          "gf": 11,
-          "ga": 18,
-          "episodes": 46,
-          "seconds": 3624,
-          "gfPer2": 0.36423841059602646,
-          "gaPer2": 0.5960264900662252,
-          "rawNetPer2": -0.23178807947019867,
-          "secondsPerGA": 201.33333333333334,
-          "gfPerEpisode": 0.2391304347826087,
-          "gaPerEpisode": 0.391304347826087,
-          "provisional": false,
-          "timing": [
-            {
-              "deficit": 1,
-              "games": 21,
-              "medianPullSeconds": 128.0,
-              "recovered": 6,
-              "recoveryRate": 0.2857142857142857
-            },
-            {
-              "deficit": 2,
-              "games": 7,
-              "medianPullSeconds": 224.0,
-              "recovered": 1,
-              "recoveryRate": 0.14285714285714285
-            },
-            {
-              "deficit": 3,
-              "games": 7,
-              "medianPullSeconds": 319.0,
-              "recovered": 0,
-              "recoveryRate": 0.0
-            },
-            {
-              "deficit": 4,
-              "games": 0,
-              "medianPullSeconds": null,
-              "recovered": 0,
-              "recoveryRate": null
-            }
-          ]
-        },
-        {
           "team": "NYI",
-          "index": 115.26258973895435,
-          "attack": 0.02450396757970791,
-          "defence": 0.12812192980983556,
+          "index": 115.43212497510007,
+          "attack": 0.024972301682418773,
+          "defence": 0.12934894806858194,
           "gf": 11,
           "ga": 20,
           "episodes": 45,
@@ -3634,9 +3587,9 @@
         },
         {
           "team": "DAL",
-          "index": 114.96479244102972,
-          "attack": 0.11280214409381326,
-          "defence": 0.03684578031648397,
+          "index": 115.25368912873382,
+          "attack": 0.11358624716734371,
+          "defence": 0.0389506441199945,
           "gf": 11,
           "ga": 18,
           "episodes": 43,
@@ -3681,27 +3634,27 @@
         },
         {
           "team": "WPG",
-          "index": 114.64935216359294,
-          "attack": 0.003388674994648667,
-          "defence": 0.14310484664128065,
+          "index": 114.8963727656172,
+          "attack": 0.0029642164879454917,
+          "defence": 0.14599951116822646,
           "gf": 7,
           "ga": 16,
-          "episodes": 39,
-          "seconds": 2982,
-          "gfPer2": 0.28169014084507044,
-          "gaPer2": 0.6438631790744467,
-          "rawNetPer2": -0.36217303822937624,
-          "secondsPerGA": 186.375,
-          "gfPerEpisode": 0.1794871794871795,
-          "gaPerEpisode": 0.41025641025641024,
+          "episodes": 40,
+          "seconds": 2996,
+          "gfPer2": 0.2803738317757009,
+          "gaPer2": 0.6408544726301736,
+          "rawNetPer2": -0.3604806408544726,
+          "secondsPerGA": 187.25,
+          "gfPerEpisode": 0.175,
+          "gaPerEpisode": 0.4,
           "provisional": false,
           "timing": [
             {
               "deficit": 1,
-              "games": 22,
-              "medianPullSeconds": 102.5,
+              "games": 23,
+              "medianPullSeconds": 103.0,
               "recovered": 5,
-              "recoveryRate": 0.22727272727272727
+              "recoveryRate": 0.21739130434782608
             },
             {
               "deficit": 2,
@@ -3728,9 +3681,9 @@
         },
         {
           "team": "COL",
-          "index": 113.2700880902526,
-          "attack": 0.13600502313004628,
-          "defence": -0.0033041422275202526,
+          "index": 113.35346807027796,
+          "attack": 0.13685120634496326,
+          "defence": -0.0033165256421837422,
           "gf": 7,
           "ga": 11,
           "episodes": 23,
@@ -3775,9 +3728,9 @@
         },
         {
           "team": "CAR",
-          "index": 112.57721413255585,
-          "attack": 0.06060805965652391,
-          "defence": 0.06516408166903462,
+          "index": 112.6997518495671,
+          "attack": 0.060955333192064656,
+          "defence": 0.06604218530360625,
           "gf": 6,
           "ga": 12,
           "episodes": 26,
@@ -3822,9 +3775,9 @@
         },
         {
           "team": "NJD",
-          "index": 111.7188415193597,
-          "attack": 0.05089755245389004,
-          "defence": 0.06629086273970695,
+          "index": 111.6699715227717,
+          "attack": 0.05116793003173122,
+          "defence": 0.06553178519598576,
           "gf": 7,
           "ga": 14,
           "episodes": 32,
@@ -3868,10 +3821,104 @@
           ]
         },
         {
+          "team": "PIT",
+          "index": 111.45056975755142,
+          "attack": 0.07669233991534359,
+          "defence": 0.03781335766017057,
+          "gf": 11,
+          "ga": 20,
+          "episodes": 48,
+          "seconds": 3709,
+          "gfPer2": 0.35589107576166085,
+          "gaPer2": 0.6470746832030196,
+          "rawNetPer2": -0.29118360744135885,
+          "secondsPerGA": 185.45,
+          "gfPerEpisode": 0.22916666666666666,
+          "gaPerEpisode": 0.4166666666666667,
+          "provisional": false,
+          "timing": [
+            {
+              "deficit": 1,
+              "games": 22,
+              "medianPullSeconds": 135.5,
+              "recovered": 6,
+              "recoveryRate": 0.2727272727272727
+            },
+            {
+              "deficit": 2,
+              "games": 7,
+              "medianPullSeconds": 224.0,
+              "recovered": 1,
+              "recoveryRate": 0.14285714285714285
+            },
+            {
+              "deficit": 3,
+              "games": 7,
+              "medianPullSeconds": 319.0,
+              "recovered": 0,
+              "recoveryRate": 0.0
+            },
+            {
+              "deficit": 4,
+              "games": 0,
+              "medianPullSeconds": null,
+              "recovered": 0,
+              "recoveryRate": null
+            }
+          ]
+        },
+        {
+          "team": "NSH",
+          "index": 110.7247497975145,
+          "attack": -0.024252449327783775,
+          "defence": 0.1314999473029288,
+          "gf": 6,
+          "ga": 15,
+          "episodes": 45,
+          "seconds": 2911,
+          "gfPer2": 0.24733768464445208,
+          "gaPer2": 0.6183442116111302,
+          "rawNetPer2": -0.37100652696667813,
+          "secondsPerGA": 194.06666666666666,
+          "gfPerEpisode": 0.13333333333333333,
+          "gaPerEpisode": 0.3333333333333333,
+          "provisional": false,
+          "timing": [
+            {
+              "deficit": 1,
+              "games": 19,
+              "medianPullSeconds": 122.0,
+              "recovered": 4,
+              "recoveryRate": 0.21052631578947367
+            },
+            {
+              "deficit": 2,
+              "games": 10,
+              "medianPullSeconds": 237.5,
+              "recovered": 0,
+              "recoveryRate": 0.0
+            },
+            {
+              "deficit": 3,
+              "games": 1,
+              "medianPullSeconds": 199.0,
+              "recovered": 0,
+              "recoveryRate": 0.0
+            },
+            {
+              "deficit": 4,
+              "games": 0,
+              "medianPullSeconds": null,
+              "recovered": 0,
+              "recoveryRate": null
+            }
+          ]
+        },
+        {
           "team": "VAN",
-          "index": 108.353097892525,
-          "attack": -0.004188299823176059,
-          "defence": 0.08771927874842607,
+          "index": 108.57602000243537,
+          "attack": -0.0034578582765724558,
+          "defence": 0.0892180583009262,
           "gf": 10,
           "ga": 26,
           "episodes": 56,
@@ -3915,67 +3962,20 @@
           ]
         },
         {
-          "team": "NSH",
-          "index": 106.48659372080867,
-          "attack": -0.04544049655624171,
-          "defence": 0.11030643376432844,
-          "gf": 5,
-          "ga": 15,
-          "episodes": 43,
-          "seconds": 2756,
-          "gfPer2": 0.21770682148040638,
-          "gaPer2": 0.6531204644412192,
-          "rawNetPer2": -0.43541364296081275,
-          "secondsPerGA": 183.73333333333332,
-          "gfPerEpisode": 0.11627906976744186,
-          "gaPerEpisode": 0.3488372093023256,
-          "provisional": false,
-          "timing": [
-            {
-              "deficit": 1,
-              "games": 17,
-              "medianPullSeconds": 122.0,
-              "recovered": 3,
-              "recoveryRate": 0.17647058823529413
-            },
-            {
-              "deficit": 2,
-              "games": 10,
-              "medianPullSeconds": 237.5,
-              "recovered": 0,
-              "recoveryRate": 0.0
-            },
-            {
-              "deficit": 3,
-              "games": 1,
-              "medianPullSeconds": 199.0,
-              "recovered": 0,
-              "recoveryRate": 0.0
-            },
-            {
-              "deficit": 4,
-              "games": 0,
-              "medianPullSeconds": null,
-              "recovered": 0,
-              "recoveryRate": null
-            }
-          ]
-        },
-        {
           "team": "DET",
-          "index": 103.72405541844213,
-          "attack": 0.01080232932382769,
-          "defence": 0.02643822486059359,
+          "index": 103.32041231648729,
+          "attack": 0.006223910734997202,
+          "defence": 0.026980212429875684,
           "gf": 8,
-          "ga": 20,
-          "episodes": 44,
-          "seconds": 3516,
-          "gfPer2": 0.27303754266211605,
-          "gaPer2": 0.6825938566552902,
-          "rawNetPer2": -0.40955631399317405,
-          "secondsPerGA": 175.8,
-          "gfPerEpisode": 0.18181818181818182,
-          "gaPerEpisode": 0.45454545454545453,
+          "ga": 21,
+          "episodes": 45,
+          "seconds": 3640,
+          "gfPer2": 0.26373626373626374,
+          "gaPer2": 0.6923076923076923,
+          "rawNetPer2": -0.42857142857142855,
+          "secondsPerGA": 173.33333333333334,
+          "gfPerEpisode": 0.17777777777777778,
+          "gaPerEpisode": 0.4666666666666667,
           "provisional": false,
           "timing": [
             {
@@ -3987,10 +3987,10 @@
             },
             {
               "deficit": 2,
-              "games": 15,
-              "medianPullSeconds": 215.0,
+              "games": 16,
+              "medianPullSeconds": 215.5,
               "recovered": 1,
-              "recoveryRate": 0.06666666666666667
+              "recoveryRate": 0.0625
             },
             {
               "deficit": 3,
@@ -4010,9 +4010,9 @@
         },
         {
           "team": "CBJ",
-          "index": 102.19039406728412,
-          "attack": -0.11327049277819977,
-          "defence": 0.1351744334510409,
+          "index": 102.35711641011176,
+          "attack": -0.11273165849970715,
+          "defence": 0.13630282260082474,
           "gf": 3,
           "ga": 16,
           "episodes": 40,
@@ -4056,57 +4056,10 @@
           ]
         },
         {
-          "team": "FLA",
-          "index": 101.60880939426755,
-          "attack": 0.11505952195093429,
-          "defence": -0.09897142800825882,
-          "gf": 11,
-          "ga": 23,
-          "episodes": 43,
-          "seconds": 3023,
-          "gfPer2": 0.4366523321204102,
-          "gaPer2": 0.9130003307972213,
-          "rawNetPer2": -0.4763479986768111,
-          "secondsPerGA": 131.43478260869566,
-          "gfPerEpisode": 0.2558139534883721,
-          "gaPerEpisode": 0.5348837209302325,
-          "provisional": false,
-          "timing": [
-            {
-              "deficit": 1,
-              "games": 16,
-              "medianPullSeconds": 162.5,
-              "recovered": 4,
-              "recoveryRate": 0.25
-            },
-            {
-              "deficit": 2,
-              "games": 13,
-              "medianPullSeconds": 222.0,
-              "recovered": 1,
-              "recoveryRate": 0.07692307692307693
-            },
-            {
-              "deficit": 3,
-              "games": 1,
-              "medianPullSeconds": 321.0,
-              "recovered": 0,
-              "recoveryRate": 0.0
-            },
-            {
-              "deficit": 4,
-              "games": 0,
-              "medianPullSeconds": null,
-              "recovered": 0,
-              "recoveryRate": null
-            }
-          ]
-        },
-        {
           "team": "STL",
-          "index": 99.43725277108484,
-          "attack": -0.03140816507318589,
-          "defence": 0.025780692784034265,
+          "index": 100.32255622179548,
+          "attack": -0.029944768314399347,
+          "defence": 0.03317033053235408,
           "gf": 5,
           "ga": 14,
           "episodes": 28,
@@ -4150,10 +4103,57 @@
           ]
         },
         {
+          "team": "FLA",
+          "index": 100.20017387895285,
+          "attack": 0.10538772917741877,
+          "defence": -0.10338599038789029,
+          "gf": 11,
+          "ga": 24,
+          "episodes": 44,
+          "seconds": 3149,
+          "gfPer2": 0.41918069228326454,
+          "gaPer2": 0.914576055890759,
+          "rawNetPer2": -0.4953953636074944,
+          "secondsPerGA": 131.20833333333334,
+          "gfPerEpisode": 0.25,
+          "gaPerEpisode": 0.5454545454545454,
+          "provisional": false,
+          "timing": [
+            {
+              "deficit": 1,
+              "games": 17,
+              "medianPullSeconds": 162.0,
+              "recovered": 4,
+              "recoveryRate": 0.23529411764705882
+            },
+            {
+              "deficit": 2,
+              "games": 13,
+              "medianPullSeconds": 222.0,
+              "recovered": 1,
+              "recoveryRate": 0.07692307692307693
+            },
+            {
+              "deficit": 3,
+              "games": 1,
+              "medianPullSeconds": 321.0,
+              "recovered": 0,
+              "recoveryRate": 0.0
+            },
+            {
+              "deficit": 4,
+              "games": 0,
+              "medianPullSeconds": null,
+              "recovered": 0,
+              "recoveryRate": null
+            }
+          ]
+        },
+        {
           "team": "UTA",
-          "index": 96.28693578706974,
-          "attack": -0.08938793711614805,
-          "defence": 0.05225729498684548,
+          "index": 96.48198560082528,
+          "attack": -0.08879441406133999,
+          "defence": 0.05361427006959279,
           "gf": 4,
           "ga": 18,
           "episodes": 45,
@@ -4198,9 +4198,9 @@
         },
         {
           "team": "BOS",
-          "index": 94.84389080259476,
-          "attack": 0.02494860269862734,
-          "defence": -0.07650969467267982,
+          "index": 95.26313229630385,
+          "attack": 0.025886934180142346,
+          "defence": -0.07325561121710378,
           "gf": 5,
           "ga": 15,
           "episodes": 27,
@@ -4245,9 +4245,9 @@
         },
         {
           "team": "LAK",
-          "index": 94.82594167497737,
-          "attack": 0.09531912254528793,
-          "defence": -0.1470597057955142,
+          "index": 95.06996156743165,
+          "attack": 0.09628949180713477,
+          "defence": -0.14558987613281824,
           "gf": 8,
           "ga": 19,
           "episodes": 39,
@@ -4292,27 +4292,27 @@
         },
         {
           "team": "PHI",
-          "index": 93.20976658224161,
-          "attack": -0.0015693504940297084,
-          "defence": -0.0663329836835542,
+          "index": 94.23055930958431,
+          "attack": -0.005096227238187166,
+          "defence": -0.052598179665969746,
           "gf": 5,
           "ga": 16,
-          "episodes": 34,
-          "seconds": 2150,
-          "gfPer2": 0.27906976744186046,
-          "gaPer2": 0.8930232558139535,
-          "rawNetPer2": -0.6139534883720931,
-          "secondsPerGA": 134.375,
-          "gfPerEpisode": 0.14705882352941177,
-          "gaPerEpisode": 0.47058823529411764,
+          "episodes": 35,
+          "seconds": 2203,
+          "gfPer2": 0.2723558783477077,
+          "gaPer2": 0.8715388107126646,
+          "rawNetPer2": -0.5991829323649569,
+          "secondsPerGA": 137.6875,
+          "gfPerEpisode": 0.14285714285714285,
+          "gaPerEpisode": 0.45714285714285713,
           "provisional": false,
           "timing": [
             {
               "deficit": 1,
-              "games": 14,
-              "medianPullSeconds": 114.5,
+              "games": 15,
+              "medianPullSeconds": 114.0,
               "recovered": 3,
-              "recoveryRate": 0.21428571428571427
+              "recoveryRate": 0.2
             },
             {
               "deficit": 2,
@@ -4339,9 +4339,9 @@
         },
         {
           "team": "WSH",
-          "index": 90.2155273382904,
-          "attack": -0.06141379187418768,
-          "defence": -0.03643093474290829,
+          "index": 90.813015844767,
+          "attack": -0.060688226784004706,
+          "defence": -0.03118161476832529,
           "gf": 5,
           "ga": 22,
           "episodes": 48,
@@ -4386,19 +4386,19 @@
         },
         {
           "team": "TBL",
-          "index": 88.09214761177142,
-          "attack": -0.0484768144746485,
-          "defence": -0.0706017094076373,
+          "index": 84.5604744010354,
+          "attack": -0.052979958526076565,
+          "defence": -0.10141529746356935,
           "gf": 4,
-          "ga": 17,
-          "episodes": 31,
-          "seconds": 2229,
-          "gfPer2": 0.21534320323014805,
-          "gaPer2": 0.9152086137281292,
-          "rawNetPer2": -0.6998654104979811,
-          "secondsPerGA": 131.11764705882354,
-          "gfPerEpisode": 0.12903225806451613,
-          "gaPerEpisode": 0.5483870967741935,
+          "ga": 18,
+          "episodes": 32,
+          "seconds": 2275,
+          "gfPer2": 0.210989010989011,
+          "gaPer2": 0.9494505494505494,
+          "rawNetPer2": -0.7384615384615385,
+          "secondsPerGA": 126.38888888888889,
+          "gfPerEpisode": 0.125,
+          "gaPerEpisode": 0.5625,
           "provisional": false,
           "timing": [
             {
@@ -4417,8 +4417,8 @@
             },
             {
               "deficit": 3,
-              "games": 3,
-              "medianPullSeconds": 286.0,
+              "games": 4,
+              "medianPullSeconds": 293.5,
               "recovered": 0,
               "recoveryRate": 0.0
             },
@@ -4433,27 +4433,27 @@
         },
         {
           "team": "CHI",
-          "index": 85.77570024498293,
-          "attack": -0.1320277407643867,
-          "defence": -0.010215256785784065,
+          "index": 83.79773956164016,
+          "attack": -0.13386928191788175,
+          "defence": -0.028153322465716606,
           "gf": 2,
-          "ga": 20,
-          "episodes": 41,
-          "seconds": 2820,
-          "gfPer2": 0.0851063829787234,
-          "gaPer2": 0.851063829787234,
-          "rawNetPer2": -0.7659574468085106,
-          "secondsPerGA": 141.0,
-          "gfPerEpisode": 0.04878048780487805,
-          "gaPerEpisode": 0.4878048780487805,
+          "ga": 21,
+          "episodes": 42,
+          "seconds": 2893,
+          "gfPer2": 0.08295886622882821,
+          "gaPer2": 0.8710680954026961,
+          "rawNetPer2": -0.7881092291738679,
+          "secondsPerGA": 137.76190476190476,
+          "gfPerEpisode": 0.047619047619047616,
+          "gaPerEpisode": 0.5,
           "provisional": false,
           "timing": [
             {
               "deficit": 1,
-              "games": 20,
-              "medianPullSeconds": 99.5,
+              "games": 21,
+              "medianPullSeconds": 106.0,
               "recovered": 1,
-              "recoveryRate": 0.05
+              "recoveryRate": 0.047619047619047616
             },
             {
               "deficit": 2,
@@ -4480,9 +4480,9 @@
         },
         {
           "team": "SEA",
-          "index": 82.54760034284638,
-          "attack": -0.016481511945185778,
-          "defence": -0.15804248462635037,
+          "index": 83.31947075862205,
+          "attack": -0.015192654143490969,
+          "defence": -0.15161263827028854,
           "gf": 6,
           "ga": 24,
           "episodes": 44,
@@ -4527,9 +4527,9 @@
         },
         {
           "team": "MIN",
-          "index": 78.80986262510947,
-          "attack": -0.09807715835818098,
-          "defence": -0.11382421539072428,
+          "index": 78.82651474772838,
+          "attack": -0.09813642443979056,
+          "defence": -0.11359842808292563,
           "gf": 1,
           "ga": 12,
           "episodes": 23,
@@ -4574,9 +4574,9 @@
         },
         {
           "team": "TOR",
-          "index": 77.28633357024562,
-          "attack": -0.08926811031416092,
-          "defence": -0.13786855398338296,
+          "index": 77.44775352282856,
+          "attack": -0.08858676633527618,
+          "defence": -0.13693569843643819,
           "gf": 4,
           "ga": 28,
           "episodes": 52,
@@ -4621,9 +4621,9 @@
         },
         {
           "team": "NYR",
-          "index": 73.63156231417965,
-          "attack": -0.01199685376872213,
-          "defence": -0.25168752308948145,
+          "index": 73.88250700112803,
+          "attack": -0.01142743820826502,
+          "defence": -0.2497474917804547,
           "gf": 7,
           "ga": 31,
           "episodes": 51,
@@ -4668,9 +4668,9 @@
         },
         {
           "team": "SJS",
-          "index": 72.22519009742787,
-          "attack": -0.04113770626001911,
-          "defence": -0.23661039276570217,
+          "index": 72.47100691457646,
+          "attack": -0.04020708443809659,
+          "defence": -0.23508284641613875,
           "gf": 5,
           "ga": 26,
           "episodes": 42,
@@ -4715,9 +4715,9 @@
         },
         {
           "team": "CGY",
-          "index": 67.79753848019466,
-          "attack": -0.16460664876828074,
-          "defence": -0.15741796642977263,
+          "index": 68.24022632558565,
+          "attack": -0.1639257493691423,
+          "defence": -0.15367198737500118,
           "gf": 1,
           "ga": 24,
           "episodes": 41,
@@ -4762,25 +4762,25 @@
         },
         {
           "team": "BUF",
-          "index": 63.88074049241339,
-          "attack": -0.1137682691547505,
-          "defence": -0.2474243259211156,
+          "index": 62.075783307049946,
+          "attack": -0.11802690096448884,
+          "defence": -0.2612152659650117,
           "gf": 1,
-          "ga": 17,
-          "episodes": 30,
-          "seconds": 1607,
-          "gfPer2": 0.07467330429371499,
-          "gaPer2": 1.269446172993155,
-          "rawNetPer2": -1.1947728686994399,
-          "secondsPerGA": 94.52941176470588,
-          "gfPerEpisode": 0.03333333333333333,
-          "gaPerEpisode": 0.5666666666666667,
+          "ga": 18,
+          "episodes": 31,
+          "seconds": 1690,
+          "gfPer2": 0.07100591715976332,
+          "gaPer2": 1.2781065088757397,
+          "rawNetPer2": -1.2071005917159763,
+          "secondsPerGA": 93.88888888888889,
+          "gfPerEpisode": 0.03225806451612903,
+          "gaPerEpisode": 0.5806451612903226,
           "provisional": false,
           "timing": [
             {
               "deficit": 1,
-              "games": 10,
-              "medianPullSeconds": 117.5,
+              "games": 11,
+              "medianPullSeconds": 117.0,
               "recovered": 0,
               "recoveryRate": 0.0
             },
@@ -4812,30 +4812,30 @@
         {
           "deficit": 1,
           "band": "0\u201360s",
-          "games": 34,
+          "games": 35,
           "recovered": 1,
-          "rate": 0.029411764705882353
+          "rate": 0.02857142857142857
         },
         {
           "deficit": 1,
           "band": "61\u2013120s",
-          "games": 251,
+          "games": 254,
           "recovered": 36,
-          "rate": 0.14342629482071714
+          "rate": 0.14173228346456693
         },
         {
           "deficit": 1,
           "band": "121\u2013180s",
-          "games": 213,
-          "recovered": 43,
-          "rate": 0.20187793427230047
+          "games": 217,
+          "recovered": 44,
+          "rate": 0.20276497695852536
         },
         {
           "deficit": 1,
           "band": "181\u2013300s",
-          "games": 23,
+          "games": 24,
           "recovered": 6,
-          "rate": 0.2608695652173913
+          "rate": 0.25
         },
         {
           "deficit": 1,
@@ -4868,9 +4868,9 @@
         {
           "deficit": 2,
           "band": "181\u2013300s",
-          "games": 181,
+          "games": 182,
           "recovered": 6,
-          "rate": 0.03314917127071823
+          "rate": 0.03296703296703297
         },
         {
           "deficit": 2,
@@ -4910,9 +4910,9 @@
         {
           "deficit": 3,
           "band": "301\u2013600s",
-          "games": 39,
+          "games": 40,
           "recovered": 1,
-          "rate": 0.02564102564102564
+          "rate": 0.025
         },
         {
           "deficit": 4,
@@ -4953,6 +4953,6 @@
     }
   },
   "scope": "Final 10 minutes; leading by 1\u20134; screened tactical pulls; exact 5-on-6 only",
-  "timingGames": 955,
+  "timingGames": 966,
   "definition": "Index = 100 + 100 \u00d7 120 \u00d7 (GF \u2212 GA \u2212 expected GF + expected GA) / (seconds + 1200). Expected goals match season, deficit and remaining time."
 }
