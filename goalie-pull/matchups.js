@@ -31,7 +31,7 @@ const refreshButton=document.createElement('button');
 refreshButton.type='button';refreshButton.id='refreshPublishedStats';refreshButton.className='secondary';refreshButton.textContent='Update stats';
 refreshButton.title='Load the latest published model, rankings and schedule. This does not run a new NHL data rebuild.';
 const refreshStatus=document.createElement('span');refreshStatus.id='refreshStatsStatus';refreshStatus.setAttribute('role','status');refreshStatus.setAttribute('aria-live','polite');refreshStatus.style.flexBasis='100%';
-refreshStatus.textContent='Loads the latest published files; new game statistics require the daily data rebuild.';
+refreshStatus.textContent='Reloads published stats and matchups. Model updates are scheduled Tuesdays at 4 a.m. Montreal time. Matchups refresh daily.';
 modelStatus.append(refreshButton,refreshStatus);
 const refreshKey='nhl-published-refresh-v1';
 const liveIds=['trailing','leading','home','deficit','clock','goalie'];
