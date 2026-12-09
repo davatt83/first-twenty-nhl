@@ -6595,18 +6595,158 @@
         "score",
         "gamecenter"
       ]
+    },
+    {
+      "id": "2026-12-08_ANA_OTT",
+      "gameId": "2026020487",
+      "date": "2026-12-08",
+      "away": "ANA",
+      "home": "OTT",
+      "hp1": 1,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-08_BOS_FLA",
+      "gameId": "2026020488",
+      "date": "2026-12-08",
+      "away": "BOS",
+      "home": "FLA",
+      "hp1": 1,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-08_CHI_PIT",
+      "gameId": "2026020489",
+      "date": "2026-12-08",
+      "away": "CHI",
+      "home": "PIT",
+      "hp1": 3,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-08_COL_STL",
+      "gameId": "2026020491",
+      "date": "2026-12-08",
+      "away": "COL",
+      "home": "STL",
+      "hp1": 2,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-08_EDM_MIN",
+      "gameId": "2026020494",
+      "date": "2026-12-08",
+      "away": "EDM",
+      "home": "MIN",
+      "hp1": 1,
+      "ap1": 2,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-08_NSH_CGY",
+      "gameId": "2026020493",
+      "date": "2026-12-08",
+      "away": "NSH",
+      "home": "CGY",
+      "hp1": 3,
+      "ap1": 2,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-08_NYR_CAR",
+      "gameId": "2026020490",
+      "date": "2026-12-08",
+      "away": "NYR",
+      "home": "CAR",
+      "hp1": 2,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-08_PHI_WPG",
+      "gameId": "2026020492",
+      "date": "2026-12-08",
+      "away": "PHI",
+      "home": "WPG",
+      "hp1": 2,
+      "ap1": 2,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-08_SEA_SJS",
+      "gameId": "2026020495",
+      "date": "2026-12-08",
+      "away": "SEA",
+      "home": "SJS",
+      "hp1": 1,
+      "ap1": 3,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-08_VGK_MTL",
+      "gameId": "2026020486",
+      "date": "2026-12-08",
+      "away": "VGK",
+      "home": "MTL",
+      "hp1": 0,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
     }
   ],
   "meta": {
-    "checkedAt": "2026-12-08T23:52:36.064Z",
-    "checkedThrough": "2026-12-07",
-    "lastGameDate": "2026-12-07",
-    "verifiedGames": 485,
-    "officialFinalCount": 485,
-    "datesChecked": 70,
-    "daysExpected": 70,
-    "daysComplete": 70,
-    "newOrVerifiedRecords": 0,
+    "checkedAt": "2026-12-09T23:53:27.342Z",
+    "checkedThrough": "2026-12-08",
+    "lastGameDate": "2026-12-08",
+    "verifiedGames": 495,
+    "officialFinalCount": 495,
+    "datesChecked": 71,
+    "daysExpected": 71,
+    "daysComplete": 71,
+    "newOrVerifiedRecords": 10,
     "complete": true,
     "errors": []
   }

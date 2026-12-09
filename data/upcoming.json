@@ -1,106 +1,10 @@
 {
   "source": "NHL official daily score endpoint",
   "timezone": "America/Toronto",
-  "fetchedAt": "2026-12-08T23:52:36.366Z",
-  "date": "2026-12-08",
-  "through": "2026-12-15",
+  "fetchedAt": "2026-12-09T23:53:27.904Z",
+  "date": "2026-12-09",
+  "through": "2026-12-16",
   "days": [
-    {
-      "date": "2026-12-08",
-      "games": [
-        {
-          "id": "2026020486",
-          "date": "2026-12-08",
-          "away": "VGK",
-          "home": "MTL",
-          "startUTC": "2026-12-09T00:00:00Z",
-          "status": "PRE",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020487",
-          "date": "2026-12-08",
-          "away": "ANA",
-          "home": "OTT",
-          "startUTC": "2026-12-09T00:00:00Z",
-          "status": "PRE",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020488",
-          "date": "2026-12-08",
-          "away": "BOS",
-          "home": "FLA",
-          "startUTC": "2026-12-09T00:00:00Z",
-          "status": "PRE",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020490",
-          "date": "2026-12-08",
-          "away": "NYR",
-          "home": "CAR",
-          "startUTC": "2026-12-09T00:00:00Z",
-          "status": "PRE",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020492",
-          "date": "2026-12-08",
-          "away": "PHI",
-          "home": "WPG",
-          "startUTC": "2026-12-09T00:00:00Z",
-          "status": "PRE",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020489",
-          "date": "2026-12-08",
-          "away": "CHI",
-          "home": "PIT",
-          "startUTC": "2026-12-09T00:30:00Z",
-          "status": "FUT",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020491",
-          "date": "2026-12-08",
-          "away": "COL",
-          "home": "STL",
-          "startUTC": "2026-12-09T01:00:00Z",
-          "status": "FUT",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020493",
-          "date": "2026-12-08",
-          "away": "NSH",
-          "home": "CGY",
-          "startUTC": "2026-12-09T01:00:00Z",
-          "status": "FUT",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020494",
-          "date": "2026-12-08",
-          "away": "EDM",
-          "home": "MIN",
-          "startUTC": "2026-12-09T01:00:00Z",
-          "status": "FUT",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020495",
-          "date": "2026-12-08",
-          "away": "SEA",
-          "home": "SJS",
-          "startUTC": "2026-12-09T03:00:00Z",
-          "status": "FUT",
-          "scheduleState": "OK"
-        }
-      ],
-      "excluded": []
-    },
     {
       "date": "2026-12-09",
       "games": [
@@ -110,7 +14,7 @@
           "away": "DET",
           "home": "NJD",
           "startUTC": "2026-12-10T00:00:00Z",
-          "status": "FUT",
+          "status": "PRE",
           "scheduleState": "OK"
         },
         {
@@ -596,6 +500,48 @@
           "away": "WSH",
           "home": "DAL",
           "startUTC": "2026-12-16T02:30:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        }
+      ],
+      "excluded": []
+    },
+    {
+      "date": "2026-12-16",
+      "games": [
+        {
+          "id": "2026020547",
+          "date": "2026-12-16",
+          "away": "NYR",
+          "home": "PHI",
+          "startUTC": "2026-12-17T00:30:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020548",
+          "date": "2026-12-16",
+          "away": "NYI",
+          "home": "COL",
+          "startUTC": "2026-12-17T02:00:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020549",
+          "date": "2026-12-16",
+          "away": "VAN",
+          "home": "ANA",
+          "startUTC": "2026-12-17T02:00:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020550",
+          "date": "2026-12-16",
+          "away": "SJS",
+          "home": "VGK",
+          "startUTC": "2026-12-17T03:00:00Z",
           "status": "FUT",
           "scheduleState": "OK"
         }
