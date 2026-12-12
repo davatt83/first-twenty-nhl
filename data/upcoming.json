@@ -1,7 +1,7 @@
 {
   "source": "NHL official daily score endpoint",
   "timezone": "America/Toronto",
-  "fetchedAt": "2026-12-11T05:25:06.038Z",
+  "fetchedAt": "2026-12-12T02:09:25.761Z",
   "date": "2026-12-11",
   "through": "2026-12-18",
   "days": [
@@ -14,7 +14,7 @@
           "away": "NYR",
           "home": "DET",
           "startUTC": "2026-12-12T00:00:00Z",
-          "status": "FUT",
+          "status": "LIVE",
           "scheduleState": "OK"
         },
         {
@@ -23,7 +23,7 @@
           "away": "CGY",
           "home": "PHI",
           "startUTC": "2026-12-12T00:00:00Z",
-          "status": "FUT",
+          "status": "LIVE",
           "scheduleState": "OK"
         },
         {
@@ -32,7 +32,7 @@
           "away": "NYI",
           "home": "CAR",
           "startUTC": "2026-12-12T00:00:00Z",
-          "status": "FUT",
+          "status": "LIVE",
           "scheduleState": "OK"
         },
         {
