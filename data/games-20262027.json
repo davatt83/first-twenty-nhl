@@ -6987,18 +6987,198 @@
         "score",
         "gamecenter"
       ]
+    },
+    {
+      "id": "2026-12-12_ANA_BUF",
+      "gameId": "2026020518",
+      "date": "2026-12-12",
+      "away": "ANA",
+      "home": "BUF",
+      "hp1": 1,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-12_EDM_OTT",
+      "gameId": "2026020520",
+      "date": "2026-12-12",
+      "away": "EDM",
+      "home": "OTT",
+      "hp1": 0,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-12_FLA_DET",
+      "gameId": "2026020521",
+      "date": "2026-12-12",
+      "away": "FLA",
+      "home": "DET",
+      "hp1": 1,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-12_MTL_CBJ",
+      "gameId": "2026020515",
+      "date": "2026-12-12",
+      "away": "MTL",
+      "home": "CBJ",
+      "hp1": 1,
+      "ap1": 2,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-12_NJD_BOS",
+      "gameId": "2026020514",
+      "date": "2026-12-12",
+      "away": "NJD",
+      "home": "BOS",
+      "hp1": 1,
+      "ap1": 2,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-12_NSH_SEA",
+      "gameId": "2026020526",
+      "date": "2026-12-12",
+      "away": "NSH",
+      "home": "SEA",
+      "hp1": 2,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-12_PIT_TBL",
+      "gameId": "2026020516",
+      "date": "2026-12-12",
+      "away": "PIT",
+      "home": "TBL",
+      "hp1": 0,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-12_STL_DAL",
+      "gameId": "2026020523",
+      "date": "2026-12-12",
+      "away": "STL",
+      "home": "DAL",
+      "hp1": 2,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-12_UTA_CHI",
+      "gameId": "2026020522",
+      "date": "2026-12-12",
+      "away": "UTA",
+      "home": "CHI",
+      "hp1": 1,
+      "ap1": 2,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-12_VAN_LAK",
+      "gameId": "2026020525",
+      "date": "2026-12-12",
+      "away": "VAN",
+      "home": "LAK",
+      "hp1": 0,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-12_VGK_TOR",
+      "gameId": "2026020519",
+      "date": "2026-12-12",
+      "away": "VGK",
+      "home": "TOR",
+      "hp1": 0,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-12_WPG_MIN",
+      "gameId": "2026020517",
+      "date": "2026-12-12",
+      "away": "WPG",
+      "home": "MIN",
+      "hp1": 2,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-12_WSH_COL",
+      "gameId": "2026020524",
+      "date": "2026-12-12",
+      "away": "WSH",
+      "home": "COL",
+      "hp1": 0,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
     }
   ],
   "meta": {
-    "checkedAt": "2026-12-13T03:59:09.707Z",
-    "checkedThrough": "2026-12-11",
-    "lastGameDate": "2026-12-11",
-    "verifiedGames": 513,
-    "officialFinalCount": 513,
-    "datesChecked": 74,
-    "daysExpected": 74,
-    "daysComplete": 74,
-    "newOrVerifiedRecords": 0,
+    "checkedAt": "2026-12-13T16:30:19.006Z",
+    "checkedThrough": "2026-12-12",
+    "lastGameDate": "2026-12-12",
+    "verifiedGames": 526,
+    "officialFinalCount": 526,
+    "datesChecked": 75,
+    "daysExpected": 75,
+    "daysComplete": 75,
+    "newOrVerifiedRecords": 13,
     "complete": true,
     "errors": []
   }
