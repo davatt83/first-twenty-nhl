@@ -1,5 +1,11 @@
 # First Twenty — embedded NHL 2026–27 records with daily publishing
 
+## Default season selection
+
+Every tab opens with **2026–27**: Daily matchups, Matchup, Team rankings, Validation and Data & methods. Prior-season and combined prediction modes remain explicit choices. Current-only predictions and validation exclude 2025–26 team records and use the existing fixed neutral scoring prior. The Validation tab labels its prediction inputs and always evaluates completed 2026–27 games in date order. Historical research retains its original, explicitly combined inputs.
+
+The defaults live in `model.template.html` and `scripts/engine.js`, so daily rebuilding preserves them. Regression checks verify the initial controls and ensure historical data cannot affect current-only calculations.
+
 **What this package contains:** The original First Twenty browser calculator, all 140 verified completed 2026–27 games through October 19, and an automated official-NHL ingestion/build workflow that can republish the **same** website each morning. No Python, terminal, or scripts on your Mac are required once it is hosted.
 
 ## Verified current-season data — October 20, 2026

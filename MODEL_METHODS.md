@@ -2,6 +2,8 @@
 
 **Market:** NHL first-period combined goals **Over 1.5** in a scheduled regular-season game. Predictions concern the full first period **before puck drop**. They are not live-betting probabilities.
 
+**Loading default:** 2026–27 only on all tabs. Previous-season and combined modes are optional. The Data & methods tab presents current-season coverage first and keeps historical reference data in a collapsed section.
+
 ## 1. Data and venue controls
 
 - 2025–26 has **1,312 reconciled individual first-period game records** (41 games per venue for each team), cross-checked against all venue goals-for and goals-against totals. Actual historical Over 1.5 rates are calculated from those games.
@@ -11,7 +13,7 @@
 
 ## 2. Original reference model — explicitly preserved
 
-For historical venue rates `hGF`, `hGA`, `aGF`, `aGA`:
+For the selected season's venue rates `hGF`, `hGA`, `aGF`, `aGA`:
 
 ```
 original_home_goals = (hGF + aGA)/2
@@ -63,9 +65,9 @@ The app compares the offered sportsbook odds by converting them into decimal odd
 
 ## 6. Walk-forward evidence, not performance marketing
 
-The Validation tab scores every embedded 2026–27 game in chronological game-day order, restricting each forecast to *current-season games played on earlier dates* plus the completed 2025–26 scoring totals. This avoids future-game leakage and same-day contamination.
+The Validation tab scores every embedded 2026–27 game in chronological game-day order. Its default prediction inputs are only *2026–27 games played on earlier dates*, with the existing fixed neutral scoring prior for opening-day and small samples. Previous-season team aggregates and individual game results are excluded in this mode. The selector also offers explicit combined-season or prior-season prediction inputs; every mode continues to evaluate the same 2026–27 games without future-game or same-day leakage. The historical research script explicitly retains combined mode, so its published methodology and earlier results are not changed by this loading default.
 
-**Exploratory through October 19, 2026, 140 games:**
+**Historical combined-input research through October 19, 2026, 140 games:**
 
 | Forecast | Mean Brier score (lower better) |
 |---|---:|
@@ -77,7 +79,7 @@ That earlier ~0.0002 advantage disappeared when the complete 2025–26 observed-
 
 ## 7. Operational safeguards
 
-- Current-season collector fails rather than publishing a newly incomplete day or inconsistent first-period score.
+- Current-season collection defers publication when unfinished games are the sole blocker. Unavailable sources, conflicting scores and other verification failures still fail; incomplete data is never published as complete.
 - Historic backfill accepts complete verified game days into a provisional archive and waits until **all** 1,312 games pass reconciliation before using previous-season actual hit rates.
 - Publishing rebuilds the HTML with games embedded and runs code/fixture tests; the previous hosted version is retained on a failed primary refresh.
 - The website is a public GitHub Pages app; a file downloaded to a laptop does **not** update itself.

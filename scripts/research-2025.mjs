@@ -39,7 +39,8 @@ const teamRows=codes.map(code=>{const gs=history.filter(g=>g.home===code||g.away
 let minimum=1;for(let i=teamRows.length-1;i>=0;i--){minimum=Math.min(minimum,teamRows[i].p*teamRows.length/(i+1));teamRows[i].bh=Math.min(1,minimum)}
 const all=JSON.parse(fs.readFileSync('data/games-20262027.json','utf8'));
 const context={};vm.runInNewContext(fs.readFileSync('scripts/engine.js','utf8')+'\nthis.FT=FirstTwentyEngine;',context);
-const cv=context.FT.walkForward({teams,current:all.games,history});
+// Keep this historical comparison on its original combined-season methodology.
+const cv=context.FT.walkForward({teams,current:all.games,history,mode:'combined'});
 const grouped=new Map();for(const r of cv.outcomes){if(!grouped.has(r.date))grouped.set(r.date,[]);grouped.get(r.date).push(r)}
 const days=[...grouped.keys()];
 let rand=20261021;const random=()=>{rand=(1664525*rand+1013904223)>>>0;return rand/4294967296};

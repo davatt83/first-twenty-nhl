@@ -5,6 +5,27 @@ const html=fs.readFileSync('index.html','utf8');
 const src=html.match(/<script>([\s\S]*?)<\/script>/);
 assert(src,'Generated calculator must include inline script');
 new vm.Script(src[1],{filename:'index.html inline JS'});
+// Every tab must open with the current season, including visible control state.
+const initialState=src[1].match(/let games=[^\n]*busy=false;/);
+assert(initialState,'Initial calculator state is missing');
+const defaults={SEED:[],HISTORY_SEED:[]};
+vm.runInNewContext(initialState[0]+'\nthis.selected={mode,rankMode};',defaults);
+assert.equal(defaults.selected.mode,'current','Matchup must default to 2026–27');
+assert.equal(defaults.selected.rankMode,'current','Rankings must default to 2026–27');
+for(const id of ['boardMode','validationMode']){
+ const select=html.match(new RegExp('<select\\b[^>]*id="'+id+'"[^>]*>([\\s\\S]*?)<\\/select>'));
+ assert(select,'Missing season selector '+id);
+ const selected=[...select[1].matchAll(/<option\b([^>]*)>/g)].filter(m=>/\bselected\b/.test(m[1]));
+ assert.equal(selected.length,1,id+' needs exactly one initial selection');
+ assert.match(selected[0][1],/\bvalue="current"/,id+' must default to 2026–27');
+}
+for(const [id,attribute] of [['seasons','mode'],['rankmodes','rank']]){
+ const segment=html.match(new RegExp('<div\\b[^>]*id="'+id+'"[^>]*>([\\s\\S]*?)<\\/div>'));
+ assert(segment,'Missing season buttons '+id);
+ const active=[...segment[1].matchAll(/<button\b([^>]*)>/g)].filter(m=>/class="[^"]*\bon\b/.test(m[1]));
+ assert.equal(active.length,1,id+' needs one active season');
+ assert.match(active[0][1],new RegExp('data-'+attribute+'="current"'));
+}
 for(const anchor of ['id="v-board"','id="boardRows"','id="boardDate"','id="boardMode"','id="boardSort"','id="boardRefresh"','function boardPredictions(date)','function renderBoard()','function boardLoadDate(force=false)','const SCHEDULE_SEED=']){
  assert(html.includes(anchor),'Missing daily board feature: '+anchor);
 }
@@ -51,3 +72,4 @@ for(const d of schedule.days){
  }
 }
 console.log('PASS: inline browser JS parses, sortable daily board present, official fixtures unique, fair odds and pregame leakage safeguards verified.');
+

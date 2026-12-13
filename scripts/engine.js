@@ -33,7 +33,7 @@ const FirstTwentyEngine = (() => {
     if(mode!=='last')run(current,mode==='combined'?RECENT_WEIGHT:1,mode==='combined');
     return{delta:weightedDeviation/(RESID_SHRINK+n),n};
   }
-  function predict({home,away,mode='combined',teams,current=[],history=[]}){
+  function predict({home,away,mode='current',teams,current=[],history=[]}){
     if(!teams[home]||!teams[away]||home===away)throw Error('Invalid matchup');
     const lg=averages(teams),h=rates(teams,current,home,'home',mode),a=rates(teams,current,away,'away',mode);
     const hgf=h.gf/h.n,hga=h.ga/h.n,agf=a.gf/a.n,aga=a.ga/a.n;
@@ -59,13 +59,13 @@ const FirstTwentyEngine = (() => {
     // an independent holdout supports a stronger departure.
     const hybridP=clip(.70*baselineP+HYBRID_BLEND*aggressiveP);
     const p=baselineP; // Previous-season study does not justify promoting the experimental hybrid.
-    return{p,hybridP,lambda:lambdaBase,lambdaMatchup:lambda,lambdaBase,goalHome,goalAway,baselineP,strengthP,matchupP,aggressiveP,adjustment:HYBRID_BLEND*adjustment,homeEvidence,awayEvidence,historyIncluded:hist.length===1312,hCurrentN:h.curN,aCurrentN:a.curN,h,a};
+    return{p,hybridP,lambda:lambdaBase,lambdaMatchup:lambda,lambdaBase,goalHome,goalAway,baselineP,strengthP,matchupP,aggressiveP,adjustment:HYBRID_BLEND*adjustment,homeEvidence,awayEvidence,historyIncluded:mode!=='current'&&hist.length===1312,hCurrentN:h.curN,aCurrentN:a.curN,h,a};
   }
-  function walkForward({teams,current,history=[]}){
+  function walkForward({teams,current,history=[],mode='current'}){
     const ordered=[...current].sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
     const outcomes=[];let done=[],oldDate='';
     for(const g of ordered){if(g.date!==oldDate){done=ordered.filter(x=>x.date<g.date);oldDate=g.date;}
-      const x=predict({home:g.home,away:g.away,mode:'combined',teams,current:done,history});
+      const x=predict({home:g.home,away:g.away,mode,teams,current:done,history});
       outcomes.push({date:g.date,home:g.home,away:g.away,y:Number(g.hp1+g.ap1>=2),baseline:x.baselineP,matchup:x.matchupP,hybrid:x.hybridP,goals:g.hp1+g.ap1,lambdaBase:x.lambdaBase});
     }
     const metrics={};for(const key of ['baseline','matchup','hybrid']){
@@ -74,7 +74,7 @@ const FirstTwentyEngine = (() => {
     const totalGoals=outcomes.reduce((s,r)=>s+r.goals,0),meanGoals=outcomes.length?totalGoals/outcomes.length:0;
     const varGoals=outcomes.length>1?outcomes.reduce((s,r)=>s+(r.goals-meanGoals)**2,0)/(outcomes.length-1):0;
     const distribution={mean:meanGoals,variance:varGoals,dispersion:meanGoals?varGoals/meanGoals:null,observed:[0,1,2].map(k=>outcomes.filter(r=>k===2?r.goals>=2:r.goals===k).length),expected:[0,1,2].map(k=>outcomes.reduce((s,r)=>s+(k===0?Math.exp(-r.lambdaBase):k===1?r.lambdaBase*Math.exp(-r.lambdaBase):r.baseline),0))};
-    return {count:outcomes.length,actual:outcomes.length?outcomes.reduce((s,r)=>s+r.y,0)/outcomes.length:0,metrics,distribution,outcomes};
+    return {mode,count:outcomes.length,actual:outcomes.length?outcomes.reduce((s,r)=>s+r.y,0)/outcomes.length:0,metrics,distribution,outcomes};
   }
   return{predict,walkForward,poiss,averages,constants:{PRIOR_VENUE,RATE_SHRINK,RESID_SHRINK,RECENT_WEIGHT,MATCH_WEIGHT,EVIDENCE_WEIGHT,HYBRID_BLEND}};
 })();
