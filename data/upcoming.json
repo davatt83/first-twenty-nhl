@@ -1,7 +1,7 @@
 {
   "source": "NHL official daily score endpoint",
   "timezone": "America/Toronto",
-  "fetchedAt": "2026-12-13T00:53:08.830Z",
+  "fetchedAt": "2026-12-13T03:59:10.359Z",
   "date": "2026-12-12",
   "through": "2026-12-19",
   "days": [
@@ -50,7 +50,7 @@
           "away": "ANA",
           "home": "BUF",
           "startUTC": "2026-12-13T00:00:00Z",
-          "status": "LIVE",
+          "status": "OFF",
           "scheduleState": "OK"
         },
         {
@@ -59,7 +59,7 @@
           "away": "VGK",
           "home": "TOR",
           "startUTC": "2026-12-13T00:00:00Z",
-          "status": "LIVE",
+          "status": "OFF",
           "scheduleState": "OK"
         },
         {
@@ -68,7 +68,7 @@
           "away": "EDM",
           "home": "OTT",
           "startUTC": "2026-12-13T00:00:00Z",
-          "status": "LIVE",
+          "status": "OFF",
           "scheduleState": "OK"
         },
         {
@@ -77,7 +77,7 @@
           "away": "FLA",
           "home": "DET",
           "startUTC": "2026-12-13T00:00:00Z",
-          "status": "LIVE",
+          "status": "OFF",
           "scheduleState": "OK"
         },
         {
@@ -86,7 +86,7 @@
           "away": "UTA",
           "home": "CHI",
           "startUTC": "2026-12-13T00:00:00Z",
-          "status": "LIVE",
+          "status": "OFF",
           "scheduleState": "OK"
         },
         {
@@ -95,7 +95,7 @@
           "away": "STL",
           "home": "DAL",
           "startUTC": "2026-12-13T01:00:00Z",
-          "status": "PRE",
+          "status": "FINAL",
           "scheduleState": "OK"
         },
         {
@@ -104,7 +104,7 @@
           "away": "WSH",
           "home": "COL",
           "startUTC": "2026-12-13T02:00:00Z",
-          "status": "FUT",
+          "status": "LIVE",
           "scheduleState": "OK"
         },
         {
@@ -113,7 +113,7 @@
           "away": "VAN",
           "home": "LAK",
           "startUTC": "2026-12-13T03:00:00Z",
-          "status": "FUT",
+          "status": "LIVE",
           "scheduleState": "OK"
         },
         {
@@ -122,7 +122,7 @@
           "away": "NSH",
           "home": "SEA",
           "startUTC": "2026-12-13T03:00:00Z",
-          "status": "FUT",
+          "status": "LIVE",
           "scheduleState": "OK"
         }
       ],
