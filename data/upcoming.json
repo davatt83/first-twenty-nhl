@@ -1,7 +1,7 @@
 {
   "source": "NHL official daily score endpoint",
   "timezone": "America/Toronto",
-  "fetchedAt": "2026-12-13T17:00:29.970Z",
+  "fetchedAt": "2026-12-13T17:40:05.577Z",
   "date": "2026-12-13",
   "through": "2026-12-20",
   "days": [
@@ -14,7 +14,7 @@
           "away": "BOS",
           "home": "CAR",
           "startUTC": "2026-12-13T18:00:00Z",
-          "status": "FUT",
+          "status": "PRE",
           "scheduleState": "OK"
         },
         {
