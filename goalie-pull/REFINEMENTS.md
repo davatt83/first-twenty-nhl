@@ -1,6 +1,6 @@
 # Live model refinements
 
-The `matchups.js` loader includes `refinements.js?v=1`. Preserve this loader when refreshing the site. No prediction coefficients are changed.
+Load `refinements.js?v=3` immediately before `matchups.js?v=seasons-2`. Keep `own-net.js?v=2` and the versioned ranking loader. Use window.bindStatsSeason to synchronize every table with the selected season, which defaults to the latest verified season. No prediction coefficients are changed.
 
 ## Evidence
 
@@ -22,4 +22,4 @@ For each focal team, exclude every row involving that team as the rated side fro
 
 Validate temporally: fit indexes using 2025–26 only; compare with 2026–27 situation-adjusted net goals per two minutes, among teams with at least 300 seconds in each period. Show exposure-weighted MSE and Spearman rank correlation. Future observations do not enter the training index. The test is a single season transition with small samples and no significance analysis. The current adjustment does not consistently improve performance and must remain experimental, separate from live odds. Do not equate it with a causal strength estimate or betting edge.
 
-On refresh failure retain the last verified adjustment and its own cutoff. Never advance its date merely because the model or schedule updated. Fetch current repository scripts and preserve all panels during daily rebuilds.
+On refresh failure retain the last verified adjustment and its own cutoff. Never advance its date merely because the model or schedule updated. Fetch current repository scripts and preserve all panels during rebuilds.

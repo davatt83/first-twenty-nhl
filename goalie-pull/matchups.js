@@ -20,7 +20,10 @@ function formatModelDate(value){
 for(const [label,value] of [['Games included through',data.dataThrough],['Model last updated',data.updatedAt||data.asOf]]){
  const item=document.createElement('div'),caption=document.createElement('span'),valueEl=document.createElement('strong');
  caption.textContent=label+' ';caption.style.color='#60747c';
- valueEl.textContent=formatModelDate(value);item.append(caption,valueEl);modelStatus.append(item);
+ valueEl.textContent=formatModelDate(value);
+ if(label==='Games included through'&&data.refresh?.completedGamesThisSeason){
+  valueEl.textContent+=' · '+data.refresh.completedGamesThisSeason+' games this season';
+ }item.append(caption,valueEl);modelStatus.append(item);
 }
 if(!(data.updatedAt)&&/^\d{4}-\d{2}-\d{2}$/.test(data.asOf||'')){
  const note=document.createElement('span');note.textContent='Update time not recorded';note.style.cssText='font-size:10px;color:#728078';modelStatus.append(note);
@@ -34,7 +37,7 @@ const refreshStatus=document.createElement('span');refreshStatus.id='refreshStat
 refreshStatus.textContent='Reloads published stats and matchups. Model updates are scheduled Tuesdays at 4 a.m. Montreal time. Matchups refresh daily.';
 modelStatus.append(refreshButton,refreshStatus);
 const refreshKey='nhl-published-refresh-v1';
-const liveIds=['trailing','leading','home','deficit','clock','goalie'];
+const liveIds=['trailing','leading','home','deficit','clock','goalie','season'];
 refreshButton.addEventListener('click',async()=>{
  refreshButton.disabled=true;refreshButton.textContent='Checking…';
  refreshStatus.textContent='Checking the published model and both ranking datasets…';
@@ -46,7 +49,7 @@ refreshButton.addEventListener('click',async()=>{
   const html=await responses[0].text(),doc=new DOMParser().parseFromString(html,'text/html');
   const next=JSON.parse(doc.getElementById('model-data')?.textContent||'null');
   if(!next||!Array.isArray(next.teams)||!next.dataThrough)throw Error('The published model did not pass validation.');
-  for(const response of responses.slice(1)){const j=await response.json();const rows=j.views?.combined?.teams||j.views?.combined;if(!j.dataThrough||!Array.isArray(rows)||rows.length!==32)throw Error('A published ranking dataset did not pass validation.');}
+  for(const response of responses.slice(1)){const j=await response.json();const view=j.views?.[next.latestSeason],rows=view?.teams||view;if(!j.dataThrough||j.dataThrough!==next.dataThrough||!Array.isArray(rows)||new Set(rows.map(r=>r.team)).size!==32||rows.length!==32)throw Error('A published ranking dataset did not pass validation.');}
   const state={token:page.searchParams.get('_refresh'),previousThrough:data.dataThrough,date:el('fixtureDate').value,game:el('fixtureGame').value,side:el('fixtureHome').getAttribute('aria-pressed')==='true'?'home':el('fixtureAway').getAttribute('aria-pressed')==='true'?'away':null,values:Object.fromEntries(liveIds.map(id=>[id,el(id)?.value]))};
   sessionStorage.setItem(refreshKey,JSON.stringify(state));
   refreshStatus.textContent='Published files validated. Loading them now…';
@@ -66,6 +69,7 @@ function restoreAfterRefresh(){
    el('fixtureGame').value=saved.game;selectGame();if(saved.side)chooseSide(saved.side==='home');
   }
   for(const [id,value] of Object.entries(saved.values)){const field=el(id);if(field&&value!==undefined&&Array.from(field.options||[]).some(o=>o.value===value))field.value=value;}
+  el('season').dispatchEvent(new Event('change'));
   el('trailing').dispatchEvent(new Event('change'));
   const checked=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'numeric',minute:'2-digit'}).format(new Date());
   refreshStatus.textContent='Published files reloaded at '+checked+' ET. '+(saved.previousThrough===data.dataThrough?'Model coverage is unchanged: games through ':'Model now includes games through ')+formatModelDate(data.dataThrough)+'. Each ranking shows its own coverage date. Schedule status appears below. This does not trigger a new data rebuild.';
@@ -146,7 +150,7 @@ const openedDate=dateNow();
 setInterval(()=>{if(dateNow()!==openedDate)el('fixtureStatus').textContent='A new Montreal game day has begun. Reload to load today’s matchups.';},60000);
 })();
 // Load the independent descriptive ranking panel.
-{const rankingScript=document.createElement('script');rankingScript.src='rankings.js';document.body.append(rankingScript);}
+{const rankingScript=document.createElement('script');rankingScript.src='rankings.js?v=2';document.body.append(rankingScript);}
 
 // Live evidence, clock scenarios and experimental opponent adjustment.
-{const s=document.createElement('script');s.src='refinements.js?v=1';document.body.append(s);}
+if(!document.getElementById('liveEvidence')) {const s=document.createElement('script');s.src='refinements.js?v=3';document.body.append(s);}

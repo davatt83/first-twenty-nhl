@@ -1,124 +1,165 @@
-# NHL Late Game Lab — working model v2
+# NHL Late Game Lab
 
-## Latest verified data: December 7, 2026
+## December 13, 2026 update
+
+The model opens on **2026–27 only**. The Stats season selector changes the live estimates, coach and team histories, scoring table, both empty-net rankings and opponent adjustments together. Select 2025–26 or both seasons to compare. A scenario with no matching games stays unpriced. The recency control applies only when both seasons are selected.
+
+The model includes **526 completed regular-season games through December 12**, including all 485 previously accepted games and 41 additions. The last successful model rebuild was 2026-12-13T16:24:31.577700+00:00. The daily matchup picker is separate. Update stats reloads the published files. Model refreshes are scheduled for Tuesdays at 4 a.m. Toronto time.
+
+### What was checked
+
+- The NHL [schedule](https://api-web.nhle.com/v1/schedule/2026-12-08) matched the full game list by date. Daily and weekly lookups and a secondary schedule agreed. Every game was final, with a complete third period. Shootout deciding points were handled separately from goals.
+- We matched 167,489 play-by-play records to [NHL Gamecenter](https://api-web.nhle.com/v1/gamecenter/2026020526/play-by-play), checked 1,052 head-coach assignments against dated [NHL roster reports](https://www.nhl.com/scores/htmlreports/20262027/RO020526.HTM), and verified 21,040 player-game entries and ice times against box scores. Links show one example of each record type.
+- The [home](https://www.nhl.com/scores/htmlreports/20262027/TH020526.HTM) and [visitor](https://www.nhl.com/scores/htmlreports/20262027/TV020526.HTM) time-on-ice reports supplied complete coverage for all 526 games. They agreed with 310 shift feeds, filled 201 empty feeds and resolved 15 discrepancies. Each player's total matched the box score.
+- Across the two selectable seasons, the independent reconstruction matched all 23,013 game situations, 192 situation-adjusted team indexes and 192 opponent-adjusted indexes. The 2026–27 sample has 6,699 situations from 458 games that met the score, time and manpower criteria.
+- Across 5,120 test cases, the default returned the same results as a copy with all 2025–26 observations removed. The historical fitting weights are fixed. Archived validation remains separate from the current sample.
+
+### What changed in the data
+
+We now check for an unresolved delayed penalty signalled **before** the goalie left. Eleven former tactical pulls were removed, five from 2026–27 and six from 2025–26. Six of those plays had entered the rankings. The correction also changed later pull labels on earlier snapshots. We reloaded the NHL's revised play-by-play and shift records. The previously included games had no change to goal totals.
+
+| Regular season | Completed games | Screened third-period pulls | Eligible 5-on-6 episodes | Empty-net goals | Extra-attacker goals | First-pull team-games |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2026–27 through Dec 12 | 526 | 395 | 379 | 167 | 60 | 288 |
+| 2025–26 | 1,312 | 966 | 914 | 439 | 145 | 694 |
+
+The rankings require eligible 5-on-6 seconds during the last ten minutes with a one-to-four-goal lead. The first-pull timing table counts a team once per game and has its own eligibility rules. It shows 30 recoveries in the 288 current-season team-games. A recovery means finishing regulation tied or ahead. Game 2026020292 has a same-clock shot and penalty expiry at 7:00 remaining. The model consistently uses the post-event shift at that clock.
+
+### Provenance and limits
+
+The prior five seasons came from the [pinned NHL_DB archive](https://huggingface.co/datasets/RentoSaijo/NHL_DB/tree/6d98a18f82c4e493416a0aba9330243d50e54e12). All 15 files matched their upstream SHA-256 hashes. NHL game IDs, team identities and scores reconciled for 6,560 regular-season games. For 2025–26, all 413,859 play records matched the NHL on the fields used to identify the events. We checked all 1,312 shift charts and roster reports, including 2,624 coach assignments. Eleven games had event-order revisions and five had shift changes. Replaying the revised records left the model states and screened pulls unchanged. Duplicate shifts are merged by player. Game 2025020565 contained unrelated teams in the NHL shift feed. Only the two teams that played contributed.
+
+The frozen research archive has historical limitations. A secondary schedule used Utah's abbreviation for Arizona in 246 games and had 13 dates one day late in 2024–25. The team IDs were correct. The Chicago coach missing from the old assignment file for game 2024020407 was Luke Richardson. Game 2022020567 lacked third-period Islanders goalie coverage and was excluded from training snapshots. These issues do not affect the selectable game samples. The original validation results were reproduced and left unchanged.
+
+The NHL records document events. The model infers tactical intent from those events and shifts. Neither the original validation nor the source checks establish predictive accuracy for this season alone or a betting advantage. Prices, score, clock and goalie status entered by the user are outside the audit.
+
+The source package contains the detailed checks, dated game reconciliation and source hashes in `audit_2026-12-12/`. The [readiness file](https://davatt83.github.io/first-twenty-nhl/goalie-pull/readiness.json) summarizes this release.
+
+---
+
+## Earlier release notes and original research
+
+The material below records earlier versions. Its dates, interface descriptions, sample counts and validation results refer to those versions. Use the summary above for current behavior.
+
+## Release of December 7, 2026
 
 Updated 2026-12-08T23:49:51.902139+00:00. 485 completed current-season games; 4 added, all 481 prior games retained, including the original 184-game baseline. Complete official daily and weekly schedules agree. The secondary schedule also agrees at 485 games. New games were verified from official sources. Final scores, play-by-play totals, rosters, shifts, regulation endings and dated coach assignments verified for all 485 games and 970 team-game assignments. Both descriptive rankings and the experimental adjustment share this cutoff and remain separate from prediction odds. No new predictive validation is claimed. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; mobile Chromium checks passed using the current interface selectors. Model updates are scheduled Tuesdays at 4 a.m. Montreal time; matchups refresh daily.
 
-## Latest verified data: December 6, 2026
+## Release of December 6, 2026
 
 Updated 2026-12-07T09:32:39.319755+00:00. 481 completed current-season games; 6 added, all 475 prior games retained, including the original 184-game baseline. Complete official daily and weekly schedules agree. The secondary schedule also agrees at 481 games. New games were verified from official sources. Final scores, play-by-play totals, rosters, shifts, regulation endings and dated coach assignments verified for all 481 games and 962 team-game assignments. Both descriptive rankings and the experimental adjustment share this cutoff and remain separate from prediction odds. No new predictive validation is claimed. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
 
-## Latest verified data: December 5, 2026
+## Release of December 5, 2026
 
 Updated 2026-12-06T09:13:20.008824+00:00. 475 completed current-season games; 12 added, all 463 prior games retained, including the original 184-game baseline. Complete official daily and weekly schedules agree. The secondary schedule also agrees at 475 games. New games were verified from official sources. Final scores, play-by-play totals, rosters, shifts, regulation endings and dated coach assignments verified for all 475 games and 950 team-game assignments. Both descriptive rankings and the experimental adjustment share this cutoff and remain separate from prediction odds. No new predictive validation is claimed. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
 
-## Latest verified data: December 4, 2026
+## Release of December 4, 2026
 
 Updated 2026-12-05T09:28:22.115309+00:00. 463 completed current-season games; 4 added, all 459 prior games retained, including the original 184-game baseline. Complete official daily and weekly schedules agree. The secondary schedule also agrees at 463 games. New games were verified from official sources. Final scores, play-by-play totals, rosters, shifts, regulation endings and dated coach assignments verified for all 463 games and 926 team-game assignments. Both descriptive rankings and the experimental adjustment share this cutoff and remain separate from prediction odds. No new predictive validation is claimed. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
 
-## Latest verified data: December 3, 2026
+## Release of December 3, 2026
 
 Updated 2026-12-04T08:46:08.068328+00:00. 459 completed current-season games; 12 added, all 447 prior games retained, including the original 184-game baseline. Complete official daily and weekly schedules agree. The secondary schedule also agrees at 459 games. New games were verified from official sources. Final scores, play-by-play totals, rosters, shifts, regulation endings and dated coach assignments verified for all 459 games and 918 team-game assignments. Both descriptive rankings and the experimental adjustment share this cutoff and remain separate from prediction odds. No new predictive validation is claimed. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
 
-## Latest verified data: December 2, 2026
+## Release of December 2, 2026
 
 Updated 2026-12-03T09:21:14.583019+00:00. 447 completed current-season games; 3 added, all 444 prior games retained, including the original 184-game baseline. Complete official daily and weekly schedules agree. The secondary schedule also agrees at 447 games. New games were verified from official sources. Final scores, play-by-play totals, rosters, shifts, regulation endings and dated coach assignments verified for all 447 games and 894 team-game assignments. Both descriptive rankings and the experimental adjustment share this cutoff and remain separate from prediction odds. No new predictive validation is claimed. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
 
-## Latest verified data: December 1, 2026
+## Release of December 1, 2026
 
 Updated 2026-12-02T08:36:48.624567+00:00. 444 completed current-season games; 9 added, all 435 prior games retained, including the original 184-game baseline. Complete official daily and weekly schedules agree. The secondary schedule also agrees at 444 games. New games were verified from official sources. Final scores, play-by-play totals, rosters, shifts, regulation endings and dated coach assignments verified for all 444 games and 888 team-game assignments. Both descriptive rankings and the experimental adjustment share this cutoff and remain separate from prediction odds. No new predictive validation is claimed. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
 
-## Latest verified data: November 30, 2026
+## Release of November 30, 2026
 
 Updated 2026-12-01T08:57:10.835139+00:00. 435 completed current-season games; 6 added, all 429 prior games retained, including the original 184-game baseline. Complete official daily and weekly schedules agree. The secondary schedule also agrees at 435 games. New games were verified from official sources. Final scores, play-by-play totals, rosters, shifts, regulation endings and dated coach assignments verified for all 435 games and 870 team-game assignments. Both descriptive rankings and the experimental adjustment share this cutoff and remain separate from prediction odds. No new predictive validation is claimed. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
 
-## Latest verified data: November 29, 2026
+## Release of November 29, 2026
 
 Updated 2026-11-30T09:08:54.304741+00:00. 429 completed current-season games; 2 added, all 427 prior games retained, including the original 184-game baseline. Complete official daily and weekly schedules agree. The secondary schedule also agrees at 429 games. New games were verified from official sources. Final scores, play-by-play totals, rosters, shifts, regulation endings and dated coach assignments verified for all 429 games and 858 team-game assignments. Both descriptive rankings and the experimental adjustment share this cutoff and remain separate from prediction odds. No new predictive validation is claimed. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
 
-## Latest verified data: November 28, 2026
+## Release of November 28, 2026
 
 Updated 2026-11-29T08:39:31.335253+00:00. 427 completed current-season games; 13 added, all 414 prior games retained, including the original 184-game baseline. Complete official daily and weekly schedules agree. The secondary schedule also agrees at 427 games. New games were verified from official sources. Final scores, play-by-play totals, rosters, shifts, regulation endings and dated coach assignments verified for all 427 games and 854 team-game assignments. Both descriptive rankings and the experimental adjustment share this cutoff and remain separate from prediction odds. No new predictive validation is claimed. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
 
-## Latest verified data: November 27, 2026
+## Release of November 27, 2026
 
 Updated 2026-11-28T08:48:10.473126+00:00. 414 completed current-season games; 15 added, all 399 prior games retained, including the original 184-game baseline. Complete official daily and weekly schedules agree. The secondary schedule lagged at 399 games; the 15 missing games were verified from official sources. Final scores, play-by-play totals, rosters, shifts, regulation endings and dated coach assignments verified for all 414 games and 828 team-game assignments. Both descriptive rankings and the experimental adjustment share this cutoff and remain separate from prediction odds. No new predictive validation is claimed. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
 
-## Latest verified data: November 25, 2026
+## Release of November 25, 2026
 
 Updated 2026-11-26T09:15:48.802376+00:00. 399 completed current-season games; 14 added, all 385 prior games retained, including the original 184-game baseline. Complete official daily and weekly schedules and secondary schedule agree. Final scores, play-by-play totals, rosters, shifts, regulation endings and dated coach assignments verified for all 399 games and 798 team-game assignments. Both descriptive rankings and the experimental adjustment share this cutoff and remain separate from prediction odds. No new predictive validation is claimed. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
 
-## Latest verified data: November 24, 2026
+## Release of November 24, 2026
 
 Updated 2026-11-25T09:29:39.174316+00:00. 385 completed current-season games; 1 added, all 384 prior games retained, including the original 184-game baseline. Complete official daily and weekly schedules and secondary schedule agree. Final scores, play-by-play totals, rosters, shifts, regulation endings and dated coach assignments verified for all 385 games and 770 team-game assignments. Both descriptive rankings and the experimental adjustment share this cutoff and remain separate from prediction odds. No new predictive validation is claimed. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
 
-## Latest verified data: November 23, 2026
+## Release of November 23, 2026
 
 Updated 2026-11-24T08:51:47.622085+00:00. 384 completed current-season games; 7 added, all 377 prior games retained, including the original 184-game baseline. Complete official daily and weekly schedules and secondary schedule agree. Final scores, play-by-play totals, rosters, shifts, regulation endings and dated coach assignments verified for all 384 games and 768 team-game assignments. Both descriptive rankings and the experimental adjustment share this cutoff and remain separate from prediction odds. No new predictive validation is claimed. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
 
-## Latest verified data: November 22, 2026
+## Release of November 22, 2026
 
 Updated 2026-11-23T08:40:30.532300+00:00. 377 completed current-season games; 5 added, all 372 prior games retained, including the original 184-game baseline. Complete official daily and weekly schedules and secondary schedule agree. Final scores, play-by-play totals, rosters, shifts, regulation endings and dated coach assignments verified for all 377 games and 754 team-game assignments. Both descriptive rankings and the experimental adjustment share this cutoff and remain separate from prediction odds. No new predictive validation is claimed. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
 
-## Latest verified data: November 21, 2026
+## Release of November 21, 2026
 
 Updated 2026-11-22T09:27:55.483179+00:00. 372 completed current-season games; 14 added, all 358 prior games retained. Complete official daily and weekly schedules agree. Final scores, play-by-play totals, rosters, shifts, regulation endings and 28 new dated coach assignments verified; 744 team-game coach assignments covered. The secondary schedule agrees with all 372 official games. Both descriptive rankings and the experimental adjustment share this cutoff, remain separate from prediction odds, and establish no new predictive validation. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
 
-## Latest verified data: November 19, 2026
+## Release of November 19, 2026
 
 Updated 2026-11-20T08:57:45.057093+00:00. 358 completed current-season games; 12 added, all 346 prior games retained. Complete official daily and weekly schedules agree. Final scores, play-by-play totals, rosters, shifts, regulation endings and 24 new dated coach assignments verified; 716 team-game coach assignments covered. The secondary schedule agrees with all 358 official games. Both descriptive rankings and the experimental adjustment share this cutoff, remain separate from prediction odds, and establish no new predictive validation. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
 
-## Latest verified data: November 18, 2026
+## Release of November 18, 2026
 
 Updated 2026-11-19T09:19:36.571115+00:00. 346 completed current-season games; 14 added, all 332 prior games retained. Complete official daily and weekly schedules agree. Final scores, play-by-play totals, rosters, shifts, regulation endings and 28 new dated coach assignments verified; 692 team-game coach assignments covered. The secondary schedule agrees with all 346 official games. Both descriptive rankings and the experimental adjustment share this cutoff, remain separate from prediction odds, and establish no new predictive validation. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
 
-## Latest verified data: November 16, 2026
+## Release of November 16, 2026
 
 Updated 2026-11-17T09:25:21.735263+00:00. 332 completed current-season games; 7 added, all 325 prior games retained. Complete official daily and weekly schedules agree. Final scores, play-by-play totals, rosters, shifts, regulation endings and 14 new dated coach assignments verified; 664 team-game coach assignments covered. The secondary schedule agrees with all 332 official games. Both descriptive rankings and the experimental adjustment share this cutoff, remain separate from prediction odds, and establish no new predictive validation. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
 
-## Latest verified data: November 14, 2026
+## Release of November 14, 2026
 
 Updated 2026-11-15T09:16:32.171999+00:00. 325 completed current-season games; 14 added, all 311 prior games retained. Complete official daily and weekly schedules agree. Final scores, play-by-play totals, rosters, shifts, regulation endings and 28 new dated coach assignments verified; 650 team-game coach assignments covered. The secondary schedule feed lagged by 9 games; official NHL coverage resolved this delay. Both descriptive rankings and the experimental adjustment share this cutoff, remain separate from prediction odds, and establish no new predictive validation. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
 
-## Latest verified data: November 13, 2026
+## Release of November 13, 2026
 
 Updated 2026-11-14T09:20:24.299860+00:00. 311 completed current-season games; 13 added, all 298 prior games retained. Complete official daily and weekly schedules agree. Final scores, play-by-play totals, rosters, shifts, regulation endings and 26 new dated coach assignments verified; 622 team-game coach assignments covered. The secondary schedule feed lagged by 2 games; official NHL coverage resolved this delay. Both descriptive rankings and the experimental adjustment share this cutoff, remain separate from prediction odds, and establish no new predictive validation. Frozen validation and model weights unchanged. Engine, rankings and static interface checks passed; full browser testing unavailable because Chromium is missing.
 
-## Latest verified data: November 11, 2026
+## Release of November 11, 2026
 
 Updated 2026-11-12T08:47:42Z. The current season contains 298 completed games, including 13 additions since November 9. All 285 prior games were retained. Official schedule coverage, final scores, play-by-play, regulation endings, rosters, shifts and 26 new dated coach assignments passed verification; season coverage is 596 team-game coach assignments. Both descriptive rankings and the experimental opponent adjustment cover November 11. Frozen historical validation and live pricing coefficients remain unchanged. Engine, ranking and static interface checks passed. Full browser testing was unavailable; see the browser log.
 
-## Latest verified data: November 9, 2026
+## Release of November 9, 2026
 
 Updated 2026-11-10T09:03:46.473091+00:00. The current season contains 285 completed games, including 3 additions since November 8. All 282 prior games were retained. Official schedule coverage, final scores, play-by-play, regulation endings, rosters, shifts and 6 new dated coach assignments passed verification; season coverage is 570 team-game coach assignments. Both descriptive rankings and the experimental opponent adjustment cover November 9. Frozen historical validation and live pricing coefficients remain unchanged. Engine, ranking and static interface checks passed. Full browser testing was unavailable; see the browser log.
 
-## Latest verified data: November 8, 2026
+## Release of November 8, 2026
 
 Updated 2026-11-09T08:57:44.287919+00:00. The current season contains 282 completed games, including 6 additions since November 7. All 276 prior games were retained. Official schedule coverage, final scores, play-by-play, regulation endings, rosters, shifts and 12 new dated coach assignments passed verification; season coverage is 564 team-game coach assignments. Both descriptive rankings and the experimental opponent adjustment cover November 8. Frozen historical validation and live pricing coefficients remain unchanged. Engine, ranking and static interface checks passed. Full browser testing was unavailable; see the browser log.
 
-## Latest verified data: November 7, 2026
+## Release of November 7, 2026
 
 Updated 2026-11-08T08:45:31.859734+00:00. The current season contains 276 completed games, including 12 additions since November 6. All 264 prior games were retained. Official schedule coverage, final scores, play-by-play, regulation endings, rosters, shifts and 24 new dated coach assignments passed verification; season coverage is 552 team-game coach assignments. Both descriptive rankings and the experimental opponent adjustment cover November 7. Frozen historical validation and live pricing coefficients remain unchanged. Engine, ranking and static interface checks passed. Full browser testing was unavailable; see the browser log.
 
-## Latest verified data: November 6, 2026
+## Release of November 6, 2026
 
 Updated 2026-11-07T08:49:16.749395+00:00. The current season contains 264 completed games, including 3 additions since November 5. All 261 prior games were retained. Official schedule coverage, final scores, play-by-play, regulation endings, rosters, shifts and 6 new dated coach assignments passed verification; season coverage is 528 team-game coach assignments. Both descriptive rankings and the experimental opponent adjustment cover November 6. Frozen historical validation and live pricing coefficients remain unchanged. Engine, ranking and static interface checks passed. Full browser testing was unavailable; see the browser log.
 
-## Latest verified data: November 5, 2026
+## Release of November 5, 2026
 
 Updated 2026-11-06T08:53:51.719534+00:00. The current season contains 261 completed games, including 11 additions since November 4. All 250 prior games were retained. Official schedule coverage, final scores, play-by-play, regulation endings, rosters, shifts and 22 new dated coach assignments passed verification; season coverage is 522 team-game coach assignments. Both descriptive rankings and the experimental opponent adjustment cover November 5. Frozen historical validation and live pricing coefficients remain unchanged. Engine, ranking and static interface checks passed. Full browser testing was unavailable; see the browser log.
 
-## Latest verified data: November 4, 2026
+## Release of November 4, 2026
 
 Updated 2026-11-05T09:19:40.968758+00:00. The current season contains 250 completed games, including 4 additions since November 3. All 246 prior games were retained. The official regular-season schedule, final scores, play-by-play, regulation endings, rosters, shift charts and 8 new game-specific coach assignments were checked. The season total is 500 team-game coach assignments. Both descriptive rankings and the experimental opponent adjustment cover November 4. Historical validation scores and live pricing coefficients are unchanged.
 
-## Latest verified data: November 3, 2026
+## Release of November 3, 2026
 
 Updated 2026-11-04T09:13:15.082667+00:00. The current season contains 246 completed games, including 30 additions since October 30. All 216 prior games were retained. The official regular-season schedule, final scores, play-by-play, regulation endings, rosters, shift charts and 60 new game-specific coach assignments were checked. The season total is 492 team-game coach assignments. Both descriptive rankings and the experimental opponent adjustment cover November 3. Historical validation scores and live pricing coefficients are unchanged.
 
 ## October 25, 2026: 2025–26 onward edition
 
-The public calculator uses only seasons beginning in 2025 or later, including coach profiles and rankings. The default combines 2025–26 and 2026–27; the season selector can isolate either. Current-season observations contribute immediately without a minimum per-team sample. The interface reports comparable game counts by season. Conditional pull timing retains the recent-season factor of 0.35 (each 2026–27 observation has about 2.86 times the age weight of 2025–26). Outcome and pull-probability weights are otherwise unchanged.
+The public calculator uses only seasons beginning in 2025 or later, including coach profiles and rankings. The original default combined 2025–26 and 2026–27. The December 13 release changed it to the current season. Current-season observations contribute immediately without a minimum per-team sample. The interface reports comparable game counts by season. Conditional pull timing retains the recent-season factor of 0.35 (each 2026–27 observation has about 2.86 times the age weight of 2025–26). Outcome and pull-probability weights are otherwise unchanged.
 
 Nonempty samples below the old thresholds (60 raw / 40 effective games) now show explicitly provisional estimates. Pull medians with fewer than 20 observed pulls are provisional. No observations still means no estimate. These sparse empirical probabilities and prices can be unstable; the combined view supplies more evidence. No artificial games or inferred goal events are introduced.
 
@@ -226,7 +267,7 @@ Historical coach and team profiles show first classified pull timings, condition
 - Dated coach tenures were joined to game dates; coach association can reflect roster, management and game context. One Chicago team-game on 5 December 2024 has no dated coach assignment and uses pooled evidence.
 - No pregame strength, injuries, line combinations, possession/zone, standings incentives or current-season live updates are separately modelled.
 - Historical live bookmaker prices are not included. ROI, execution quality, suspensions and realistic profitability have not been backtested.
-- Coach defaults follow the NHL list of 23 June 2026; verify the coach actually on the bench. A newly hired coach without games in the training sample receives pooled forecasts.
+- The latest verified bench assignment supplies the default. Check who is coaching today. A newly hired coach without games in the training sample receives pooled forecasts.
 - Next-goal and spread bets from one game are correlated. The calculator does not recommend stake sizes or treat these as independent bets.
 
 ## Reproduce and inspect
@@ -254,7 +295,7 @@ Coach history shows first classified pull clocks for the chosen coach and team, 
 
 ## Single-season trends and the next season
 
-The **Historical sample** input isolates 2021–22, 2022–23, 2023–24, 2024–25, 2025–26 or the in-progress 2026–27 season. The selected year filters the *actual historical states* used for pull timing, next-goal, empty-net and spread calculations. The coach, team pull-time and opponent empty-net profiles are filtered to that same year. “All available seasons” restores the pooled, chronologically validated model. The odds, when displayed, are empirical fair prices based on the selected sample; no historical sportsbook prices are attached.
+The **Stats season** selector defaults to 2026–27. It filters the live sample, coaching records and all rankings. The other options are 2025–26 and both seasons together.
 
 The original holdout metrics and coach weight selection belong to the **pooled five-season estimator**. Single-year market prices were not separately tuned or backtested. The same baseline support threshold of 60 matching games and effective sample threshold of 40 applies; a very narrow one-year state may withhold a betting price. Check coach-specific matching game counts: a league-wide one-year sample can be adequate even when a newly hired coach’s matching sample is tiny. Year-to-year movement is descriptive, not a significance test; do not infer a profitable trend from a few cells.
 
@@ -317,16 +358,16 @@ A separate cross-franchise check of 14 coaches with at least 10 eligible games a
 
 ## Compact live workflow
 
-The default screen prioritizes teams, goal deficit, regulation clock and goalie status. Coach, venue and season are behind an advanced disclosure; next-goal and spread prices appear in one-tap tabs below the empty-net estimate. The current fitted market weights for individual teams, coach and venue are zero, while the pull model retains coach and team weights. Division is the only nonzero historical matching boost for the market model. This is a fitted-model audit, not a claim that the true effect of home ice or team quality is zero. See `NHL_Live_Interface_Audit.md` in the source package for the input-priority rationale, model limits and interaction checks.
+The default screen prioritizes teams, goal deficit, regulation clock and goalie status. The season selector appears with the live controls. Coach and venue are inside the advanced settings. next-goal and spread prices appear in one-tap tabs below the empty-net estimate. The current fitted market weights for individual teams, coach and venue are zero, while the pull model retains coach and team weights. Division is the only nonzero historical matching boost for the market model. This is a fitted-model audit, not a claim that the true effect of home ice or team quality is zero. See `NHL_Live_Interface_Audit.md` in the source package for the input-priority rationale, model limits and interaction checks.
 
 
 ## Strong recent-season weighting for the median pull clock
 
-The default **Median-clock weighting** is now **Strong recent**, available inside the Coach disclosure. The conditional pull-time distribution uses an annual factor of **0.35**: an otherwise identical observation in the newest available season receives 1.00 weight, the prior season 0.35, two seasons earlier 0.1225, three earlier 0.042875 and four earlier 0.01500625. Thus a newest-season game gets about **2.86 times** the timing weight of a prior-season game, in addition to the existing coach/team matching factors. This applies to the **median and middle-half pull-clock range**. It does not retune pull probabilities, next-goal or spread outcomes: the pull-probability weighting remains at the validated annual factor 0.75. Scenario prices may change indirectly when a different median clock is selected. Historical descriptive coach ranks remain historical comparisons; select one season to isolate those too.
+For a combined sample, the default **Median-clock weighting** is **Strong recent**, available inside the Coach disclosure. The conditional pull-time distribution uses an annual factor of **0.35**: an otherwise identical observation in the newest available season receives 1.00 weight, the prior season 0.35, two seasons earlier 0.1225, three earlier 0.042875 and four earlier 0.01500625. Thus a newest-season game gets about **2.86 times** the timing weight of a prior-season game, in addition to the existing coach/team matching factors. This applies to the **median and middle-half pull-clock range**. It does not retune pull probabilities, next-goal or spread outcomes: the pull-probability weighting remains at the validated annual factor 0.75. Scenario prices may change indirectly when a different median clock is selected. Historical descriptive coach ranks remain historical comparisons; select one season to isolate those too.
 
 The chronological sensitivity check selected 0.35 on 2024–25 median-clock error among the tested factors 1, 0.75, 0.5, 0.35 and 0.25. At 10:00, conditional on a subsequent classified pull, mean absolute clock error was 47.05 seconds with the original factor versus 46.76 with 0.35 on the 488 validation pulls; on 455 held-out 2025–26 pulls it was 46.70 versus 46.44 seconds. The gain is small, so stronger recency primarily reflects the requested preference for current tendencies, not a major demonstrated accuracy improvement. The short-horizon pull-probability sensitivity did not consistently favor stronger recency across the two years, which is why that probability weighting stays separate. `validate_recent_pull.py` and `pull_recency_sensitivity.json` reproduce this check; its pull-probability metric averages eligible snapshots equally within each game and is not directly interchangeable with the older headline validation metric.
 
-**Season isolation remains available.** Choose an individual year in Historical sample to exclude every other year from prediction and profiles. Within one season, the recency factor is a common multiplier and does not change the median. Until completed 2026–27 data are ingested, its selector is disabled and marked awaiting data. Successful updates add the season to the available choices automatically. The newest available season becomes the newest weighting reference; early-season sample sizes and normal support thresholds still apply. Current-season-only results can be withheld when a state has too few comparable observations. The existing daily refresh checks completed game days and publishes only after the required data and coach assignments are available.
+**Season isolation is the default.** One season gives all games the same recency weight. With no observations, no estimate is issued. Model updates are scheduled on Tuesdays and the matchup schedule refreshes daily.
 
 
 ## Empty dropdowns or calculator startup

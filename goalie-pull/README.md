@@ -1,5 +1,5 @@
 # NHL Goalie Pull Lab
 
-https://davatt83.github.io/first-twenty-nhl/goalie-pull/
+[Open the live model](https://davatt83.github.io/first-twenty-nhl/goalie-pull/)
 
-Updated through October 30, 2026: 216 completed games this season, 3 added since October 29. Uses 2025–26 onward only. Current-season and combined views are available, including explicitly provisional small samples. See GUIDE.md and readiness.json for coverage, coach-tenure verification and limitations. Historical validation remains frozen. The First Twenty updater does not refresh this model.
+All panels start with the latest verified season only. The season selector also offers the prior season or both seasons. Select a matchup, tap the trailing team and enter the deficit, clock and goalie status. Use [readiness.json](readiness.json) for coverage and [GUIDE.md](GUIDE.md) for sources and audit findings. The schedule refreshes daily. Model updates are scheduled weekly.
