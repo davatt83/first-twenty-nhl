@@ -37,7 +37,7 @@ const refreshStatus=document.createElement('span');refreshStatus.id='refreshStat
 refreshStatus.textContent='Reloads published stats and matchups. Model updates are scheduled Tuesdays at 4 a.m. Montreal time. Matchups refresh daily.';
 modelStatus.append(refreshButton,refreshStatus);
 const refreshKey='nhl-published-refresh-v1';
-const liveIds=['trailing','leading','home','deficit','clock','goalie','season'];
+const liveIds=['trailing','leading','home','deficit','clock','season'];
 refreshButton.addEventListener('click',async()=>{
  refreshButton.disabled=true;refreshButton.textContent='Checking…';
  refreshStatus.textContent='Checking the published model and both ranking datasets…';
@@ -68,7 +68,7 @@ function restoreAfterRefresh(){
   if(saved.game&&Array.from(el('fixtureGame').options).some(o=>o.value===saved.game)){
    el('fixtureGame').value=saved.game;selectGame();if(saved.side)chooseSide(saved.side==='home');
   }
-  for(const [id,value] of Object.entries(saved.values)){const field=el(id);if(field&&value!==undefined&&Array.from(field.options||[]).some(o=>o.value===value))field.value=value;}
+  for(const id of liveIds){const value=saved.values?.[id],field=el(id);if(field&&value!==undefined&&Array.from(field.options||[]).some(o=>o.value===value))field.value=value;}
   el('season').dispatchEvent(new Event('change'));
   el('trailing').dispatchEvent(new Event('change'));
   const checked=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'numeric',minute:'2-digit'}).format(new Date());
@@ -102,7 +102,7 @@ function chooseSide(home){
  el('fixtureAway').className=home?'secondary':'';
  el('fixtureHome').className=home?'':'secondary';
  el('fixtureAway').setAttribute('aria-pressed',String(!home));el('fixtureHome').setAttribute('aria-pressed',String(home));
- el('fixtureVenue').textContent=name(tr)+' trailing · '+(home?'Home':'Away')+' · enter the current deficit, clock and goalie status below.';
+ el('fixtureVenue').textContent=name(tr)+' trailing · '+(home?'Home':'Away')+' · set goals behind and time left.';
  el('trailing').dispatchEvent(new Event('change'));
 }
 function selectGame(){
@@ -153,4 +153,4 @@ setInterval(()=>{if(dateNow()!==openedDate)el('fixtureStatus').textContent='A ne
 {const rankingScript=document.createElement('script');rankingScript.src='rankings.js?v=2';document.body.append(rankingScript);}
 
 // Live evidence, clock scenarios and experimental opponent adjustment.
-if(!document.getElementById('liveEvidence')) {const s=document.createElement('script');s.src='refinements.js?v=3';document.body.append(s);}
+if(!document.getElementById('liveEvidence')) {const s=document.createElement('script');s.src='refinements.js?v=4';document.body.append(s);}

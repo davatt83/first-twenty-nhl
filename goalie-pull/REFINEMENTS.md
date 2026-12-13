@@ -1,6 +1,6 @@
 # Live model refinements
 
-Load `refinements.js?v=3` immediately before `matchups.js?v=seasons-2`. Keep `own-net.js?v=2` and the versioned ranking loader. Use window.bindStatsSeason to synchronize every table with the selected season, which defaults to the latest verified season. No prediction coefficients are changed.
+Load `refinements.js?v=4` immediately before `matchups.js?v=prepull-1`. Keep `own-net.js?v=2` and the versioned ranking loader. Use window.bindStatsSeason to synchronize every table with the selected season, which defaults to the latest verified season. No prediction coefficients are changed.
 
 ## Evidence
 

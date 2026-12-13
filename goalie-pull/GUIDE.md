@@ -2,6 +2,8 @@
 
 ## December 13, 2026 update
 
+Choose a matchup and tap the trailing team. Set **Goals behind** and **Time left**. Live estimates assume regular-season 5-on-5 with both goalies in and no active or delayed penalty. This includes the 30- and 60-second comparisons. The historical tables still measure empty-net play for both teams.
+
 The model opens on **2026–27 only**. The Stats season selector changes the live estimates, coach and team histories, scoring table, both empty-net rankings and opponent adjustments together. Select 2025–26 or both seasons to compare. A scenario with no matching games stays unpriced. The recency control applies only when both seasons are selected.
 
 The model includes **526 completed regular-season games through December 12**, including all 485 previously accepted games and 41 additions. The last successful model rebuild was 2026-12-13T16:24:31.577700+00:00. The daily matchup picker is separate. Update stats reloads the published files. Model refreshes are scheduled for Tuesdays at 4 a.m. Toronto time.
@@ -31,7 +33,7 @@ The prior five seasons came from the [pinned NHL_DB archive](https://huggingface
 
 The frozen research archive has historical limitations. A secondary schedule used Utah's abbreviation for Arizona in 246 games and had 13 dates one day late in 2024–25. The team IDs were correct. The Chicago coach missing from the old assignment file for game 2024020407 was Luke Richardson. Game 2022020567 lacked third-period Islanders goalie coverage and was excluded from training snapshots. These issues do not affect the selectable game samples. The original validation results were reproduced and left unchanged.
 
-The NHL records document events. The model infers tactical intent from those events and shifts. Neither the original validation nor the source checks establish predictive accuracy for this season alone or a betting advantage. Prices, score, clock and goalie status entered by the user are outside the audit.
+The NHL records document events. The model infers tactical intent from those events and shifts. Neither the original validation nor the source checks establish predictive accuracy for this season alone or a betting advantage. User-entered prices, score deficits and clocks are outside the audit.
 
 The source package contains the detailed checks, dated game reconciliation and source hashes in `audit_2026-12-12/`. The [readiness file](https://davatt83.github.io/first-twenty-nhl/goalie-pull/readiness.json) summarizes this release.
 
@@ -358,7 +360,7 @@ A separate cross-franchise check of 14 coaches with at least 10 eligible games a
 
 ## Compact live workflow
 
-The default screen prioritizes teams, goal deficit, regulation clock and goalie status. The season selector appears with the live controls. Coach and venue are inside the advanced settings. next-goal and spread prices appear in one-tap tabs below the empty-net estimate. The current fitted market weights for individual teams, coach and venue are zero, while the pull model retains coach and team weights. Division is the only nonzero historical matching boost for the market model. This is a fitted-model audit, not a claim that the true effect of home ice or team quality is zero. See `NHL_Live_Interface_Audit.md` in the source package for the input-priority rationale, model limits and interaction checks.
+The live controls cover the teams, goal deficit and regulation clock. The season selector appears with the live controls. Coach and venue are inside the advanced settings. next-goal and spread prices appear in one-tap tabs below the empty-net estimate. The current fitted market weights for individual teams, coach and venue are zero, while the pull model retains coach and team weights. Division is the only nonzero historical matching boost for the market model. This is a fitted-model audit, not a claim that the true effect of home ice or team quality is zero. See `NHL_Live_Interface_Audit.md` in the source package for the input-priority rationale, model limits and interaction checks.
 
 
 ## Strong recent-season weighting for the median pull clock
