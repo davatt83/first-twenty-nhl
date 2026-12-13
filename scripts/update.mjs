@@ -83,7 +83,7 @@ const days=datesBetween(dateStart,cutoff);
 // Recheck the three most recent game dates, including corrections. Trust only
 // previously NHL-verified older records while still checking daily schedules.
 const recheckFrom=previousDay(previousDay(cutoff));
-const errors=[],seen=new Set(),checks=[];
+const errors=[],pendingGames=[],seen=new Set(),checks=[];
 let finalCount=0,updated=0;
 async function checkDate(date){const payload=await getJSON(`${NHL}/score/${date}`);if(!Array.isArray(payload.games))throw Error('No games list '+date);
  const scheduled=payload.games.filter(g=>REGULAR.test(String(g.id)));
@@ -103,7 +103,7 @@ async function checkDate(date){const payload=await getJSON(`${NHL}/score/${date}
 const queue=[...days];const count=Number(process.env.FIRST_TWENTY_WORKERS||3);
 await Promise.all(Array.from({length:count},async()=>{while(queue.length){const date=queue.shift();try{const result=await checkDate(date);checks.push({date,scheduled:result.scheduled,final:result.finals.length,verified:result.rows.length,pending:result.pending});finalCount+=result.finals.length;
  for(const row of result.rows){const old=existing.get(row.id);if(old&&(old.hp1!==row.hp1||old.ap1!==row.ap1))throw Error(`Record conflict ${row.id}: ${old.ap1}-${old.hp1} vs ${row.ap1}-${row.hp1}`);if(!old)updated++;existing.set(row.id,row);seen.add(row.id)}
- if(result.pending)errors.push(`${date}: ${result.pending} scheduled game(s) not final`);console.log(`${date}: ${result.rows.length}/${result.finals.length} final games verified`);
+ if(result.pending)pendingGames.push(`${date}: ${result.pending} scheduled game(s) not final`);console.log(`${date}: ${result.rows.length}/${result.finals.length} final games verified`);
  }catch(e){errors.push(`${date}: ${e.message}`);console.error(`${date}: ERROR ${e.message}`)}}}));
 const vanished=originalRows.filter(g=>g.date<=cutoff&&!seen.has(g.id));
 if(vanished.length)errors.push('Previously accepted game(s) missing from NHL schedules: '+vanished.map(g=>g.id).slice(0,12).join(', '));
@@ -113,10 +113,15 @@ const coverage=checks.sort((a,b)=>a.date.localeCompare(b.date));
 const daysCovered=new Set(coverage.filter(d=>!d.pending&&d.verified===d.final).map(d=>d.date));
 const fullyCovered=days.every(d=>daysCovered.has(d));
 const latest=games.reduce((v,g)=>g.date>v?g.date:v,'');
-const meta={checkedAt:new Date().toISOString(),checkedThrough:cutoff,lastGameDate:latest,verifiedGames:games.length,officialFinalCount:finalCount,datesChecked:coverage.length,daysExpected:days.length,daysComplete:daysCovered.size,newOrVerifiedRecords:updated,complete:fullyCovered&&!errors.length,errors};
+const meta={checkedAt:new Date().toISOString(),checkedThrough:cutoff,lastGameDate:latest,verifiedGames:games.length,officialFinalCount:finalCount,datesChecked:coverage.length,daysExpected:days.length,daysComplete:daysCovered.size,newOrVerifiedRecords:updated,complete:fullyCovered&&!errors.length,errors:[...errors,...pendingGames]};
 // Strict mode: never publish a new 'complete' model if any day or game could not be checked.
-// Keep prior published files intact on a failed refresh.
-if(!meta.complete){console.error('INCOMPLETE. Previous model preserved. '+JSON.stringify(meta));process.exitCode=1;}
+// Exit 75 means only unfinished games remain; the workflow defers publication.
+// Network/integrity errors still fail. Neither outcome changes the prior files.
+if(!meta.complete){
+ const deferred=pendingGames.length>0&&!errors.length&&checks.length===days.length&&checks.every(d=>d.verified===d.final);
+ console.error((deferred?'DEFERRED. Waiting for scheduled games to finish; previous model and coverage preserved. ':'INCOMPLETE. Previous model preserved. ')+JSON.stringify(meta));
+ process.exitCode=deferred?75:1;
+}
 else{
  fs.writeFileSync(dbfile,JSON.stringify({season:'20262027',games,meta},null,2)+'\n');
  fs.writeFileSync(reportFile,JSON.stringify({meta,dates:coverage},null,2)+'\n');

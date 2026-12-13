@@ -15,11 +15,11 @@
 
 1. Every morning around **4 a.m. America/Toronto**, GitHub Actions runs `scripts/update.mjs`, which requests the official NHL's `/score/YYYY-MM-DD` and Gamecenter feeds beginning **September 29, 2026**.
 2. It accepts only completed **regular-season** games and obtains period-one goal totals from scoring events. It verifies team identities, unique records, 0–0 periods, source consistency and coverage for every game day up to the preceding Toronto calendar date.
-3. If **any day or game fails** validation, that run fails and the **previous published file stays intact**. A later run retries the missing data.
+3. If the only blocker is an unfinished game, the run reports **refresh deferred**, skips publication and preserves the previous verified files. The next scheduled run checks again. Unavailable sources, conflicting records and other validation failures still fail the run; they cannot be treated as a successful refresh.
 4. On success, `scripts/build.mjs` writes the entire verified game array directly into `index.html` (`const SEED=...`), then `scripts/test.mjs` checks it. The workflow commits the updated HTML and JSON to the **same repository**, then **directly deploys the verified index.html as a GitHub Pages artifact in the very same workflow run**. This avoids a GitHub restriction where the action's own GITHUB_TOKEN commits do not trigger a separate Pages build.
 5. You continue using one bookmarked URL. The HTML displays checked-through date and coverage. No CSV import or local Python.
 
-Scheduled GitHub Actions jobs may start later than the exact requested minute. The workflow contains a daylight-saving/standard-time guard so it executes once per Toronto morning, not twice.
+Scheduled GitHub Actions jobs may start later than the exact requested minute. The workflow contains a daylight-saving/standard-time guard so only the matching 4 a.m. refresh and 7 a.m. retry entries proceed. A delayed run can encounter a game that has not finished; its summary records the deferral explicitly.
 
 ## Activate the recurring, hosted model
 
@@ -31,6 +31,8 @@ The connected GitHub account is **davatt83**. ChatGPT can add repository files t
 4. In **Settings → Pages**, under **Build and deployment → Source**, select **GitHub Actions** (not Deploy from a branch).
 5. Committing the workflow file **last** triggers the first validation and deployment automatically. Alternatively use **Actions → Update and publish First Twenty NHL → Run workflow**. Wait until the job is **green**, and confirm `data/coverage.json` has `"complete": true`. That same workflow deploys the website.
 6. Bookmark `https://davatt83.github.io/first-twenty-nhl/`. Subsequent successful refreshes deploy an updated embedded HTML to the **same URL**, without downloading replacement models.
+
+**Verify the deployment step, not just the overall run color.** A deferred refresh or a run superseded by newer repository changes skips publication, with the reason recorded in the job summary. Only a successful Pages deployment means that run published. The persistence check never overwrites newer source with an older checkout. Automatic goalie-pull and football checks run once in `daily.yml`; the separate calculator-validation workflow is available for manual diagnostics.
 
 **Never interpret an unfinished (red) workflow run as an updated model.** A GitHub Pages URL or repository does not exist until you create and enable one. GitHub scheduled workflows can start late, so the refresh is scheduled for approximately 4 a.m., not precisely guaranteed at 4 a.m.
 

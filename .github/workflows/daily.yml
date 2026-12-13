@@ -68,39 +68,64 @@ jobs:
         run: |
           node --check scripts/update.mjs
           node --check scripts/schedule.mjs
-      - name: Test official schedule import against fixtures
+          node --check scripts/persist.mjs
+      - name: Test official schedule and updater outcomes against fixtures
         if: steps.clock.outputs.run == 'true'
-        run: node scripts/schedule-fixture-test.mjs
+        run: |
+          node scripts/schedule-fixture-test.mjs
+          node scripts/test-update-status.mjs
+          node scripts/test-persist.mjs
+      - name: Validate goalie-pull and football calculators
+        # Validate source edits even when unfinished NHL games defer publication.
+        if: steps.clock.outputs.run == 'true'
+        run: |
+          node scripts/test-goalie.cjs
+          node scripts/test-football.cjs
       - name: Retrieve official final games and verify first periods
+        id: refresh_data
         # Even push-triggered builds must catch up missing days; otherwise GitHub can
         # report successful deployment while publishing a stale game database.
         if: steps.clock.outputs.run == 'true' && !inputs.publish_only
         timeout-minutes: 30
         env:
           FIRST_TWENTY_WORKERS: 3
-        run: node scripts/update.mjs
+        run: |
+          status=0
+          node scripts/update.mjs || status=$?
+          case "$status" in
+            0) echo 'status=complete' >> "$GITHUB_OUTPUT" ;;
+            75)
+              echo 'status=deferred' >> "$GITHUB_OUTPUT"
+              echo '::notice::Refresh deferred: scheduled games are not final. Publication was skipped.'
+              {
+                echo '### Refresh deferred — games not final'
+                echo 'All available final games were verified, but scheduled games are not final yet.'
+                echo 'No new files were committed or published. The previous verified files were preserved.'
+                echo 'The next normal scheduled refresh will check again.'
+              } >> "$GITHUB_STEP_SUMMARY"
+              ;;
+            *) exit "$status" ;;
+          esac
       - name: Import official NHL fixtures for today and the following week
-        if: steps.clock.outputs.run == 'true'
+        if: steps.clock.outputs.run == 'true' && (inputs.publish_only || steps.refresh_data.outputs.status == 'complete')
         timeout-minutes: 12
         env:
           FIRST_TWENTY_SCHEDULE_DAYS: 8
         run: node scripts/schedule.mjs
       - name: Rebuild calculator from validated records
-        if: steps.clock.outputs.run == 'true'
+        if: steps.clock.outputs.run == 'true' && (inputs.publish_only || steps.refresh_data.outputs.status == 'complete')
         run: node scripts/build.mjs
       - name: Verify data, historical sample, UI features and synthetic boxscores
-        if: steps.clock.outputs.run == 'true'
+        if: steps.clock.outputs.run == 'true' && (inputs.publish_only || steps.refresh_data.outputs.status == 'complete')
         run: |
           node scripts/test.mjs
           node scripts/fixture-test.mjs
           node scripts/test-v2.mjs
           node scripts/test-backfill.mjs
           node scripts/test-board.mjs
-          node scripts/test-goalie.cjs
-          node scripts/test-football.cjs
           node -e "const fs=require('fs');const j=JSON.parse(fs.readFileSync('data/games-20262027.json'));const c=JSON.parse(fs.readFileSync('data/coverage.json'));if(!j.meta.complete||!c.meta.complete||j.games.length!==c.meta.verifiedGames)process.exit(1);if(new Set(j.games.map(x=>x.id)).size!==j.games.length)process.exit(1);console.log('Verified coverage:',j.meta.checkedThrough,j.games.length,'unique games');"
       - name: Browser smoke test the daily board when Chrome is available
-        if: steps.clock.outputs.run == 'true'
+        if: steps.clock.outputs.run == 'true' && (inputs.publish_only || steps.refresh_data.outputs.status == 'complete')
         run: |
           CHROME=$(command -v google-chrome || command -v google-chrome-stable || true)
           if [ -n "$CHROME" ]; then
@@ -112,19 +137,11 @@ jobs:
             echo "Chrome not installed on this runner; browser smoke test unavailable. Static inline-script test passed."
           fi
       - name: Persist verified database and public calculator only after all tests pass
-        if: steps.clock.outputs.run == 'true'
-        run: |
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git config user.name "github-actions[bot]"
-          git add data/games-20262027.json data/coverage.json data/upcoming.json index.html
-          if git diff --cached --quiet; then
-            echo 'No changes to verified model or coverage. Publishing same validated version.'
-          else
-            git commit -m "Refresh verified NHL first periods and rebuild public calculator"
-            git push
-          fi
+        id: persist
+        if: steps.clock.outputs.run == 'true' && (inputs.publish_only || steps.refresh_data.outputs.status == 'complete')
+        run: node scripts/persist.mjs
       - name: Prepare exact verified site
-        if: steps.clock.outputs.run == 'true'
+        if: steps.clock.outputs.run == 'true' && (inputs.publish_only || steps.refresh_data.outputs.status == 'complete') && steps.persist.outputs.ready == 'true'
         run: |
           mkdir -p _site
           cp index.html _site/index.html
@@ -132,32 +149,32 @@ jobs:
           if [ -d football-80 ]; then cp -R football-80 _site/football-80; fi
           touch _site/.nojekyll
       - name: Configure GitHub Pages
-        if: steps.clock.outputs.run == 'true'
+        if: steps.clock.outputs.run == 'true' && (inputs.publish_only || steps.refresh_data.outputs.status == 'complete') && steps.persist.outputs.ready == 'true'
         uses: actions/configure-pages@v5
       - name: Upload verified Pages artifact
-        if: steps.clock.outputs.run == 'true'
+        if: steps.clock.outputs.run == 'true' && (inputs.publish_only || steps.refresh_data.outputs.status == 'complete') && steps.persist.outputs.ready == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - name: Wait for new Pages artifact to become visible to GitHub API
-        if: steps.clock.outputs.run == 'true'
+        if: steps.clock.outputs.run == 'true' && (inputs.publish_only || steps.refresh_data.outputs.status == 'complete') && steps.persist.outputs.ready == 'true'
         run: sleep 30
       - name: Deploy the verified calculator to the stable URL
-        if: steps.clock.outputs.run == 'true'
+        if: steps.clock.outputs.run == 'true' && (inputs.publish_only || steps.refresh_data.outputs.status == 'complete') && steps.persist.outputs.ready == 'true'
         id: deployment
         uses: actions/deploy-pages@v4
         continue-on-error: true
       - name: Wait before retrying a transient GitHub Pages artifact lookup failure
-        if: steps.clock.outputs.run == 'true' && steps.deployment.outcome == 'failure'
+        if: steps.clock.outputs.run == 'true' && (inputs.publish_only || steps.refresh_data.outputs.status == 'complete') && steps.persist.outputs.ready == 'true' && steps.deployment.outcome == 'failure'
         run: |
           echo "Initial Pages deployment failed; retrying after artifact propagation delay."
           sleep 45
       - name: Retry the verified Pages deployment once
-        if: steps.clock.outputs.run == 'true' && steps.deployment.outcome == 'failure'
+        if: steps.clock.outputs.run == 'true' && (inputs.publish_only || steps.refresh_data.outputs.status == 'complete') && steps.persist.outputs.ready == 'true' && steps.deployment.outcome == 'failure'
         id: deployment_retry
         uses: actions/deploy-pages@v4
       - name: Require successful Pages deployment
-        if: steps.clock.outputs.run == 'true'
+        if: steps.clock.outputs.run == 'true' && (inputs.publish_only || steps.refresh_data.outputs.status == 'complete') && steps.persist.outputs.ready == 'true'
         env:
           FIRST_RESULT: ${{ steps.deployment.outcome }}
           RETRY_RESULT: ${{ steps.deployment_retry.outcome }}
@@ -167,3 +184,4 @@ jobs:
             exit 1
           fi
           echo "GitHub Pages deployment successful."
+
