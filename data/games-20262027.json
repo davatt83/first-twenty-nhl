@@ -6931,18 +6931,74 @@
         "score",
         "gamecenter"
       ]
+    },
+    {
+      "id": "2026-12-11_CGY_PHI",
+      "gameId": "2026020511",
+      "date": "2026-12-11",
+      "away": "CGY",
+      "home": "PHI",
+      "hp1": 2,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-11_LAK_SJS",
+      "gameId": "2026020513",
+      "date": "2026-12-11",
+      "away": "LAK",
+      "home": "SJS",
+      "hp1": 1,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-11_NYI_CAR",
+      "gameId": "2026020512",
+      "date": "2026-12-11",
+      "away": "NYI",
+      "home": "CAR",
+      "hp1": 1,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
+    },
+    {
+      "id": "2026-12-11_NYR_DET",
+      "gameId": "2026020510",
+      "date": "2026-12-11",
+      "away": "NYR",
+      "home": "DET",
+      "hp1": 0,
+      "ap1": 3,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ]
     }
   ],
   "meta": {
-    "checkedAt": "2026-12-12T02:09:25.142Z",
-    "checkedThrough": "2026-12-10",
-    "lastGameDate": "2026-12-10",
-    "verifiedGames": 509,
-    "officialFinalCount": 509,
-    "datesChecked": 73,
-    "daysExpected": 73,
-    "daysComplete": 73,
-    "newOrVerifiedRecords": 0,
+    "checkedAt": "2026-12-13T00:53:08.311Z",
+    "checkedThrough": "2026-12-11",
+    "lastGameDate": "2026-12-11",
+    "verifiedGames": 513,
+    "officialFinalCount": 513,
+    "datesChecked": 74,
+    "daysExpected": 74,
+    "daysComplete": 74,
+    "newOrVerifiedRecords": 4,
     "complete": true,
     "errors": []
   }
