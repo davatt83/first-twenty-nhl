@@ -1,5 +1,17 @@
 # NHL Late Game Lab
 
+## December 15, 2026 update
+
+**535 completed 2026–27 regular-season games through December 14.** This update added nine games from December 13–14 and retained all 526 previously accepted games, including the October 25 baseline of 184. Successful rebuild: 2026-12-15T09:05:14.892517+00:00.
+
+Choose the matchup and trailing team, then enter goals behind and time left. The default uses 2026–27 only. The prior season and combined sample remain available. Estimates assume regular-season 5-on-5 before the pull. The matchup schedule refreshes separately; Update stats reloads published files.
+
+Daily and weekly NHL schedules and the secondary game list agreed. The audit checked final status, regulation endings, recorded goals, rosters, shifts and all 1,070 dated bench assignments. For every new game, both official time-on-ice reports matched the shift feed's on-ice intervals, and player minutes matched the box score. Previously reconciled shifts were retained unchanged.
+
+The current-season model contains 6,775 situations from 465 qualifying games. The screening found 399 pulls; 382 contributed eligible ranking exposure. Both empty-net rankings and the opponent adjustment cover December 14. Both selectable seasons passed independent reconstruction with no discrepancies. The detailed results are in `audit_2026-12-14/` in the source archive. Historical validation is frozen; these checks do not establish new predictive accuracy.
+
+### Previous releases
+
 ## December 13, 2026 update
 
 Choose a matchup and tap the trailing team. Set **Goals behind** and **Time left**. Live estimates assume regular-season 5-on-5 with both goalies in and no active or delayed penalty. This includes the 30- and 60-second comparisons. The historical tables still measure empty-net play for both teams.
