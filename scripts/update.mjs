@@ -107,6 +107,7 @@ async function checkDate(date){const payload=await getJSON(`${NHL}/score/${date}
    }else{
      const row=await verifiedGame(g,date);
      if(old?.starters && old.gameId===row.gameId)row.starters=old.starters;
+     if(old?.goalieShots && old.gameId===row.gameId && old.hp1===row.hp1 && old.ap1===row.ap1)row.goalieShots=old.goalieShots;
      rows.push(row);
    }
  }
