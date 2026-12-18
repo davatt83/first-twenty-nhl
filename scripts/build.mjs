@@ -21,6 +21,13 @@ html=html.replace(/const SEED=\[[^\n]*; \/\/[^\n]*/,injection);
 const engine=fs.readFileSync('scripts/engine.js','utf8');
 if(!html.includes('/*__FIRST_TWENTY_ENGINE__*/'))throw Error('Engine marker missing');
 html=html.replace('/*__FIRST_TWENTY_ENGINE__*/',engine);
+for(const [marker,file] of [
+  ['/*__HEAT_CSS__*/','heat.css'], ['<!--__HEAT_VIEW__-->','heat-view.html'],
+  ['/*__HEAT_ENGINE__*/','heat.js'], ['/*__HEAT_VIEW_JS__*/','heat-view.js']
+]){
+  if(!html.includes(marker))throw Error('Missing template marker for '+file);
+  html=html.replace(marker,()=>fs.readFileSync('scripts/'+file,'utf8'));
+}
 html=html.replace('const TEAM_CODES=Object.keys(TEAMS).sort();', `const HISTORY_SEED=${JSON.stringify(history).replaceAll('<','\\u003c')};\nconst TEAM_CODES=Object.keys(TEAMS).sort();`);
 html=html.replace('let games=new Map(SEED.map(g=>[g.id,g])), historical=new Map()', 'let games=new Map(SEED.map(g=>[g.id,g])), historical=new Map(HISTORY_SEED.map(g=>[g.id,g]))');
 // Embedded verified records always take precedence over older locally cached browser records.

@@ -28,7 +28,11 @@ let scenario;
 const unexpected=[];
 const server=http.createServer((req,res)=>{
  let payload;
- if(req.url==='/v1/score/2026-12-10'){
+ if(req.url==='/v1/score/2026-12-31'){
+  payload={games:[]};
+ }else if(req.url==='/v1/score/2027-01-01'){
+  payload={games:[newlyFinal,{...lastGame,id:2027020003}]};
+ }else if(req.url==='/v1/score/2026-12-10'){
   if(scenario.sourceError){res.writeHead(503).end('Fixture source unavailable');return;}
   payload={games:[previous]};
  }else if(req.url==='/v1/score/2026-12-11'){
@@ -44,11 +48,11 @@ const server=http.createServer((req,res)=>{
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const api=`http://127.0.0.1:${server.address().port}`;
 
-async function runUpdater(root){
+async function runUpdater(root,start='2026-12-10',through='2026-12-11'){
  return await new Promise((resolve,reject)=>{
   const child=spawn(process.execPath,[path.join(root,'scripts/update.mjs')],{
    cwd:root,
-   env:{...process.env,FIRST_TWENTY_START:'2026-12-10',FIRST_TWENTY_THROUGH:'2026-12-11',FIRST_TWENTY_WORKERS:'2',FIRST_TWENTY_API:api+'/v1',FIRST_TWENTY_ESPN_API:api+'/espn'},
+   env:{...process.env,FIRST_TWENTY_START:start,FIRST_TWENTY_THROUGH:through,FIRST_TWENTY_WORKERS:'2',FIRST_TWENTY_API:api+'/v1',FIRST_TWENTY_ESPN_API:api+'/espn'},
    stdio:['ignore','pipe','pipe']
   });
   let output='';
@@ -90,6 +94,28 @@ try{
     assert.deepEqual(coverage.meta,db.meta);
     assert.equal(coverage.dates.length,2);
     assert.match(result.output,/SUCCESS 3 games verified through 2026-12-11/);
+    // Isolate the Dec 31 → Jan 1 boundary and recheck the stored January game.
+    const database=path.join(root,'data/games-20262027.json');
+    fs.writeFileSync(database,JSON.stringify({season:'20262027',games:[]}));
+    for(let pass=0;pass<2;pass++){
+     const january=await runUpdater(root,'2026-12-31','2027-01-01');
+     assert.equal(january.code,0,january.output);
+     const updated=JSON.parse(fs.readFileSync(database,'utf8'));
+     assert.equal(updated.meta.complete,true);
+     assert.equal(updated.meta.checkedThrough,'2027-01-01');
+     assert.deepEqual(updated.games.map(g=>[g.id,g.gameId]),[['2027-01-01_BOS_NYR','2026020002']]);
+    }
+    for(const date of ['2026-09-28','2027-02-29','2027-07-01']){
+     const bad={...originalGame,date,id:date+'_MTL_TOR'};
+     const contents=JSON.stringify({season:'20262027',games:[bad]});
+     fs.writeFileSync(database,contents);
+     const rejected=await runUpdater(root,'2026-12-31','2027-01-01');
+     assert.equal(rejected.code,1);
+     assert.match(rejected.output,/invalid rows/);
+     assert.equal(fs.readFileSync(database,'utf8'),contents);
+    }
+    assert.deepEqual(unexpected,[]);
+    console.log('PASS: January rollover, cached January game, wrong season ID, invalid calendar and out-of-season dates');
    }else{
     for(const [file,content] of Object.entries(originalFiles))assert.equal(fs.readFileSync(path.join(root,file),'utf8'),content,current.name+' changed '+file);
     assert.doesNotMatch(result.output,/SUCCESS /);

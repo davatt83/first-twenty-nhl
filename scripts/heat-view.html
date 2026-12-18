@@ -1,0 +1,36 @@
+<section class="v" id="v-heat">
+  <div class="ht-intro"><div><div class="tiny">2026–27 · First period</div>
+  <h2>Over 1.5 heat index</h2></div><button class="outline" id="heatReset">Reset filters</button></div>
+  <p class="sub">The index is the percentage of games with at least two first-period goals between both teams. Compare the recent stretch with each team’s earlier games this season.</p>
+  <div class="ht-filters">
+    <label><span class="label">Recent stretch</span><select class="select" id="heatWindow" autocomplete="off">
+    <option value="5">Last 5 games</option><option value="10" selected>Last 10 games</option>
+    <option value="15">Last 15 games</option><option value="20">Last 20 games</option><option value="since">Since a date</option></select></label>
+    <label id="heatSinceLabel" hidden><span class="label">Starting on</span><input class="input" type="date" id="heatSince" min="2026-09-29" autocomplete="off"></label>
+    <label><span class="label">Venue</span><select class="select" id="heatVenue" autocomplete="off"><option value="all">All games</option><option value="home">Home only</option><option value="away">Away only</option></select></label>
+    <label><span class="label">Games before</span><input type="date" class="input" id="heatBefore" min="2026-09-29" autocomplete="off"></label>
+    <label><span class="label">Sort teams</span><select class="select" id="heatSort" autocomplete="off">
+    <option value="hot">Hottest first</option><option value="cold">Coldest first</option><option value="up">Biggest rise</option><option value="down">Biggest drop</option><option value="streak">Longest streak</option><option value="alpha">Team name</option></select></label>
+  </div>
+  <div class="note" role="status" id="heatStatus"></div>
+  <div id="heatLeaders" class="ht-leaders"></div>
+  <div class="ht-focus-picker">
+    <label><span class="label">Team &amp; starting goalie</span><select class="select" id="heatTeam" autocomplete="off"><option value="">Choose a team to inspect</option></select></label>
+    <p class="note">Select a team to compare periods before and after a change. For a goalie’s return, choose <b>Since a date</b> or tap the return game in the log.</p>
+  </div>
+  <section class="ht-focus" id="heatDetail" hidden>
+    <div class="ht-title"><h3 id="heatTitle"></h3><button id="heatClose" class="outline">Close details</button></div>
+    <div class="ht-focus-controls">
+      <label><span class="label">Starting goalie</span><select id="heatStarter" class="select" autocomplete="off"><option value="all">All starts</option></select></label>
+      <div id="starterCoverage" class="note"></div>
+    </div>
+    <div id="heatComparison" aria-live="polite"></div>
+    <div class="ht-title"><h3>First-period game log</h3><span class="note">Newest first · Select a date to split here</span></div>
+    <div class="tablewrap ht-log"><table><thead><tr><th>Date</th><th>Opponent</th><th>1P score</th><th>Over 1.5</th><th>Starting goalie</th><th>Stretch</th></tr></thead><tbody id="heatLog"></tbody></table></div>
+    <p class="note">Scores show the selected team first. Goals allowed are team totals for the entire first period, including any goalie change. A start confirms who began the game. It doesn’t establish health or explain a change in results.</p>
+  </section>
+  <div class="ht-title"><h3>League rankings</h3><span class="ht-key"><i class="ht-hit"></i>Hit <i class="ht-miss"></i>Miss <span>Oldest → newest</span></span></div>
+  <div class="note" id="heatRule">Change shows the difference in percentage points (pp) from earlier games with the same venue filter. Streaks can extend past the selected stretch. † Fewer than five games.</div>
+  <div class="tablewrap ht-table"><table aria-label="Team heat index" aria-describedby="heatRule"><thead><tr><th>#</th><th>Team</th><th id="heatRateHead"><button data-ht-sort="hot">Heat % ↓</button></th><th>Hits</th><th>Recent results</th><th>Earlier</th><th id="heatDeltaHead"><button data-ht-sort="up">Change ↕</button></th><th>Streak</th><th>GF / 1P</th><th>GA / 1P</th></tr></thead><tbody id="heatRows"></tbody></table></div>
+  <p class="note">GF and GA are goals scored and allowed per first period in the recent stretch. Orange highlights 70% or more and blue highlights 40% or less over at least five games. The index describes past results. One result can move a 10-game rate by 10 percentage points. Heat does not adjust the model probability or fair odds.</p>
+</section>

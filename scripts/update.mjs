@@ -59,7 +59,14 @@ async function espnPeriodScore(date,home,away){
  return {hp1,ap1};
 }
 const key=(date,away,home)=>`${date}_${away}_${home}`;
-function validRow(g){return g&&/^2026-\d\d-\d\d$/.test(g.date)&&ABBRS.has(g.home)&&ABBRS.has(g.away)&&g.home!==g.away&&Number.isInteger(g.hp1)&&Number.isInteger(g.ap1)&&g.hp1>=0&&g.ap1>=0&&g.hp1<21&&g.ap1<21&&g.id===key(g.date,g.away,g.home)}
+// Regular-season IDs keep the 202602 prefix after New Year. Match the
+// calculator's July boundary, plus the official season opener and game type.
+function inSeason(date){
+ if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<'2026-09-29'||date>='2027-07-01')return false;
+ const stamp=Date.parse(date+'T00:00:00Z');
+ return Number.isFinite(stamp)&&new Date(stamp).toISOString().slice(0,10)===date;
+}
+function validRow(g){return g&&inSeason(g.date)&&ABBRS.has(g.home)&&ABBRS.has(g.away)&&g.home!==g.away&&Number.isInteger(g.hp1)&&Number.isInteger(g.ap1)&&g.hp1>=0&&g.ap1>=0&&g.hp1<21&&g.ap1<21&&g.id===key(g.date,g.away,g.home)}
 async function verifiedGame(g,date){const {home,away}=identify(g);const id=String(g.id);const scores=[];
  const score=parseDailyGoals(g,date);if(score)scores.push(['score',score]);
  try{const landing=await getJSON(`${NHL}/gamecenter/${id}/landing`);const result=parseLanding(landing,home,away);if(result)scores.push(['gamecenter',result]);}catch(e){if(!score)console.log(`  ${id} landing retry via play-by-play: ${e.message}`)}
