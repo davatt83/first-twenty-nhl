@@ -77,6 +77,7 @@ jobs:
           node scripts/test-persist.mjs
           node scripts/test-starters.mjs
           node scripts/test-goalie-shots.mjs
+          node scripts/test-xg-events.mjs
       - name: Validate goalie-pull and football calculators
         # Validate source edits even when unfinished NHL games defer publication.
         if: steps.clock.outputs.run == 'true'
@@ -122,6 +123,10 @@ jobs:
         if: steps.clock.outputs.run == 'true' && steps.refresh_data.outputs.status == 'complete'
         timeout-minutes: 5
         run: node scripts/goalie-shots.mjs
+      - name: Reconcile first-period shot locations with final NHL records
+        if: steps.clock.outputs.run == 'true' && steps.refresh_data.outputs.status == 'complete'
+        timeout-minutes: 18
+        run: node scripts/xg-cache.mjs
       - name: Rebuild calculator from validated records
         if: steps.clock.outputs.run == 'true' && (inputs.publish_only || steps.refresh_data.outputs.status == 'complete')
         run: node scripts/build.mjs
