@@ -1,7 +1,7 @@
 {
   "source": "NHL official daily score endpoint",
   "timezone": "America/Toronto",
-  "fetchedAt": "2026-12-18T17:27:33.666Z",
+  "fetchedAt": "2026-12-18T17:38:56.089Z",
   "date": "2026-12-18",
   "through": "2026-12-25",
   "days": [
@@ -14,7 +14,7 @@
           "away": "CHI",
           "home": "OTT",
           "startUTC": "2026-12-18T18:00:00Z",
-          "status": "FUT",
+          "status": "PRE",
           "scheduleState": "OK"
         },
         {
