@@ -11,17 +11,19 @@
     <div id="starterReport" aria-live="polite" aria-atomic="true">
       <p id="starterError" class="note" hidden></p>
       <div id="starterResults">
-        <div class="st-flex st-heading"><h3>First-period projection</h3><span id="starterStatus"></span></div>
+        <!--__XG_HTML__-->
+        <div id="starterOriginal">
+        <div class="st-flex st-heading"><h3>Save percentage model</h3><span id="starterStatus"></span></div>
         <div class="st-cards" id="starterCards"></div>
         <div class="st-summary">
           <div><span class="label">Expected total</span><strong id="starterTotal"></strong><span class="note" id="starterBaseline"></span></div>
           <div><span class="label">Over 1.5</span><strong id="starterOver"></strong><span class="note" id="starterSwing"></span></div>
           <div><span class="label" id="starterOrder">Likeliest scores</span><div id="starterScores"></div></div>
         </div>
-        <p class="note" id="starterNotice"></p>
+        <p class="note" id="starterNotice"></p></div>
       </div>
     </div>
-    <details class="st-method"><summary>How do the starting goalies change the score?</summary>
+    <details id="originalMethod" class="st-method"><summary>How does the save percentage model work?</summary>
       <p>Start with each club’s scoring at this venue type and the opponent’s goals allowed at its venue type. The reference model adds eight games at 0.85 goals per side to stabilize each rate. It then averages the two rates. The cards show the actual scoring averages alongside the projections.</p>
       <p>The goalie comparison uses his first-period saves on shots on goal in all 2026–27 starts, including starts with other teams. Shots faced by a replacement and empty-net goals are excluded. We blend each goalie’s results with 200 shots at the league save rate, so a few good or bad starts have less influence.</p>
       <p>We compare the selected goalie with the goalies already represented in the defending team’s home or away results. The difference in goal rate per shot is multiplied by expected shots faced and halved because defence supplies half of the team estimate. Selecting the only goalie who has started at that venue leaves the projection unchanged. Shot difficulty and injuries are not measured.</p>

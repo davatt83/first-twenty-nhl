@@ -1,0 +1,22 @@
+<div class="st-flex st-heading">
+ <h3>First-period projection</h3>
+ <div class="segment" aria-label="Projection method"><button type="button" id="xgMode" class="on">Shot quality</button><button type="button" id="svMode">Save %</button></div>
+</div>
+<p class="note" id="xgEmpty" hidden>Both teams need shot data at these venues. Showing the save percentage model.</p>
+<div id="chancePanel">
+ <div class="st-flex qx-head"><span id="qxLabel" class="tiny"></span><button id="qxValidate" type="button" class="ht-link">Check forecast accuracy ↗</button></div>
+ <div class="st-cards" id="qxCards"></div>
+ <div class="st-summary" id="qxSummary"></div>
+ <p id="qxCoverage" class="note"></p>
+ <details class="st-method qx-more" open><summary>Compare projections and fair odds</summary>
+   <div id="qxTable"></div>
+   <p class="note">The save percentage model is a separate comparison. The last three rows add shot quality, recent form and your selected goalies in order. Fair American odds use the unrounded probability. No individual adjustment applies to unconfirmed starters.</p>
+ </details>
+ <details class="st-method qx-more"><summary>Compare attack, defence, finishing and goalie grades</summary><div id="qxGrid"></div></details>
+ <details class="st-method qx-more"><summary>How shot quality works</summary>
+  <p>Each unblocked first-period attempt gets a goal probability based on its location, angle, type, manpower and recent play. Add those chances to get expected goals (xG). A high-danger chance has at least a 20% estimated chance of scoring. Rebounds and rushes are inferred from play events. Screens, precise passing routes and injuries are not measured.</p>
+  <p>Goalies get a separate estimate based only on shots on target that they actually faced in their starts. Goals saved above expected (GSAx) equals the expected goals against on those shots minus the goals conceded. Positive values mean more saves than expected. A backup’s relief minutes and empty nets are excluded.</p>
+  <p>We blend actual and expected goals equally for games with shot data. We use the team’s home or away scoring and the opponent’s corresponding defence, with eight neutral games at 0.85 goals per side. Recent form adds one quarter of the last ten games’ xG change from the season average when both stretches have enough games.</p>
+  <p>The goalie adjustment uses GSAx per shot with 200 neutral shots to reduce small-sample effects. It accounts for the goaltending already reflected in actual scores. The scoring outlook grade ranks this attack against other potential matchups in the same venue role. The likeliest scores use independent Poisson distributions.</p>
+ </details>
+</div>

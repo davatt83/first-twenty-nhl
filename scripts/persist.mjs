@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import {spawnSync} from 'node:child_process';
 
 const generated=['data/games-20262027.json','data/coverage.json','data/upcoming.json','index.html'];
+if(fs.existsSync('data/quality-report.json'))generated.push('data/quality-report.json');
 for(const year of [2023,2024,2025,2026])for(let part=1;part<=4;part++){
  const file='data/quality/'+year+'-'+part+'.ndjson';
  if(fs.existsSync(file))generated.push(file);

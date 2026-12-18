@@ -1,0 +1,38 @@
+<section class="v" id="v-quality">
+  <div class="ql-title">
+    <div><div class="tiny">2026–27 · First period</div><h2>Shot quality leaders</h2></div>
+    <div class="segment" role="group" aria-label="Shot quality rankings">
+      <button type="button" id="qlTeams" class="on" aria-pressed="true">Teams</button>
+      <button type="button" id="qlGoalies" aria-pressed="false">Starting goalies</button>
+    </div>
+  </div>
+  <p class="sub" id="qlIntro"></p>
+  <div class="ql-filters">
+    <label><span class="label">Venue</span><select class="select" id="qlVenue" autocomplete="off">
+      <option value="all">All venues</option><option value="home">Home only</option><option value="away">Away only</option>
+    </select></label>
+    <label><span class="label">Games before</span><input class="input" type="date" id="qlBefore" min="2026-09-29" autocomplete="off"></label>
+    <label id="qlSample" hidden><span class="label">Shots faced</span><select class="select" id="qlMin" autocomplete="off">
+      <option value="0">All starters</option><option value="50">50 or more</option><option value="100">100 or more</option><option value="150">150 or more</option>
+    </select></label>
+    <label class="ql-search"><span class="label" id="qlSearchLabel">Find a team</span><input class="input" type="search" id="qlFind" autocomplete="off" placeholder="Name or team code"></label>
+    <button class="outline" type="button" id="qlReset">Reset filters</button>
+  </div>
+  <p class="note" id="qlCoverage" role="status"></p>
+  <div id="qlSummary" aria-label="League leaders"></div>
+  <div class="ql-title"><h3 id="qlTitle"></h3><span class="note" id="qlTotal" aria-live="polite"></span></div>
+  <p class="note" id="qlGuide"></p>
+  <div class="tablewrap" tabindex="0" role="region" aria-labelledby="qlTitle">
+    <table aria-labelledby="qlTitle" aria-describedby="qlGuide">
+      <thead><tr id="qlHeaders"></tr></thead><tbody id="qlRows"></tbody>
+    </table>
+  </div>
+  <p class="note" id="qlFoot"></p>
+  <details>
+    <summary>How to read the stats and grades</summary>
+    <p><b>Team expected goals (xG)</b> add up the scoring chances of unblocked attempts, including misses. A high-danger (HD) chance has at least a 20% chance of becoming a goal before we know whether the shot reached the net. Empty nets are excluded from xG.</p>
+    <p><b>Goals above xG</b> compare actual scoring with the opportunities created. Positive means the team scored more than expected. A negative value can reflect finishing, opposing goaltending or chance. Team results include all first-period goals.</p>
+    <p><b>Goals saved above expected (GSAx)</b> subtract actual goals allowed from expected goals allowed on shots the starter faced on target. A positive number means the goalie stopped more than expected. Expected save percentage (xSV%) uses this same on-target model. HD saves are shown as saves divided by shots on target from high-danger chances.</p>
+    <p><b>Grades</b> compare all qualifying teams or starters at the chosen venue and cutoff. A represents the top fifth, followed by B, C, D and F. Ties share a grade. Strong attacks generate more xG. Strong defences allow less xG. Team grades require five games. Goalie grades require 50 shots and use GSAx divided by shots faced plus 200 to reduce the influence of small samples. At least five qualifying peers are required.</p>
+  </details>
+</section>

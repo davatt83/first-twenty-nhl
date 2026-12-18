@@ -76,6 +76,7 @@ const StarterView=(()=>{
     text('starterError',error);
     get('starterReset').disabled=!input('away').value&&!input('home').value;
     if(error)return;
+    XGView.match(state,{home,away},picks,scores);
     const m=StarterModel.predict(state,TEAMS,away,home,picks);
     const used=positions.filter(s=>m[s].goalie.applicable).length;
     text('starterStatus',used===2?'Two starters · experimental':used===1?'One starter · experimental':'Team averages');
@@ -159,5 +160,8 @@ const StarterView=(()=>{
     mode='current';all('#seasons button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
     tab='match';setTab();get('v-match').scrollIntoView({block:'start'});
   }
-  return {init,refresh,validate,openLink};
+  function selections(away,home,date){
+    return date===lastDate?{away:+options.get(away)||0,home:+options.get(home)||0}:{};
+  }
+  return {init,refresh,validate,openLink,selections};
 })();

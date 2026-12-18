@@ -1,7 +1,9 @@
 /** Build one self-contained First Twenty HTML with every verified game baked in. */
 import fs from 'node:fs';
+import {prepareQuality} from './xg-build.mjs';
 const db=JSON.parse(fs.readFileSync('data/games-20262027.json','utf8'));
 const games=db.games||[];
+const quality=prepareQuality(games);
 const scheduleFile='data/upcoming.json';
 const schedule=fs.existsSync(scheduleFile)?JSON.parse(fs.readFileSync(scheduleFile,'utf8')):{source:'No scheduled snapshot yet',timezone:'America/Toronto',date:null,fetchedAt:null,days:[]};
 if(!Array.isArray(schedule.days))throw Error('Invalid upcoming schedule file');
@@ -15,15 +17,20 @@ const complete=Boolean(m.complete);
 const meta={complete,checkedThrough:m.checkedThrough||null,lastGameDate:m.lastGameDate||null,verifiedGames:games.length,officialFinalCount:m.officialFinalCount??null,expectedCompletedThrough:m.expectedCompletedThrough||null,expectedCompletedGames:m.expectedCompletedGames??null,checkedAt:m.checkedAt||null};
 let html=fs.readFileSync('model.template.html','utf8');
 const escaped=JSON.stringify(games).replaceAll('<','\\u003c');
-const injection=`const SEED=${escaped}; // Generated from game-level verified NHL first-period results\nconst EMBED_META=${JSON.stringify(meta)};\nconst SCHEDULE_SEED=${JSON.stringify(schedule).replaceAll('<','\\u003c')};`;
+const injection=`const SEED=${escaped}; // Generated from game-level verified NHL first-period results\nconst QUALITY_REPORT=${JSON.stringify(quality)};\nconst EMBED_META=${JSON.stringify(meta)};\nconst SCHEDULE_SEED=${JSON.stringify(schedule).replaceAll('<','\\u003c')};`;
 if(!/const SEED=\[[^\n]*; \/\//.test(html))throw Error('Seed marker missing from template');
 html=html.replace(/const SEED=\[[^\n]*; \/\/[^\n]*/,()=>injection);
 const engine=fs.readFileSync('scripts/engine.js','utf8');
 if(!html.includes('/*__FIRST_TWENTY_ENGINE__*/'))throw Error('Engine marker missing');
 html=html.replace('/*__FIRST_TWENTY_ENGINE__*/',engine);
 for(const [marker,file] of [
+  ['/*__QX_CSS__*/','xg-view.css'],['/*__QL_CSS__*/','xg-leaders.css'],
+  ['<!--__QL_HTML__-->','xg-leaders.html'],
+  ['/*__XG_MODEL__*/','xg-model.js'],['/*__XG_LEADERS__*/','xg-leaders.js'],
+  ['/*__XG_VIEW__*/','xg-view.js'],
   ['/*__HEAT_CSS__*/','heat.css'], ['<!--__HEAT_VIEW__-->','heat-view.html'],
   ['/*__STARTER_CSS__*/','starter.css'], ['<!--__STARTER_VIEW__-->','starter-view.html'],
+  ['<!--__XG_HTML__-->','xg-view.html'],
   ['/*__STARTER_MODEL__*/','starter-model.js'], ['/*__STARTER_VIEW_JS__*/','starter-view.js'],
   ['/*__HEAT_ENGINE__*/','heat.js'], ['/*__HEAT_VIEW_JS__*/','heat-view.js']
 ]){
