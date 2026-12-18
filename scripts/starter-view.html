@@ -1,0 +1,34 @@
+<section id="starterBox" aria-label="Starting goalie scenario">
+  <div id="starterCurrent">
+    <div class="chooser starter-selects">
+      <div><label for="starterAway" id="labelAway" class="label">Away starting goalie</label>
+        <select id="starterAway" class="select" autocomplete="off"></select></div>
+      <div aria-hidden="true"></div>
+      <div><label for="starterHome" id="labelHome" class="label">Home starting goalie</label>
+        <select id="starterHome" class="select" autocomplete="off"></select></div>
+    </div>
+    <div class="st-flex st-filter-note"><span class="note" id="starterCutoff"></span><button class="ht-link" type="button" id="starterReset">Clear goalies</button></div>
+    <div id="starterReport" aria-live="polite" aria-atomic="true">
+      <p id="starterError" class="note" hidden></p>
+      <div id="starterResults">
+        <div class="st-flex st-heading"><h3>First-period projection</h3><span id="starterStatus"></span></div>
+        <div class="st-cards" id="starterCards"></div>
+        <div class="st-summary">
+          <div><span class="label">Expected total</span><strong id="starterTotal"></strong><span class="note" id="starterBaseline"></span></div>
+          <div><span class="label">Over 1.5</span><strong id="starterOver"></strong><span class="note" id="starterSwing"></span></div>
+          <div><span class="label" id="starterOrder">Likeliest scores</span><div id="starterScores"></div></div>
+        </div>
+        <p class="note" id="starterNotice"></p>
+      </div>
+    </div>
+    <details class="st-method"><summary>How do the starting goalies change the score?</summary>
+      <p>Start with each club’s scoring at this venue type and the opponent’s goals allowed at its venue type. The reference model adds eight games at 0.85 goals per side to stabilize each rate. It then averages the two rates. The cards show the actual scoring averages alongside the projections.</p>
+      <p>The goalie comparison uses his first-period saves on shots on goal in all 2026–27 starts, including starts with other teams. Shots faced by a replacement and empty-net goals are excluded. We blend each goalie’s results with 200 shots at the league save rate, so a few good or bad starts have less influence.</p>
+      <p>We compare the selected goalie with the goalies already represented in the defending team’s home or away results. The difference in goal rate per shot is multiplied by expected shots faced and halved because defence supplies half of the team estimate. Selecting the only goalie who has started at that venue leaves the projection unchanged. Shot difficulty and injuries are not measured.</p>
+      <p>Scoring outlook compares each projection with the league’s home or away scoring average. A difference of at least 10% qualifies as above or below average. These labels describe scoring. Limited data means fewer than five games for either team at the relevant venue or fewer than 32 league games. Save percentages are raw. Expected goals are average scores, and the most likely scores use two independent Poisson distributions.</p>
+      <p id="starterCoverageNote"></p>
+      <button type="button" class="ht-link" id="starterValidate">See the historical comparison ↗</button>
+    </details>
+  </div>
+  <p class="note" id="starterPast" hidden>Select 2026–27 only to model this season’s starting goalies.</p>
+</section>

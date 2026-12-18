@@ -134,6 +134,7 @@ jobs:
           node scripts/test-backfill.mjs
           node scripts/test-board.mjs
           node scripts/test-heat.mjs
+          node scripts/test-starter-model.mjs
           node -e "const fs=require('fs');const j=JSON.parse(fs.readFileSync('data/games-20262027.json'));const c=JSON.parse(fs.readFileSync('data/coverage.json'));if(!j.meta.complete||!c.meta.complete||j.games.length!==c.meta.verifiedGames)process.exit(1);if(new Set(j.games.map(x=>x.id)).size!==j.games.length)process.exit(1);console.log('Verified coverage:',j.meta.checkedThrough,j.games.length,'unique games');"
       - name: Browser smoke test the daily board when Chrome is available
         if: steps.clock.outputs.run == 'true' && (inputs.publish_only || steps.refresh_data.outputs.status == 'complete')
@@ -145,7 +146,9 @@ jobs:
             grep -q 'id="boardRows"' /tmp/first-twenty-dom.html
             grep -q 'id="heatRows"><tr>' /tmp/first-twenty-dom.html
             grep -q 'id="heatPair"><button' /tmp/first-twenty-dom.html
-            echo "PASS: Chrome rendered the daily board, matchup heat and heat index."
+            grep -q 'id="starterCards"><article' /tmp/first-twenty-dom.html
+            grep -q 'id="starterOver">[0-9]' /tmp/first-twenty-dom.html
+            echo "PASS: Chrome rendered the daily board, heat, starting goalie scenarios and projected scores."
           else
             echo "Chrome not installed on this runner; browser smoke test unavailable. Static inline-script test passed."
           fi

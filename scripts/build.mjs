@@ -17,12 +17,14 @@ let html=fs.readFileSync('model.template.html','utf8');
 const escaped=JSON.stringify(games).replaceAll('<','\\u003c');
 const injection=`const SEED=${escaped}; // Generated from game-level verified NHL first-period results\nconst EMBED_META=${JSON.stringify(meta)};\nconst SCHEDULE_SEED=${JSON.stringify(schedule).replaceAll('<','\\u003c')};`;
 if(!/const SEED=\[[^\n]*; \/\//.test(html))throw Error('Seed marker missing from template');
-html=html.replace(/const SEED=\[[^\n]*; \/\/[^\n]*/,injection);
+html=html.replace(/const SEED=\[[^\n]*; \/\/[^\n]*/,()=>injection);
 const engine=fs.readFileSync('scripts/engine.js','utf8');
 if(!html.includes('/*__FIRST_TWENTY_ENGINE__*/'))throw Error('Engine marker missing');
 html=html.replace('/*__FIRST_TWENTY_ENGINE__*/',engine);
 for(const [marker,file] of [
   ['/*__HEAT_CSS__*/','heat.css'], ['<!--__HEAT_VIEW__-->','heat-view.html'],
+  ['/*__STARTER_CSS__*/','starter.css'], ['<!--__STARTER_VIEW__-->','starter-view.html'],
+  ['/*__STARTER_MODEL__*/','starter-model.js'], ['/*__STARTER_VIEW_JS__*/','starter-view.js'],
   ['/*__HEAT_ENGINE__*/','heat.js'], ['/*__HEAT_VIEW_JS__*/','heat-view.js']
 ]){
   if(!html.includes(marker))throw Error('Missing template marker for '+file);
