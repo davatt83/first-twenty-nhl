@@ -75,6 +75,7 @@ jobs:
           node scripts/schedule-fixture-test.mjs
           node scripts/test-update-status.mjs
           node scripts/test-persist.mjs
+          node scripts/test-starters.mjs
       - name: Validate goalie-pull and football calculators
         # Validate source edits even when unfinished NHL games defer publication.
         if: steps.clock.outputs.run == 'true'
@@ -112,6 +113,10 @@ jobs:
         env:
           FIRST_TWENTY_SCHEDULE_DAYS: 8
         run: node scripts/schedule.mjs
+      - name: Match first-period results to confirmed NHL starting goalies
+        if: steps.clock.outputs.run == 'true' && steps.refresh_data.outputs.status == 'complete'
+        timeout-minutes: 5
+        run: node scripts/starters.mjs
       - name: Rebuild calculator from validated records
         if: steps.clock.outputs.run == 'true' && (inputs.publish_only || steps.refresh_data.outputs.status == 'complete')
         run: node scripts/build.mjs

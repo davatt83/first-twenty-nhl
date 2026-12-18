@@ -95,8 +95,13 @@ async function checkDate(date){const payload=await getJSON(`${NHL}/score/${date}
    if(old&&(!old.gameId||old.gameId===String(g.id))&&date<recheckFrom){
      const finalTotal=Number(g.homeTeam.score)+Number(g.awayTeam.score);
      if(old.hp1+old.ap1>finalTotal)throw Error('Cached score now exceeds final score '+g.id);
-     rows.push(old);
-   }else rows.push(await verifiedGame(g,date));
+     // Bind older date/team-only rows to the matching official schedule ID.
+     rows.push(old.gameId ? old : {...old,gameId:String(g.id)});
+   }else{
+     const row=await verifiedGame(g,date);
+     if(old?.starters && old.gameId===row.gameId)row.starters=old.starters;
+     rows.push(row);
+   }
  }
  return{date,scheduled:scheduled.length,finals,rows,pending:pending.length};}
 // Concurrency limited to avoid burdening NHL servers and receiving throttling.

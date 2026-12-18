@@ -9,6 +9,7 @@ import {fileURLToPath} from 'node:url';
 
 const updater=fileURLToPath(new URL('./update.mjs',import.meta.url));
 const originalGame={id:'2026-12-10_MTL_TOR',gameId:'2026020001',date:'2026-12-10',away:'MTL',home:'TOR',hp1:1,ap1:0,source:'nhl-official'};
+originalGame.starters={away:{id:101,name:'Away fixture'},home:{id:102,name:'Home fixture'}};
 const originalFiles={
  'data/games-20262027.json':JSON.stringify({season:'20262027',games:[originalGame],meta:{complete:true,checkedThrough:'2026-12-10'}},null,3)+'\n\n',
  'data/coverage.json':'{ "meta": { "complete": true, "checkedThrough": "2026-12-10" }, "dates": [] }\n',
@@ -83,6 +84,7 @@ try{
     const coverage=JSON.parse(fs.readFileSync(path.join(root,'data/coverage.json'),'utf8'));
     assert.equal(db.meta.complete,true);
     assert.equal(db.games.length,3);
+    assert.deepEqual(db.games.find(g=>g.gameId===originalGame.gameId).starters,originalGame.starters);
     assert.equal(db.meta.checkedThrough,'2026-12-11');
     assert.deepEqual(db.meta.errors,[]);
     assert.deepEqual(coverage.meta,db.meta);
