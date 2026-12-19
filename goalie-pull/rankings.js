@@ -23,4 +23,4 @@
  }catch(e){document.getElementById('rankMeta').textContent='Rankings could not be loaded. Reload to retry. Your live calculator remains available.';}
 })();
 
-if(!document.getElementById("ownNetRankings")){const s=document.createElement("script");s.src="own-net.js?v=2";document.body.append(s);}
+if(!document.getElementById("ownNetRankings")){const s=document.createElement("script");s.src="own-net.js?v=3";document.body.append(s);}

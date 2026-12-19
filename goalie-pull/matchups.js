@@ -150,7 +150,7 @@ const openedDate=dateNow();
 setInterval(()=>{if(dateNow()!==openedDate)el('fixtureStatus').textContent='A new Montreal game day has begun. Reload to load today’s matchups.';},60000);
 })();
 // Load the independent descriptive ranking panel.
-{const rankingScript=document.createElement('script');rankingScript.src='rankings.js?v=2';document.body.append(rankingScript);}
+{const rankingScript=document.createElement('script');rankingScript.src='rankings.js?v=3';document.body.append(rankingScript);}
 
 // Live evidence, clock scenarios and experimental opponent adjustment.
-if(!document.getElementById('liveEvidence')) {const s=document.createElement('script');s.src='refinements.js?v=4';document.body.append(s);}
+if(!document.getElementById('liveEvidence')) {const s=document.createElement('script');s.src='refinements.js?v=5';document.body.append(s);}

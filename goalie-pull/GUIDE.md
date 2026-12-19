@@ -1,5 +1,32 @@
 # NHL Late Game Lab
 
+## December 19, 2026 · Regulation markets and pull records
+
+Choose a matchup, tap the trailing team, then set goals behind and time left. **Regulation spread** opens for each new matchup. The calculator keeps your selected tab when the clock changes. Choose **Game total** for Over prices or **Next goal** for the existing market. The shortcut on the spread card opens the chance of at least one more goal in regulation.
+
+### Reading a team's pull record
+
+Both records count games across all opponents and venues for the selected season or seasons. The model checks the last ten minutes every 30 seconds with the same deficit, five skaters per side and both goalies in. These checks can miss brief opportunities. Each game counts at most once in each record. The records can overlap.
+
+- **From the selected clock** counts a later tactical pull even if the score changes first. The denominator includes both confirmed pulls and confirmed no-pulls. This is the closest raw comparison for the weighted pull estimate.
+- **Down the selected number of goals** starts at the first qualifying check with that deficit in each game. A hit means the next tactical pull occurred down that many goals. A different deficit at the pull or no later pull counts as a miss. The record can include a chance to pull again after the goalie returned.
+- **See games and pull times** lists the two samples with links to NHL game reports. A star marks a previous confirmed pull. The breakdown also shows the broader record after excluding those games. Unresolved next decisions are counted separately and excluded from pull rates. A missing team sample has no percentage. Small team samples below 20 known games are flagged.
+- First-pull clock medians only describe recorded pulls. A pull between checks can contribute to a median even if no eligible earlier observation exists at that deficit. Timing counts and opportunity records have distinct eligibility criteria.
+
+For example, through December 14, 2026, Calgary's next pull occurred down three in 1 of 6 eligible games with a three-goal deficit. Two had a previous pull down two. Excluding those leaves 1 of 4. At exactly 6:00 the later-pull record was 1 of 2. At 3:00 it was 0 of 1. Calgary had already pulled at 5:36 in the [Anaheim game](https://www.nhl.com/gamecenter/2026020328).
+
+### Reading a price
+
+**Game total** covers half-goal Overs. Select how many more goals either team must score in total, from one to five. Optionally enter the trailing team's current goals to label the corresponding lines. At 4–1, one more goal clears 5.5 and two clear 6.5. This label uses the score for arithmetic only. The historical sample still matches the clock and deficit across scores.
+
+Regulation is the default and includes empty-net goals. If your book awards one deciding goal for any regulation tie, select **Include OT / SO (+1)**. The model adds exactly one goal in that case. Check the book's settlement rules. Customer-entered odds are for comparison. The calculator has no sportsbook feed.
+
+For each comparable game, remaining goals equal both teams' final regulation goals minus both teams' goals at the observation clock. We apply the existing market weights to the fraction reaching the chosen threshold. No fair price is shown when every comparable outcome falls on one side. The totals calculation has been checked for consistency, including the identity between one more regulation goal and the complement of no further goal. Its predictive calibration and profitability have not been independently established.
+
+Spread, Over, next-goal and empty-net results show unweighted hits and games for the selected trailing team, the leading team in its role and the whole league. These groups overlap. Games with an unclear pull can still have known scoring outcomes. The displayed model odds use the full weighted sample. Small records such as 1 of 1 provide little evidence on their own.
+
+This interface update leaves the data cutoff, verification timestamp, historical outcomes, rankings and fitted coefficients unchanged.
+
 ## December 15, 2026 update
 
 **535 completed 2026–27 regular-season games through December 14.** This update added nine games from December 13–14 and retained all 526 previously accepted games, including the October 25 baseline of 184. Successful rebuild: 2026-12-15T09:05:14.892517+00:00.
@@ -195,13 +222,12 @@ Both descriptive rankings and the experimental opponent adjustment share the Oct
 
 ## Open and use it
 
-Download **NHL_Late_Game_Calculator.html** and open it in Chrome, Safari or another modern browser. All model data and calculations are embedded. No account, server, Python installation or internet connection is needed to use the calculator. The interactive version was tested in Chromium; other browsers have not been independently tested. Share the downloaded HTML file itself, rather than a conversation-only download link.
+[Open the live calculator](https://davatt83.github.io/first-twenty-nhl/goalie-pull/) to use the daily schedule, opponent auto-selection and rankings. The standalone HTML includes the core figures and markets. The schedule and extended rankings require the published site or the served public_app directory.
 
-1. The calculator opens in **Live game**. Select the trailing and leading teams, deficit, regulation clock and whether the trailing goalie is in or out. These five choices remain visible and automatically update the estimate.
-2. Read the leading opponent's empty-net scoring chance, pull chance and median pull clock. Switch between the **Next goal** and **Full-game spread** market tabs; enter sportsbook odds only if you want the model's offered-price comparison.
-3. Open **Coach** to verify the auto-selected coach or change venue, season and game-situation settings. Next-goal settlement, coach history, full coach rankings and validation are in separate disclosures.
-4. The interface is live-only: the entered remaining clock is used directly. Planning mode is inaccessible. On the public site, Update stats reloads the latest published bundle; it does not ingest games or advance the model timestamp.
-
+1. Select the teams, deficit and regulation clock. Both goalies must still be in net.
+2. Check the team opportunity counts. Regulation spread opens first. Choose Game total or Next goal for the other markets. Offered prices are optional.
+3. Open the coach settings to verify the coach, game situation or venue. The season selector applies to every panel.
+4. Update stats reloads published files. It does not trigger a new model build.
 
 The calculator is a working historical prediction baseline. A single-year quote is an exploratory slice of that year’s games, not a separately validated model. It is **not a proven profitable betting strategy**.
 
@@ -209,12 +235,12 @@ The calculator is a working historical prediction baseline. A single-year quote 
 
 - NHL regular-season games; final 10 minutes, sampled every 30 seconds, from 0:30 through 10:00 remaining.
 - A team trailing by one, two, three or four goals.
-- Five-on-five with both goalies in, or six-on-five with the trailing goalie out. No active or delayed penalty at the input state.
+- Five-on-five with both goalies in. No active or delayed penalty at the input state.
 - Next-goal probabilities for the leading team, trailing team and no further qualifying goal. Both no-goal-loses and no-goal-refund contracts are priced.
-- Whole-game half-goal spreads from ±1.5 through ±4.5 for either team. The handicap applies to the final score including goals already scored, not just goals after placing the bet.
-- Opponent empty-net goal yes/no by the end of regulation at the estimated pull clock, conditional on goalie status. This is distinct from which team scores the next regulation goal. The panel also shows the leading opponent’s observed empty-net episode record.
+- Regulation half-goal spreads from ±1.5 through ±4.5 for either team. The handicap applies to the final score including goals already scored, not just goals after placing the bet.
+- Opponent empty-net goal yes/no by the end of regulation from the entered clock. This is distinct from which team scores the next regulation goal. The panel also shows the leading opponent’s observed empty-net episode record.
 
-Unsupported: playoffs, tied games, deficits above four, penalties at the input state, clocks below 30 seconds, live automated feeds, player-specific bets, moneylines and ±0.5/±1.0 spreads. The interface withholds prices for unsupported states and insufficient samples.
+Unsupported: playoffs, tied games, deficits above four, penalties at the input state, clocks below 30 seconds, live automated feeds, player-specific bets, moneylines and ±0.5/±1.0 spreads. The interface withholds prices for unsupported states or missing observations. Small nonempty samples are marked provisional.
 
 For the supported spread sizes, a tied regulation game cannot change its cover outcome when an OT/shootout winner receives a single deciding goal. Consequently, those full-game spreads can be settled from the regulation margin without modelling which team wins overtime. Confirm that this matches the sportsbook's convention. Because the input requires one team to be trailing, reaching overtime would require a regulation goal first; regulation-only and overtime-inclusive next-goal probabilities therefore coincide in this version. Shootout attempts do not qualify as next goals.
 
@@ -344,21 +370,9 @@ The adjusted comparison starts at the league rate, adds each coach’s average d
 A coach’s median first pull is conditional on a classified pull happening and can be misleading without the no-pull denominator. The 5:00 opportunity measure includes games with no pull, which makes the earlier/later comparison more meaningful. A coach may appear on the list despite moving teams (for example, Jim Montgomery at Boston and St. Louis). Coach identity improved the historical pull forecast on the earlier holdout; this ranking by itself was not validated as a betting strategy.
 
 
-## Planning view: estimate the first pull without entering a clock
+## Live empty-net goal odds
 
-The **Plan ahead** view uses a fixed reference state; **Live game** is the default. Choose the trailing team and coach, opponent, score deficit, venue, goalie state, and historical seasons. For a goalie still in net at five on five, it assumes the team is trailing by the chosen margin at **10:00 remaining**. It uses matching 10:00 historical snapshots and the model's validated coach/team/opponent weighting to estimate the first future pull clock, its 25th–75th percentile window conditional on a pull, and the probability a pull has occurred by 5:00, 3:00, 2:00 and 1:00. Those cumulative probabilities divide by games with a known future pull outcome and include games with no pull; uncertain labels are disclosed separately. The underlying observation may later change deficit or include other events; this is a planning forecast conditional on the 10:00 reference state, not a claim that the current score will persist. Unsupported strata are withheld. If the goalie is already out, there is no first-pull forecast. Switch to **Live game** to enter the actual remaining clock and see next-goal and full-game spread prices; these are conditional on the live state, not prices derived from a prospective pull time. The planning timing estimates themselves have not been separately tested for calibration at each displayed clock threshold.
-
-
-## Opponent empty-net goal odds at the projected pull time
-
-The planning view estimates a coach-informed median pull clock, conditional on a future classified pull, and rounds to the nearest 30-second historical snapshot. It then independently compares two supported conditions with the same selected deficit, venue, trailing team and leading opponent: trailing goalie still in (five on five), and trailing goalie already out (six on five). No exact score is needed for the empty-net outcome. Each price uses the held-out-selected market weights for teams, division and recency; the validated coach weight for market outcomes is zero. Coach selection changes the estimated pull clock, and can therefore change the historical state used for these *conditional* prices.
-
-“Opponent empty-net goal” is **at least one goal scored into the trailing team's unguarded net before regulation ends**, whether or not it is the next goal. The reverse “no opponent empty-net goal” is also displayed. Fair decimal odds are `1 / p` where both win and loss occurred; American odds accompany them. The opponent's next regulation goal is shown separately: it includes ordinary goals and assumes a no-further-goal result loses the opponent selection. The optional full-game spread is from the same conditional game state.
-
-The opponent's descriptive empty-net episode record reports goals, screened episodes and time exposed. Its numerator and denominator differ from the state-based forecast, so do not interchange the two percentages. A goalie may return and be pulled again later; the forecast looks for any future opponent empty-net goal. The before/after rows describe different groups of historical games and do not estimate the causal effect of a pull. The goalie may not be pulled at the median clock; the deficit may change first. The empty-net goal estimates and scenario odds have not been independently calibrated against sportsbook prices or tested for profitability. The goalie-in and goalie-out snapshots are conditional quotes for that future state, not current fair odds for a wager placed earlier. Bookmaker next-goal and empty-net-specific settlement rules should be checked against these definitions.
-
-The source package retains final regulation score reconstruction and a regulation-only team-total calculation for future analysis. The main planning interface now centers the opponent's empty-net goal because team totals require an exact future score and have not been separately validated.
-
+The opponent empty-net goal estimate is the chance that the leading team scores into the trailing team’s unguarded net at least once between the entered time and the end of regulation. The team may later reinsert its goalie or pull again. The historical scoring rate per empty-net episode and the next-goal probability answer different questions. The planning interface and goalie-out menu are retired.
 
 ## League-wide coach pull aggression rank
 
@@ -372,7 +386,7 @@ A separate cross-franchise check of 14 coaches with at least 10 eligible games a
 
 ## Compact live workflow
 
-The live controls cover the teams, goal deficit and regulation clock. The season selector appears with the live controls. Coach and venue are inside the advanced settings. next-goal and spread prices appear in one-tap tabs below the empty-net estimate. The current fitted market weights for individual teams, coach and venue are zero, while the pull model retains coach and team weights. Division is the only nonzero historical matching boost for the market model. This is a fitted-model audit, not a claim that the true effect of home ice or team quality is zero. See `NHL_Live_Interface_Audit.md` in the source package for the input-priority rationale, model limits and interaction checks.
+The live controls cover the teams, goal deficit and regulation clock. The season selector appears with the live controls. Coach and venue are inside the advanced settings. Regulation spread, Game total and Next goal appear below the team pull records. The current fitted market weights for individual teams, coach and venue are zero, while the pull model retains coach and team weights. Division is the only nonzero historical matching boost for the market model. This is a fitted-model audit, not a claim that the true effect of home ice or team quality is zero. See `NHL_Live_Interface_Audit.md` in the source package for the input-priority rationale, model limits and interaction checks.
 
 
 ## Strong recent-season weighting for the median pull clock
