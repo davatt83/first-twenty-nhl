@@ -2,7 +2,7 @@
 
 ## December 19, 2026 · Regulation markets and pull records
 
-Choose a matchup, tap the trailing team, then set goals behind and time left. **Regulation spread** opens for each new matchup. The calculator keeps your selected tab when the clock changes. Choose **Game total** for Over prices or **Next goal** for the existing market. The shortcut on the spread card opens the chance of at least one more goal in regulation.
+Choose a matchup, tap the trailing team, then set goals behind and time left. **Regulation spread** opens for each new matchup. The leading team starts at −1.5, −2.5, −3.5 or −4.5 for a lead of one, two, three or four goals respectively. Changing the deficit or matchup resets that line and clears the old sportsbook price. A manual handicap stays in place when you adjust the clock or switch tabs. The calculator keeps your selected tab when the clock changes. Choose **Game total** for Over prices or **Next goal** for the existing market. The shortcut on the spread card opens the chance of at least one more goal in regulation.
 
 ### Reading a team's pull record
 

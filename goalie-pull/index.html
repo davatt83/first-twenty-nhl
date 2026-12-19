@@ -270,9 +270,25 @@ function setMarket(tab){
   button.tabIndex=key===tab?0:-1;
  }
 }
+// A change of game or margin starts a new line. Clock updates keep manual picks.
+function defaultSpread(){
+ $('spreadSide').value='leading';
+ $('handicap').value=String(-Number($('deficit').value)-0.5);
+ $('spreadPrice').value='';
+}
+function gameKey(){
+ return [$('fixtureGame')?.value||'',$('trailing').value,$('leading').value,$('deficit').value].join('/');
+}
+let lastGame=gameKey();
+defaultSpread();
 function freshGame(){
+ // Loading the daily schedule can re-announce the same manual teams.
+ const key=gameKey();
+ if(key===lastGame)return;
+ lastGame=key;
+ defaultSpread();
  setMarket('spread');
- for(const id of ['nextPrice','spreadPrice','scoreGoals','totalPrice'])$(id).value='';
+ for(const id of ['nextPrice','scoreGoals','totalPrice'])$(id).value='';
  $('moreGoals').value='1';$('totalRule').value='reg';
  $('pullAudit').open=false;
 }
@@ -401,7 +417,11 @@ $('jumpTotal').addEventListener('click',()=>{
  $('moreGoals').value='1';$('totalRule').value='reg';setMarket('total');renderMarkets();$('tabTotal').focus();
 });
 for(const id of ['leading','trailing'])$(id).addEventListener('change',freshGame);
-$('deficit').addEventListener('change',()=>{for(const id of ['nextPrice','spreadPrice','totalPrice','scoreGoals'])$(id).value='';});
+$('deficit').addEventListener('change',()=>{
+ lastGame=gameKey();
+ defaultSpread();
+ for(const id of ['nextPrice','totalPrice','scoreGoals'])$(id).value='';
+});
 for(const [kind,fields] of Object.entries({total:['totalRule','moreGoals'],spread:['spreadSide','handicap'],next:['horizon','noGoal','nextSide']})){
  for(const id of fields)$(id).addEventListener('change',()=>{$(kind+'Price').value='';});
 }
