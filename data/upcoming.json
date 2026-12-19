@@ -1,7 +1,7 @@
 {
   "source": "NHL official daily score endpoint",
   "timezone": "America/Toronto",
-  "fetchedAt": "2026-12-19T22:53:43.003Z",
+  "fetchedAt": "2026-12-19T23:21:11.089Z",
   "date": "2026-12-19",
   "through": "2026-12-26",
   "days": [
@@ -32,7 +32,7 @@
           "away": "UTA",
           "home": "EDM",
           "startUTC": "2026-12-19T20:30:00Z",
-          "status": "LIVE",
+          "status": "FINAL",
           "scheduleState": "OK"
         },
         {
