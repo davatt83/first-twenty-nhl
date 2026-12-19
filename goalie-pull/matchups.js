@@ -37,7 +37,7 @@ const refreshStatus=document.createElement('span');refreshStatus.id='refreshStat
 refreshStatus.textContent='Reloads published stats and matchups. Model updates are scheduled Tuesdays at 4 a.m. Montreal time. Matchups refresh daily.';
 modelStatus.append(refreshButton,refreshStatus);
 const refreshKey='nhl-published-refresh-v1';
-const liveIds=['trailing','leading','home','deficit','clock','season'];
+const liveIds=['awayTeam','homeTeam','awayScore','homeScore','clock','season','situation'];
 refreshButton.addEventListener('click',async()=>{
  refreshButton.disabled=true;refreshButton.textContent='Checking…';
  refreshStatus.textContent='Checking the published model and both ranking datasets…';
@@ -50,7 +50,7 @@ refreshButton.addEventListener('click',async()=>{
   const next=JSON.parse(doc.getElementById('model-data')?.textContent||'null');
   if(!next||!Array.isArray(next.teams)||!next.dataThrough)throw Error('The published model did not pass validation.');
   for(const response of responses.slice(1)){const j=await response.json();const view=j.views?.[next.latestSeason],rows=view?.teams||view;if(!j.dataThrough||j.dataThrough!==next.dataThrough||!Array.isArray(rows)||new Set(rows.map(r=>r.team)).size!==32||rows.length!==32)throw Error('A published ranking dataset did not pass validation.');}
-  const state={token:page.searchParams.get('_refresh'),previousThrough:data.dataThrough,date:el('fixtureDate').value,game:el('fixtureGame').value,side:el('fixtureHome').getAttribute('aria-pressed')==='true'?'home':el('fixtureAway').getAttribute('aria-pressed')==='true'?'away':null,values:Object.fromEntries(liveIds.map(id=>[id,el(id)?.value]))};
+  const state={token:page.searchParams.get('_refresh'),previousThrough:data.dataThrough,date:el('fixtureDate').value,game:el('fixtureGame').value,values:Object.fromEntries(liveIds.map(id=>[id,el(id)?.value]))};
   sessionStorage.setItem(refreshKey,JSON.stringify(state));
   refreshStatus.textContent='Published files validated. Loading them now…';
   location.replace(page.href);
@@ -65,12 +65,18 @@ function restoreAfterRefresh(){
   if(!saved||saved.token!==new URL(location.href).searchParams.get('_refresh'))return;
   sessionStorage.removeItem(refreshKey);
   el('fixtureDate').value=saved.date;draw();
-  if(saved.game&&Array.from(el('fixtureGame').options).some(o=>o.value===saved.game)){
-   el('fixtureGame').value=saved.game;selectGame();if(saved.side)chooseSide(saved.side==='home');
+  const values=saved.values||{};
+  const day=schedule?.days.find(d=>d.date===saved.date);
+  const match=day?.games.find(g=>String(g.id)===saved.game);
+  const same=match&&data.teams[+values.awayTeam]===match.away&&data.teams[+values.homeTeam]===match.home;
+  if(same&&Array.from(el('fixtureGame').options).some(o=>o.value===saved.game))el('fixtureGame').value=saved.game;
+  for(const id of ['clock','season','situation']){
+   const field=el(id);
+   if(Array.from(field.options).some(o=>o.value===values[id]))field.value=values[id];
   }
-  for(const id of liveIds){const value=saved.values?.[id],field=el(id);if(field&&value!==undefined&&Array.from(field.options||[]).some(o=>o.value===value))field.value=value;}
   el('season').dispatchEvent(new Event('change'));
-  el('trailing').dispatchEvent(new Event('change'));
+  const complete=['awayTeam','homeTeam','awayScore','homeScore'].every(id=>typeof values[id]==='string');
+  selectGame(complete?values:null);
   const checked=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'numeric',minute:'2-digit'}).format(new Date());
   refreshStatus.textContent='Published files reloaded at '+checked+' ET. '+(saved.previousThrough===data.dataThrough?'Model coverage is unchanged: games through ':'Model now includes games through ')+formatModelDate(data.dataThrough)+'. Each ranking shows its own coverage date. Schedule status appears below. This does not trigger a new data rebuild.';
   const clean=new URL(location.href);clean.searchParams.delete('_refresh');history.replaceState(null,'',clean.href);
@@ -81,45 +87,25 @@ function restoreAfterRefresh(){
 const dateNow=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const panel=document.createElement('section');
 panel.className='panel';panel.id='dailyMatchups';
-panel.innerHTML='<h2>Choose a game</h2><label class="compact-label">Game day<input id="fixtureDate" type="date"></label><label class="compact-label" style="margin-top:8px">Matchup · away @ home<select id="fixtureGame"><option value="">Manual team selection</option></select></label><p id="fixtureStatus" class="small" role="status">Loading the NHL schedule…</p><div id="fixtureSides" hidden><p class="small">Which team is trailing?</p><div class="two"><button type="button" id="fixtureAway"></button><button type="button" id="fixtureHome"></button></div><p id="fixtureVenue" class="small"></p></div>';
+panel.innerHTML='<h2>Choose a game</h2><label class="compact-label">Game day<input id="fixtureDate" type="date"></label><label class="compact-label" style="margin-top:8px">Matchup · away @ home<select id="fixtureGame"><option value="">Manual team selection</option></select></label><p id="fixtureStatus" class="small" role="status">Loading the NHL schedule…</p>';
 document.querySelector('.inputs').before(panel);
 el('fixtureDate').value=dateNow();
-let schedule=null,selected=null;
-const teamLabels=['trailing','leading'].map(id=>el(id).closest('label'));
-const name=code=>Array.from(el('trailing').options).find(o=>+o.value===data.teams.indexOf(code))?.textContent||code;
-function unlock(){document.querySelectorAll('.inputs select,.inputs input,.inputs button').forEach(x=>x.disabled=false);}
-function manual(){
- unlock();
- selected=null;teamLabels.forEach(x=>x.hidden=false);el('home').disabled=false;el('fixtureSides').hidden=true;
- el('results').hidden=false;
- el('trailing').dispatchEvent(new Event('change'));
-}
-function chooseSide(home){
- if(!selected)return;
- unlock();el('home').disabled=true;
- const tr=home?selected.home:selected.away,le=home?selected.away:selected.home;
- el('trailing').value=String(data.teams.indexOf(tr));el('leading').value=String(data.teams.indexOf(le));el('home').value=home?'1':'0';
- el('fixtureAway').className=home?'secondary':'';
- el('fixtureHome').className=home?'':'secondary';
- el('fixtureAway').setAttribute('aria-pressed',String(!home));el('fixtureHome').setAttribute('aria-pressed',String(home));
- el('fixtureVenue').textContent=name(tr)+' trailing · '+(home?'Home':'Away')+' · set goals behind and time left.';
- el('trailing').dispatchEvent(new Event('change'));
-}
-function selectGame(){
+let schedule=null;
+function selectGame(restored=null){
  const day=schedule?.days.find(d=>d.date===el('fixtureDate').value);
- selected=day?.games.find(g=>g.id===el('fixtureGame').value)||null;
- if(!selected){manual();return;}
- teamLabels.forEach(x=>x.hidden=true);el('home').disabled=true;el('fixtureSides').hidden=false;
- el('fixtureAway').textContent=name(selected.away)+' · Away';el('fixtureHome').textContent=name(selected.home)+' · Home';
- for(const id of ['fixtureAway','fixtureHome']){el(id).className='secondary';el(id).setAttribute('aria-pressed','false');}
- el('fixtureVenue').textContent='Select the trailing team to load this matchup.';
- el('results').hidden=true;el('error').hidden=true;
- document.querySelectorAll('.inputs select,.inputs input,.inputs button').forEach(x=>x.disabled=true);
+ const game=day?.games.find(g=>String(g.id)===el('fixtureGame').value);
+ el('teamPicker').hidden=!!game;
+ if(!game&&restored){
+  for(const id of ['awayTeam','homeTeam']){
+   const select=el(id);
+   if(Array.from(select.options).some(o=>o.value===restored[id]))select.value=restored[id];
+  }
+ }
+ window.setScoreMatchup(game?.away,game?.home,restored);
 }
 function draw(){
  const date=el('fixtureDate').value,day=schedule?.days.find(d=>d.date===date);
  el('fixtureGame').replaceChildren(new Option('Manual team selection',''));
- manual();
  if(!day){el('fixtureStatus').textContent='Schedule unavailable for this date. Use manual team selection.';return;}
  for(const g of day.games){
   if(!data.teams.includes(g.away)||!data.teams.includes(g.home)||['POST','CNCL'].includes(g.scheduleState))continue;
@@ -129,12 +115,10 @@ function draw(){
  const count=el('fixtureGame').options.length-1;
  const checked=new Date(schedule.fetchedAt);
  const stale=Date.now()-checked.getTime()>36*3600000;
- el('fixtureStatus').textContent=(count?count+' games':'No scheduled regular-season games')+' · times in Montreal. Schedule checked '+checked.toLocaleString('en-CA',{timeZone:'America/Toronto',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET.'+(stale?' Older schedule — confirm any changes.':'')+' Scores and clock are entered manually.';
+ el('fixtureStatus').textContent=(count?count+' games':'No scheduled regular-season games')+' · times in Montreal. Schedule checked '+checked.toLocaleString('en-CA',{timeZone:'America/Toronto',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET.'+(stale?' Older schedule — confirm any changes.':'')+' Enter the score and time left below.';
 }
-el('fixtureDate').addEventListener('change',draw);
-el('fixtureGame').addEventListener('change',selectGame);
-el('fixtureAway').addEventListener('click',()=>chooseSide(false));
-el('fixtureHome').addEventListener('click',()=>chooseSide(true));
+el('fixtureDate').addEventListener('change',()=>{draw();selectGame();});
+el('fixtureGame').addEventListener('change',()=>selectGame());
 for(const url of ['https://raw.githubusercontent.com/davatt83/first-twenty-nhl/main/data/upcoming.json','./upcoming.json']){
  try{
  const r=await fetch(url+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)});
@@ -153,4 +137,4 @@ setInterval(()=>{if(dateNow()!==openedDate)el('fixtureStatus').textContent='A ne
 {const rankingScript=document.createElement('script');rankingScript.src='rankings.js?v=3';document.body.append(rankingScript);}
 
 // Live evidence, clock scenarios and experimental opponent adjustment.
-if(!document.getElementById('liveEvidence')) {const s=document.createElement('script');s.src='refinements.js?v=5';document.body.append(s);}
+if(!document.getElementById('liveEvidence')) {const s=document.createElement('script');s.src='refinements.js?v=6';document.body.append(s);}

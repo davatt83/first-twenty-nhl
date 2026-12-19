@@ -83,8 +83,8 @@ async function loadAttack(){
 }
 loadAttack();
 
-// Run after the calculator's own handlers, including matchup-side programmatic changes.
-document.querySelectorAll('select,input').forEach(el=>el.addEventListener('change',()=>queueMicrotask(render)));render();
+// Update all panels on typed scores, including lead changes and cleared scores.
+document.addEventListener('nhl:estimate',render);render();
 async function get(name){const r=await fetch(name,{cache:'no-store'});if(!r.ok)throw Error(name);return r.json();}
 get('own-net-rankings.json').then(x=>{own=x;render();}).catch(()=>{profile.innerHTML='<h3>Team evidence unavailable</h3><p>Reload to retry. Live predictions remain available.</p>';});
 const research=section('opponentAdjusted','Opponent-adjusted performance · experimental');research.className='panel';scoringBoard.after(research);

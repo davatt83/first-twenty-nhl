@@ -2,7 +2,11 @@
 
 ## December 19, 2026 · Regulation markets and pull records
 
-Choose a matchup, tap the trailing team, then set goals behind and time left. **Regulation spread** opens for each new matchup. The leading team starts at −1.5, −2.5, −3.5 or −4.5 for a lead of one, two, three or four goals respectively. Changing the deficit or matchup resets that line and clears the old sportsbook price. A manual handicap stays in place when you adjust the clock or switch tabs. The calculator keeps your selected tab when the clock changes. Choose **Game total** for Over prices or **Next goal** for the existing market. The shortcut on the spread card opens the chance of at least one more goal in regulation.
+Choose the matchup and enter the **away score, home score and time left**. You can also paste a score such as 4–1 into either box, away team first. For manual entry, select the away and home teams. The calculator detects the leader, trailing team, venue and trailing coach.
+
+**Regulation spread** opens first for a new game. A 4–1 score selects the leader at **−3.5** and **Over 5.5**. The default spread is the negative of the lead plus half a goal in magnitude. The Over line is the combined score plus half a goal. The shortcut shows that regulation Over directly. A new score resets both lines and clears old sportsbook prices. Clock or tab changes preserve your manual lines. A new matchup clears the scores. Update stats restores both scores and recalculates the defaults.
+
+Blank, tied or invalid scores and leads above four goals produce no estimate. The current score identifies the sides and sets the lines. The historical sample still uses the deficit, clock and selected season across all scorelines. No new forecasting coefficients were fitted.
 
 ### Reading a team's pull record
 
@@ -17,7 +21,7 @@ For example, through December 14, 2026, Calgary's next pull occurred down three 
 
 ### Reading a price
 
-**Game total** covers half-goal Overs. Select how many more goals either team must score in total, from one to five. Optionally enter the trailing team's current goals to label the corresponding lines. At 4–1, one more goal clears 5.5 and two clear 6.5. This label uses the score for arithmetic only. The historical sample still matches the clock and deficit across scores.
+**Game total** covers half-goal Overs. Select how many more goals either team must score in total, from one to five. At 4–1, one more goal clears 5.5 and two clear 6.5. This label uses the score for arithmetic only. The historical sample still matches the clock and deficit across scores.
 
 Regulation is the default and includes empty-net goals. If your book awards one deciding goal for any regulation tie, select **Include OT / SO (+1)**. The model adds exactly one goal in that case. Check the book's settlement rules. Customer-entered odds are for comparison. The calculator has no sportsbook feed.
 
@@ -31,7 +35,7 @@ This interface update leaves the data cutoff, verification timestamp, historical
 
 **535 completed 2026–27 regular-season games through December 14.** This update added nine games from December 13–14 and retained all 526 previously accepted games, including the October 25 baseline of 184. Successful rebuild: 2026-12-15T09:05:14.892517+00:00.
 
-Choose the matchup and trailing team, then enter goals behind and time left. The default uses 2026–27 only. The prior season and combined sample remain available. Estimates assume regular-season 5-on-5 before the pull. The matchup schedule refreshes separately; Update stats reloads published files.
+Choose the matchup, then enter both scores and time left. The default uses 2026–27 only. The prior season and combined sample remain available. Estimates assume regular-season 5-on-5 before the pull. The matchup schedule refreshes separately; Update stats reloads published files.
 
 Daily and weekly NHL schedules and the secondary game list agreed. The audit checked final status, regulation endings, recorded goals, rosters, shifts and all 1,070 dated bench assignments. For every new game, both official time-on-ice reports matched the shift feed's on-ice intervals, and player minutes matched the box score. Previously reconciled shifts were retained unchanged.
 
@@ -41,7 +45,7 @@ The current-season model contains 6,775 situations from 465 qualifying games. Th
 
 ## December 13, 2026 update
 
-Choose a matchup and tap the trailing team. Set **Goals behind** and **Time left**. Live estimates assume regular-season 5-on-5 with both goalies in and no active or delayed penalty. This includes the 30- and 60-second comparisons. The historical tables still measure empty-net play for both teams.
+Choose a matchup and enter both scores and **Time left**. Live estimates assume regular-season 5-on-5 with both goalies in and no active or delayed penalty. This includes the 30- and 60-second comparisons. The historical tables still measure empty-net play for both teams.
 
 The model opens on **2026–27 only**. The Stats season selector changes the live estimates, coach and team histories, scoring table, both empty-net rankings and opponent adjustments together. Select 2025–26 or both seasons to compare. A scenario with no matching games stays unpriced. The recency control applies only when both seasons are selected.
 
@@ -224,7 +228,7 @@ Both descriptive rankings and the experimental opponent adjustment share the Oct
 
 [Open the live calculator](https://davatt83.github.io/first-twenty-nhl/goalie-pull/) to use the daily schedule, opponent auto-selection and rankings. The standalone HTML includes the core figures and markets. The schedule and extended rankings require the published site or the served public_app directory.
 
-1. Select the teams, deficit and regulation clock. Both goalies must still be in net.
+1. Select the matchup, enter the away and home scores and choose the regulation clock. Both goalies must still be in net.
 2. Check the team opportunity counts. Regulation spread opens first. Choose Game total or Next goal for the other markets. Offered prices are optional.
 3. Open the coach settings to verify the coach, game situation or venue. The season selector applies to every panel.
 4. Update stats reloads published files. It does not trigger a new model build.
@@ -386,7 +390,7 @@ A separate cross-franchise check of 14 coaches with at least 10 eligible games a
 
 ## Compact live workflow
 
-The live controls cover the teams, goal deficit and regulation clock. The season selector appears with the live controls. Coach and venue are inside the advanced settings. Regulation spread, Game total and Next goal appear below the team pull records. The current fitted market weights for individual teams, coach and venue are zero, while the pull model retains coach and team weights. Division is the only nonzero historical matching boost for the market model. This is a fitted-model audit, not a claim that the true effect of home ice or team quality is zero. See `NHL_Live_Interface_Audit.md` in the source package for the input-priority rationale, model limits and interaction checks.
+The live controls cover the teams, current score and regulation clock. The season selector appears with the live controls. The score determines the trailing team’s venue. You can override the coach in the advanced settings. Regulation spread, Game total and Next goal appear below the team pull records. The current fitted market weights for individual teams, coach and venue are zero, while the pull model retains coach and team weights. Division is the only nonzero historical matching boost for the market model. This is a fitted-model audit, not a claim that the true effect of home ice or team quality is zero. See `NHL_Live_Interface_Audit.md` in the source package for the input-priority rationale, model limits and interaction checks.
 
 
 ## Strong recent-season weighting for the median pull clock

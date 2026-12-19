@@ -1,10 +1,10 @@
 # Live model refinements
 
-Load `refinements.js?v=5` immediately before `matchups.js?v=markets-1`. Keep `own-net.js?v=3` and the versioned ranking loader. Use window.bindStatsSeason to synchronize every table with the selected season, which defaults to the latest verified season. No prediction coefficients are changed.
+Load `refinements.js?v=6` immediately before `matchups.js?v=score-1`. Keep `own-net.js?v=3` and the versioned ranking loader. Use window.bindStatsSeason to synchronize every table with the selected season, which defaults to the latest verified season. No prediction coefficients are changed.
 
 ## Regulation and team records
 
-Preserve the Regulation spread default on a new matchup and the Game total and Next goal tabs. Rebuild with build_app.py so the embedded gameDates and pullEvents stay aligned with the screened states and tactical episodes. Keep the two distinct opportunity samples and exclude unknown labels from each pull denominator. Use the individual regulation scores and goals at the clock to derive additional goals, never a product of team probabilities. See GUIDE.md for the full definitions. Run node test_markets.js and python test_pre_pull.py PUBLIC_APP DATA_THROUGH in the source package on each rebuild. Also preserve the versioned own-net and rankings loaders.
+Preserve the away and home score fields. Infer the trailing team and venue from the score. Default to Regulation spread on a new matchup. Recalculate both lines on a score change. Keep manual overrides on clock changes and retain the Game total and Next goal tabs. Rebuild with build_app.py so the embedded gameDates and pullEvents stay aligned with the screened states and tactical episodes. Keep the two distinct opportunity samples and exclude unknown labels from each pull denominator. Use the individual regulation scores and goals at the clock to derive additional goals, never a product of team probabilities. See GUIDE.md for the full definitions. Run node test_markets.js and python test_pre_pull.py PUBLIC_APP DATA_THROUGH in the source package on each rebuild. Also preserve the versioned own-net and rankings loaders.
 
 ## Evidence
 
