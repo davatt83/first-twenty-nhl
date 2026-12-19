@@ -1,12 +1,47 @@
 # NHL Late Game Lab
 
+## December 19, 2026 · Comparing fair prices
+
+**League** is the primary estimate. **Matchup** is an experimental comparison. Select a game, enter both scores and choose the time remaining. The Regulation spread and Game total tabs show the probability, decimal odds and American odds for both methods. The Regulation tab also previews the price for one more goal. The same comparison is available for next goal and the leader scoring into an empty net. No additional input is required.
+
+Expand **How the matchup changes the odds** to see how often your selected result occurred in four groups. For example, among 42 games with a three-goal lead at 3:00 through December 14, the leader covered −3.5 in 4 of 6 when the goalie left before any further goal, 0 of 3 when a goal came before a later pull, 3 of 31 with no recorded tactical pull and 1 of 2 with unclear status. These counts describe past outcomes. They cannot tell us how a particular game would have ended if the coach had chosen differently.
+
+At Calgary 1, Edmonton 4 with 3:00 left in the current season through December 14, the Edmonton −3.5 baseline was 19.3% (+418) and the comparison was 21.1% (+374). Over 5.5 was 36.8% (+171) and 36.4% (+175). The two markets can move in opposite directions. One more goal by either team wins the Over. A cover requires Edmonton to extend the margin by the horn.
+
+### What goes into each estimate
+
+1. The baseline uses the same clock, margin, season selection and goalie state across all qualifying games. Matching the division context doubles a game's weight. The baseline does not add a team or coach premium.
+2. The alternative groups those games by when the trailing team's next confirmed tactical pull happened. A pull before a goal is split into the next 60 seconds and later. A third group includes no later pull or a goal before the pull. The raw hit table separates the latter two. A pull followed by a scoreless finish counts as a pull before any further goal. Unclear pull decisions keep their baseline weights.
+3. For resolved games the pull calculation starts with weight 1 and adds 8 for a matching trailing team, 8 for a matching leader and 24 for a matching trailing coach if known. In the combined view the previous season gets a 0.75 factor. For each group the alternative blends that share with the weighted baseline share. The fraction assigned to the pull calculation is its effective sample size divided by that size plus 20. Sparse coach histories can still be noisy. The end-of-regulation pull forecast separately includes decisions made after a goal.
+4. Inside each group the alternative accounts for goals and time spent without a goal. Verified shifts supply 5-on-5 and screened 5-on-6 exposure while the original leader is ahead by one to four in the final ten minutes. The calculator compares goals for and against in each team role with expected counts from league rates at leads of one, two or three to four. It adds a prior at the league rate equivalent to 60 minutes at 5-on-5 or 20 minutes at 5-on-6. A missing role contributes a neutral multiplier. The geometric mean of both sides' ratios for each scoring direction is bounded between 2/3 and 1.5.
+5. For a scoring multiplier m, observed goals g and league expected goals e over the remaining exposure, the likelihood ratio is m^g × exp(−e × (m−1)). Products for a game are bounded between 0.5 and 2. Each resolved group's weights then sum to its target share. Goals and time outside those two situations still count for settlement but receive no scoring adjustment. The descriptive ranking coefficients never enter the calculation.
+6. The same final weights price the spread, total, next goal and empty-net result, including alternative lines and settlement options. The adjustment uses the order of events in historical games. It never assumes knowledge of the next event in the game being priced. A blank or tied score still gives no quote.
+
+The matchup estimate requires two teams, at least 20 matching games, at least 10 resolved pull decisions, at least 10 effective adjusted observations and some team or coach evidence. Otherwise only the baseline is shown. The provisional baseline flags remain in force. The shrinkage and minimums above are design choices under evaluation. An estimate with no recorded wins or no losses is **Unpriced**. The calculator then suppresses estimated returns in both the display and export. A displayed historical 100% does not imply certainty. With a next-goal refund, quoted odds exclude pushes while the displayed event probability is unconditional.
+
+### Accuracy and ongoing checks
+
+Open **How accurate are the two estimates?** for the current-season comparison. From November 1 through December 14, 2026, the Tuesday replay included 3,414 eligible observations across 268 games. Of these, 696 observations from 219 games were in the final three minutes. The experimental method fell back to baseline for 211 and 83 observations respectively. The numbers below are Brier scores. Smaller scores mean lower average squared probability error.
+
+| Regulation outcome | League, last 10 min | Matchup, last 10 min | League, last 3 min | Matchup, last 3 min |
+|---|---:|---:|---:|---:|
+| Leader covers the default spread | 0.21006 | 0.21122 | 0.14480 | 0.14437 |
+| One more goal | 0.18632 | 0.18673 | 0.17560 | 0.17498 |
+| Leader scores next | 0.21582 | 0.21670 | 0.14732 | 0.14656 |
+| Trailing team scores next | 0.19788 | 0.19747 | 0.09796 | 0.09767 |
+| Leader scores into an empty net | 0.20446 | 0.20570 | 0.14078 | 0.14096 |
+
+Each game has equal weight after averaging its observations. Forecasts use only earlier dates in the season and the coach on that game date. The weekly simulation uses games completed through the Monday before the applicable Tuesday refresh. The source also runs a daily simulation. The direction of the small improvement in late covers and Overs held in both tests, but all five weekly comparisons included zero in the approximate paired 95% intervals for both windows. Repeated opponents and shared training periods add uncertainty. This is a retrospective comparison, not a test of betting returns.
+
+The weekly rebuild separately evaluates games dated December 20, 2026 onward using these same rules. That later sample overlaps the cumulative table once results arrive. The comparison always tests the current season on fixed dates, even when viewing a different season in the calculator. The league baseline remains primary. This release does not change game coverage, refresh timestamps or ranking values.
+
 ## December 19, 2026 · Regulation markets and pull records
 
 Choose the matchup and enter the **away score, home score and time left**. You can also paste a score such as 4–1 into either box, away team first. For manual entry, select the away and home teams. The calculator detects the leader, trailing team, venue and trailing coach.
 
 **Regulation spread** opens first for a new game. A 4–1 score selects the leader at **−3.5** and **Over 5.5**. The default spread is the negative of the lead plus half a goal in magnitude. The Over line is the combined score plus half a goal. The shortcut shows that regulation Over directly. A new score resets both lines and clears old sportsbook prices. Clock or tab changes preserve your manual lines. A new matchup clears the scores. Update stats restores both scores and recalculates the defaults.
 
-Blank, tied or invalid scores and leads above four goals produce no estimate. The current score identifies the sides and sets the lines. The historical sample still uses the deficit, clock and selected season across all scorelines. No new forecasting coefficients were fitted.
+Blank, tied or invalid scores and leads above four goals produce no estimate. The current score identifies the sides and sets the lines. The historical sample still uses the deficit, clock and selected season across all scorelines. The original fitted coefficients remain in the baseline.
 
 ### Reading a team's pull record
 
@@ -25,9 +60,9 @@ For example, through December 14, 2026, Calgary's next pull occurred down three 
 
 Regulation is the default and includes empty-net goals. If your book awards one deciding goal for any regulation tie, select **Include OT / SO (+1)**. The model adds exactly one goal in that case. Check the book's settlement rules. Customer-entered odds are for comparison. The calculator has no sportsbook feed.
 
-For each comparable game, remaining goals equal both teams' final regulation goals minus both teams' goals at the observation clock. We apply the existing market weights to the fraction reaching the chosen threshold. No fair price is shown when every comparable outcome falls on one side. The totals calculation has been checked for consistency, including the identity between one more regulation goal and the complement of no further goal. Its predictive calibration and profitability have not been independently established.
+For each comparable game, remaining goals equal both teams' final regulation goals minus both teams' goals at the observation clock. For the baseline we apply the existing market weights to the fraction reaching the chosen threshold. No fair price is shown when every comparable outcome falls on one side. The totals calculation has been checked for consistency, including the identity between one more regulation goal and the complement of no further goal. Its predictive calibration and profitability have not been independently established.
 
-Spread, Over, next-goal and empty-net results show unweighted hits and games for the selected trailing team, the leading team in its role and the whole league. These groups overlap. Games with an unclear pull can still have known scoring outcomes. The displayed model odds use the full weighted sample. Small records such as 1 of 1 provide little evidence on their own.
+Spread, Over, next-goal and empty-net results show unweighted hits and games for the selected trailing team, the leading team in its role and the whole league. These groups overlap. Games with an unclear pull can still have known scoring outcomes. Each method uses the same game sample with its own weights. Small records such as 1 of 1 provide little evidence on their own.
 
 This interface update leaves the data cutoff, verification timestamp, historical outcomes, rankings and fitted coefficients unchanged.
 
@@ -277,7 +312,7 @@ Two parameter sets were selected independently on the validation season:
 
 The market objective combines next-goal log loss and leading-team −1.5 Brier score. The pull objective is Brier score for a pull within 60 seconds among goalie-in states with known pull outcomes. Settings were chosen from 72 candidates on 2024–25, using 2021–22 through 2023–24 for fitting. Final evaluation uses 2025–26 with the first four seasons as its historical pool. The delivered calculator then pools all five seasons with these settings frozen.
 
-**Team weights were not retained for market prices.** They worsened the chosen validation objective. Team and opponent weights were retained for pull timing. As a result, changing teams within the same division category can change pull estimates and historical profiles without changing market odds. This is an evidence-driven limitation, not a hidden fixed-price bug. The tool does not force a presumed team advantage into the betting prices.
+**The original fitted league baseline retained no individual team weight for prices.** The team and opponent weights had worsened the chosen validation objective. The separate pull calculation retained them. The experimental comparison uses that information through the order of events and accounts for the two teams’ scoring and conceding histories.
 
 ## Held-out results
 
@@ -326,7 +361,7 @@ Sources: [NHL_DB archive](https://huggingface.co/datasets/RentoSaijo/NHL_DB), [n
 
 Historical coaching tenures are linked to game dates, then to the trailing team’s coach at that game. The sample includes **65 historical coaches** and **1 unknown assignment among 13,120 team-games**. The unknown game remains in pooled team data without a coach match. [Dated tenures](https://statvault.org/coaches/nhl) and [game dates](https://morehockeystats.com/data/files) are compiled third-party data. The selector uses the [NHL’s 23 June 2026 coach list](https://www.nhl.com/news/topic/offseason/nhl-coaches-2023-24-season-290549742). A temporary bench replacement may be missed in the compiled tenure source.
 
-The pull estimator adds `24 × same_trailing_coach` to its existing additive historical weighting, including matches from a prior team. This weight was selected on 2024–25 from 0, 2, 8 and 24. The next-goal and spread validation selected a coach weight of `0`, so coach selection **does not change the market odds**. A coach new to the five-season sample has no coach matches; the estimator uses pooled history.
+The pull estimator adds `24 × same_trailing_coach` to its existing additive historical weighting, including matches from a prior team. This weight was selected on 2024–25 from 0, 2, 8 and 24. The next-goal and spread validation selected a coach weight of `0`, so coach selection **does not change baseline odds**. A coach new to the five-season sample has no coach matches; the estimator uses pooled history.
 
 | 2025–26 held-out pull within 60 seconds (lower is better) | Brier score |
 |---|---:|
@@ -341,7 +376,7 @@ Coach history shows first classified pull clocks for the chosen coach and team, 
 
 The **Stats season** selector defaults to 2026–27. It filters the live sample, coaching records and all rankings. The other options are 2025–26 and both seasons together.
 
-The original holdout metrics and coach weight selection belong to the **pooled five-season estimator**. Single-year market prices were not separately tuned or backtested. The same baseline support threshold of 60 matching games and effective sample threshold of 40 applies; a very narrow one-year state may withhold a betting price. Check coach-specific matching game counts: a league-wide one-year sample can be adequate even when a newly hired coach’s matching sample is tiny. Year-to-year movement is descriptive, not a significance test; do not infer a profitable trend from a few cells.
+The original holdout metrics and coach weight selection belong to the **pooled five-season estimator**. The original study did not tune single-year prices separately. See the December 19 comparison for the current-season replay. The same baseline support threshold of 60 matching games and effective sample threshold of 40 applies; a very narrow one-year state may withhold a betting price. Check coach-specific matching game counts: a league-wide one-year sample can be adequate even when a newly hired coach’s matching sample is tiny. Year-to-year movement is descriptive, not a significance test; do not infer a profitable trend from a few cells.
 
 The 2026–27 regular season began **29 September 2026** and expands to **84 games per team / 1,344 games** ([NHL announcement](https://www.nhl.com/news/nhl-announces-2026-27-regular-season-schedule)). This build includes every completed game through **October 25, 2026**, and the calculator exposes 2026–27 as a standalone season filter.
 
@@ -390,7 +425,7 @@ A separate cross-franchise check of 14 coaches with at least 10 eligible games a
 
 ## Compact live workflow
 
-The live controls cover the teams, current score and regulation clock. The season selector appears with the live controls. The score determines the trailing team’s venue. You can override the coach in the advanced settings. Regulation spread, Game total and Next goal appear below the team pull records. The current fitted market weights for individual teams, coach and venue are zero, while the pull model retains coach and team weights. Division is the only nonzero historical matching boost for the market model. This is a fitted-model audit, not a claim that the true effect of home ice or team quality is zero. See `NHL_Live_Interface_Audit.md` in the source package for the input-priority rationale, model limits and interaction checks.
+The live controls cover the teams, current score and regulation clock. The season selector appears with the live controls. The score determines the trailing team’s venue. You can override the coach in the advanced settings. Regulation spread, Game total and Next goal appear below the team pull records. The baseline market weights for individual teams, coach and venue are zero, while the pull model retains coach and team weights. Division is the only nonzero historical matching boost for the baseline. This is a fitted-model audit, not a claim that the true effect of home ice or team quality is zero. See `NHL_Live_Interface_Audit.md` in the source package for the input-priority rationale, model limits and interaction checks.
 
 
 ## Strong recent-season weighting for the median pull clock

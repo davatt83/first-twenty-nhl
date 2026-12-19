@@ -137,4 +137,4 @@ setInterval(()=>{if(dateNow()!==openedDate)el('fixtureStatus').textContent='A ne
 {const rankingScript=document.createElement('script');rankingScript.src='rankings.js?v=3';document.body.append(rankingScript);}
 
 // Live evidence, clock scenarios and experimental opponent adjustment.
-if(!document.getElementById('liveEvidence')) {const s=document.createElement('script');s.src='refinements.js?v=6';document.body.append(s);}
+if(!document.getElementById('liveEvidence')) {const s=document.createElement('script');s.src='refinements.js?v=7';document.body.append(s);}
