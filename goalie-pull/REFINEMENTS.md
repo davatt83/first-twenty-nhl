@@ -1,6 +1,6 @@
 # Live model refinements
 
-Load `refinements.js?v=8` immediately before `matchups.js?v=fast-1`. Keep `own-net.js?v=4` and rankings.js?v=4. Use window.bindStatsSeason to synchronize every table with the selected season, which defaults to the latest verified season. Use one set of live prices from the fitted model. Keep the separate research calculations offline.
+Load `refinements.js?v=9` immediately before `matchups.js?v=fast-2`. Keep `own-net.js?v=4` and rankings.js?v=4. Use window.bindStatsSeason to synchronize every table with the selected season, which defaults to the latest verified season. Use one set of live prices from the five-factor model. Keep the separate research calculations offline.
 
 ## Live screen
 
@@ -12,7 +12,11 @@ Preserve the away and home score fields. Infer the trailing team and venue from 
 
 ## Evidence
 
-The live panel reads the engine's exact scenario sample and effective sample size. It reproduces baseline market weights to report the fraction contributed by the selected trailing team's observations. This is a data-weight share, not an estimate of the team's causal contribution. Zero fitted team and coach baseline weights are stated explicitly. Pull timing uses its own weights and sample. Uncertainty intervals already displayed by the calculator omit model error.
+The live panel reads the engine's exact scenario sample and effective sample size. Use r.observations for the final market weight of each game. Unknown pull labels remain in market settlement only. Keep the before-goal forecast, trailing team record and empty-net time in Results by pull timing. Retain the original raw game counts. Display one estimate and return per outcome using the same distribution in the export.
+
+## Five-factor model and replay
+
+Build with build_app.py. It calls build_match_paths.py and build_pull_spans.py and runs replay_five.js. Require pricingVersion five-v1, matchPaths, pullSpans and aligned dated coaches. Keep five_validation.json aligned to the game cutoff and retain the weekly and daily replay using only earlier dates. The forward comparison begins December 20, 2026. Run python test_pull_spans.py, node test_five.js, node test_replay_five.js five_validation.json and the market and browser tests. Pass the historical raw directory to test_pull_spans.py to repeat the 2025–26 source check. See GUIDE.md for weighting rules and limitations.
 
 ## Next minute
 
@@ -32,8 +36,8 @@ Validate temporally: fit indexes using 2025–26 only; compare with 2026–27 si
 
 On refresh failure retain the last verified adjustment and its own cutoff. Never advance its date merely because the model or schedule updated. Fetch current repository scripts and preserve all panels during rebuilds.
 
-## Offline comparison
+## Archived offline comparison
 
-Keep one price for each outcome in the calculator and export. See GUIDE.md for the fixed sequence-v1 rules. In the source package, build_app.py calls build_match_paths.py to refresh current-season paths from the archived Parquet feeds, then runs compare_prices.js with Node. Python needs NumPy, pandas and a Parquet reader such as DuckDB or PyArrow. The historical 2025–26 game paths are cached in match_paths_2025.json. Regenerate them only when the verified historical feeds or screening rules change, using python build_match_paths.py HISTORICAL_RAW with the directory of 2025–26 play-by-play, roster and shift files.
+Keep one price for each outcome in the calculator and export. The earlier sequence-v1 comparison remains offline. In the source package, build_app.py calls build_match_paths.py to refresh current-season paths from the archived Parquet feeds, then runs compare_prices.js with Node. Python needs NumPy, pandas and a Parquet reader such as DuckDB or PyArrow. The historical 2025–26 game paths are cached in match_paths_2025.json. Regenerate them only when the verified historical feeds or screening rules change, using python build_match_paths.py HISTORICAL_RAW with the directory of 2025–26 play-by-play, roster and shift files.
 
 Validate both seasonal and combined views with node test_matchup.js and the existing tests. Verify that matchup_validation.json and the calculator cover the same date as model.json. The daily and Tuesday replays use dated coaches and prior games only. Preserve the December 20, 2026 forward sample and fixed rules. Treat any later model revision as a new comparison. Never silently promote the comparison or use a descriptive ranking as a live odds multiplier.

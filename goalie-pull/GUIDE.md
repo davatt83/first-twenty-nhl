@@ -6,9 +6,51 @@ Select today's game and enter the away score, home score and time remaining. You
 
 **Regulation** and **Game total** show one fair price per line side by side. Tap either to edit that market or compare a sportsbook price. Open **Next goal** for the three possible outcomes. The season and **Settings** control below the clock lets you change the odds format, stats season, coach and game situation or export a single estimate. Switch to decimal there if you prefer. The default uses American odds and the latest verified season only.
 
-The live price uses the original weighted game outcomes. Games at the same margin and clock include both pulls and no-pulls. Team and coach history inform the separate pull forecast. The median is time remaining when a pull occurs, conditional on a later recorded pull. The pull forecast does not get multiplied into the market price. The team rankings are descriptive. Historical tests have yet to establish an advantage for the alternative weighting, which remains in offline research only.
+## How the five factors set one price
 
-For example, with Calgary trailing Edmonton 1–4 at 3:00, using 2026–27 data through December 14, Edmonton −3.5 is 19.3% (+418) and Over 5.5 is 36.8% (+171). A goal by either team wins the Over. A cover requires Edmonton to extend the margin by the end of regulation.
+A goal can come before a goalie pull, and a team can pull without another goal. **Pull by end** includes any later tactical pull, even after the score changes. Open **Results by pull timing** for the chance of a pull **before a goal**, the team’s raw record, and average time with the goalie out. The average includes returns and repeat pulls. A team can pull at 2:55 yet play much less than 2:55 with the net empty.
+
+For **Utah 2 at Edmonton 5 with 4:00 left**, using 2026–27 games through December 14, there are 45 comparable games. Utah pulled in all four of its own games. In three the pull came first, and in one Utah scored before pulling. League-wide there were 14 later pulls in 42 resolved games, including nine before any further goal. Three games had unclear decisions. The model gives a **40.1%** chance of any Utah pull and **27.2%** before a goal. It estimates **1:21** of empty-net play if Utah pulls and **0:32** averaged over all resolved scenarios, including zero for no pull.
+
+| Regulation outcome | Raw record | Model probability | Fair American odds |
+|---|---:|---:|---:|
+| Edmonton −3.5 | 10 of 45 | 24.0% | +316 |
+| Over 7.5 | 21 of 45 | 50.6% | −102 |
+
+Either team can put the game over 7.5. Edmonton needs to finish ahead by at least four to cover −3.5. The quoted odds come from the unrounded probabilities. All estimates in this example are provisional.
+
+### What changes a game’s weight
+
+The estimator uses complete historical game endings. Each game starts with weight one. If both matchups are within a division or both are across divisions, the game gets an extra n / (n + 100), where n is the number of eligible games. The calculator then applies five factors.
+
+1. **Pull timing.** Among resolved games, the model estimates a pull before the next goal, including a pull followed by a scoreless finish. Within this group it distinguishes pulling in the next 60 seconds from pulling later. Within games with a goal first it estimates a subsequent pull separately. Post-goal pulls by themselves cannot raise the weight of the goal-first group. The extra evidence in each split is 0.65 per matching trailing team, 0.35 per matching coach and 0.20 per matching leader. A team and coach matching together contribute one game. The prior is 32 games at the pooled proportion. Older decisions have a factor of 0.75 in the combined view. Raw counts stay unchanged.
+2. **Time without a goalie.** Screened tactical shifts provide the start and end of every remaining absence by the trailing team. We count seconds across all such stretches. Returns without a goal are modeled per second, with a prior of 1,200 seconds at the league rate. The horn and returns on goals end exposure without counting as a non-goal return. Longer and shorter paths receive different weights, even when no one scores. Tactical time includes eligible special teams. Only verified 6-on-5 seconds enter the empty-net scoring adjustment.
+3. **Leader scoring into an empty net.** The leader’s goals per second against an extra attacker are compared with league rates for leads of one, two, or three to four.
+4. **Trailing team scoring and conceding.** The leader’s scoring ratio combines with the trailer’s goals-allowed ratio. The trailer’s scoring ratio combines with the leader’s goals-allowed ratio. Each pair uses a geometric mean. This gives separate adjustments for the two scoring directions.
+5. **Ordinary 5-on-5 play.** The same two-sided calculation applies to confirmed 5-on-5 shifts, including the time before either team scores or pulls. A later pull cannot make an earlier goal an empty-net goal.
+
+Scoring profiles count each qualifying game once in the selected season or seasons. Each team’s expected goals use its own mix of leads. Rates are pulled toward the league rate using 3,600 seconds at 5-on-5 and 1,200 seconds at 6-on-5. Missing roles are neutral. Rate multipliers are limited to 2/3 through 1.5. We apply them only when the original leader is ahead by one to four. Other goals still count for settlement. The descriptive rankings are separate.
+
+For each scoring direction and the non-goal return rate, the relative likelihood is **m^g × exp(−e × (m−1))**, where m is the multiplier, g is the event count and e is the expected count over those actual seconds at the league rate. We take the square root of the product and limit it to 0.5 through 2 to reduce the impact of noisy rates. We multiply the decision weights by these factors and restore the original total weight of resolved games. Ambiguous decisions retain their starting weights for market results and are excluded from pull and duration estimates.
+
+Every market, settlement rule, return calculation and export uses the same final game weights. There is no separate pull bonus. A win probability is the fraction of weight on winning endings. Fair decimal odds are one plus the ratio of losing weight to winning weight, excluding refunds. If there is no win or no loss, the selection is **Unpriced** and no return is shown. Fewer than 60 games or an effective sample below 40 triggers the provisional label. In the combined view the optional median setting applies additional recency weighting only to pull clock percentiles.
+
+### Pricing replay through December 14, 2026
+
+The weekly replay covers November 1 through December 14. It uses dated coaches and only games from the current season through the Monday preceding each Tuesday refresh. The 3,414 eligible observations come from 268 games, with 696 observations in the last three minutes of 219 games. A game’s observations are averaged before giving each game equal weight. Pull outcomes exclude unclear decisions, leaving 3,013 observations in 245 games overall. Smaller Brier scores mean more accurate probabilities.
+
+| Prediction | Previous method | Five factors | Approximate 95% interval for the change |
+|---|---:|---:|---:|
+| Leader covers default spread | 0.21006 | 0.20965 | −0.00218 to +0.00135 |
+| One more goal in regulation | 0.18632 | 0.18695 | −0.00065 to +0.00192 |
+| Pull by regulation end | 0.14859 | 0.14556 | −0.00995 to +0.00390 |
+| Pull before a goal | 0.17925 | 0.16562 | −0.02139 to −0.00586 |
+| Cover in final three minutes | 0.14480 | 0.14412 | −0.00221 to +0.00086 |
+| One more goal in final three minutes | 0.17560 | 0.17503 | −0.00255 to +0.00141 |
+
+The old calculator did not display a before-goal forecast or expected empty-net seconds. For those comparisons we applied its old pull weights to the same outcomes. The mean absolute error for time without a goalie went from 40.0 to 38.8 seconds. The four-minute, three-goal subset had only 25 replay games. The full example above uses all 45 games available through the cutoff, including the earlier training period.
+
+The replay helped us choose more conservative team and division adjustments. It is a development check. Neither overall market shows a clear gain. The daily replay also produced a slightly higher error on both markets than the previous method. The paired intervals ignore shared training sets and repeated opponents. We have no test of returns against real sportsbook lines. The source package includes **five_validation.json** with the daily and weekly results and a separate forward check starting December 20, 2026. The forward check has no observations in this release.
 
 ## December 19, 2026 · Regulation markets and pull records
 
@@ -16,7 +58,7 @@ Choose the matchup and enter the **away score, home score and time left**. You c
 
 **Regulation spread** opens first for a new game. A 4–1 score selects the leader at **−3.5** and **Over 5.5**. The default spread is the negative of the lead plus half a goal in magnitude. The Over line is the combined score plus half a goal. Both lines appear together. A new score resets both lines and clears old sportsbook prices. Clock or tab changes preserve your manual lines. A new matchup clears the scores. Update stats restores both scores and recalculates the defaults.
 
-Blank, tied or invalid scores and leads above four goals produce no estimate. The current score identifies the sides and sets the lines. The historical sample still uses the deficit, clock and selected season across all scorelines. The original fitted coefficients remain in the baseline.
+Blank, tied or invalid scores and leads above four goals produce no estimate. The current score identifies the sides and sets the lines. The historical sample still uses the deficit, clock and selected season across all scorelines.
 
 ### Reading a team's pull record
 
@@ -35,20 +77,20 @@ For example, through December 14, 2026, Calgary's next pull occurred down three 
 
 Regulation is the default and includes empty-net goals. If your book awards one deciding goal for any regulation tie, select **Include OT / SO (+1)**. The model adds exactly one goal in that case. Check the book's settlement rules. Customer-entered odds are for comparison. The calculator has no sportsbook feed.
 
-For each comparable game, remaining goals equal both teams' final regulation goals minus both teams' goals at the observation clock. For the baseline we apply the existing market weights to the fraction reaching the chosen threshold. No fair price is shown when every comparable outcome falls on one side. The totals calculation has been checked for consistency, including the identity between one more regulation goal and the complement of no further goal. Its predictive calibration and profitability have not been independently established.
+For each comparable game, remaining goals equal both teams' final regulation goals minus both teams' goals at the observation clock. The model adds up the final game weights on outcomes that reach the chosen threshold. No fair price is shown when every comparable outcome falls on one side. The totals calculation has been checked for consistency, including the identity between one more regulation goal and the complement of no further goal. Its predictive calibration and profitability have not been independently established.
 
 Spread, Over, next-goal and empty-net results show unweighted hits and games for the selected trailing team, the leading team in its role and the whole league. These groups overlap. Games with an unclear pull can still have known scoring outcomes. The quoted probability uses weighted outcomes. Small records such as 1 of 1 provide little evidence on their own.
 
-This interface update leaves the data cutoff, verification timestamp, historical outcomes, rankings and fitted coefficients unchanged.
+This pricing update preserves the data cutoff, verification timestamp, historical outcomes and rankings.
 
 
 ### Where to find more detail
 
-Open **Results by pull timing** to see the raw hit counts for each selection. For the example above, among 42 games the leader covered −3.5 in 4 of 6 when the goalie left before a further goal, 0 of 3 when a goal came before a later pull, 3 of 31 with no recorded tactical pull and 1 of 2 with unclear status. These counts describe past outcomes and cannot tell us how a game would have ended under a different decision.
+Open **Results by pull timing** to see the raw hit counts for each selection. For Calgary trailing Edmonton 1–4 at 3:00, among 42 games the leader covered −3.5 in 4 of 6 when the goalie left before a further goal, 0 of 3 when a goal came before a later pull, 3 of 31 with no recorded tactical pull and 1 of 2 with unclear status. These counts describe past outcomes and cannot tell us how a game would have ended under a different decision.
 
 **Empty-net scoring & team tendencies** keeps the scoring and conceding histories, next-minute pull forecast and timing details. **Coach history & model details** contains further evidence and the clock comparison. The four team tables live under **Team rankings**. Expand the date at the top of the page for a precise update time. **Update stats** reloads published data. It does not start a fresh NHL data collection.
 
-## Offline research · Market weighting comparison
+## Archive · Earlier market weighting comparison
 
 The following is the archived research design and validation record. These comparisons run during model rebuilds and have no effect on the live price, estimated return or user export.
 
@@ -61,7 +103,7 @@ The following is the archived research design and validation record. These compa
 5. For a scoring multiplier m, observed goals g and league expected goals e over the remaining exposure, the likelihood ratio is m^g × exp(−e × (m−1)). Products for a game are bounded between 0.5 and 2. Each resolved group's weights then sum to its target share. Goals and time outside those two situations still count for settlement but receive no scoring adjustment. The descriptive ranking coefficients never enter the calculation.
 6. The same final weights price the spread, total, next goal and empty-net result, including alternative lines and settlement options. The adjustment uses the order of events in historical games. It never assumes knowledge of the next event in the game being priced. A blank or tied score still gives no quote.
 
-The matchup estimate requires two teams, at least 20 matching games, at least 10 resolved pull decisions, at least 10 effective adjusted observations and some team or coach evidence. Otherwise only the baseline is shown. The provisional baseline flags remain in force. The shrinkage and minimums above are design choices under evaluation. An estimate with no recorded wins or no losses is **Unpriced**. The calculator then suppresses estimated returns in both the display and export. An observed 100% does not imply certainty. With a next-goal refund, quoted odds exclude pushes while the displayed event probability is unconditional.
+The matchup estimate requires two teams, at least 20 matching games, at least 10 resolved pull decisions, at least 10 effective adjusted observations and some team or coach evidence. Otherwise the archived comparison falls back to the previous baseline. The provisional baseline flags remain in force. The shrinkage and minimums above are design choices under evaluation. An estimate with no recorded wins or no losses is **Unpriced**. The calculator then suppresses estimated returns in both the display and export. An observed 100% does not imply certainty. With a next-goal refund, quoted odds exclude pushes while the displayed event probability is unconditional.
 
 ### Accuracy and ongoing checks
 
@@ -77,7 +119,7 @@ The source package records the full current-season comparison in matchup_validat
 
 Each game has equal weight after averaging its observations. Forecasts use only earlier dates in the season and the coach on that game date. The weekly simulation uses games completed through the Monday before the applicable Tuesday refresh. The source also runs a daily simulation. The direction of the small improvement in late covers and Overs held in both tests, but all five weekly comparisons included zero in the approximate paired 95% intervals for both windows. Repeated opponents and shared training periods add uncertainty. This is a retrospective comparison, not a test of betting returns.
 
-The weekly rebuild separately evaluates games dated December 20, 2026 onward using these same rules. That later sample overlaps the cumulative table once results arrive. The comparison always tests the current season on fixed dates, even when viewing a different season in the calculator. The fitted baseline supplies the live price. This release does not change game coverage, refresh timestamps or ranking values.
+The weekly rebuild separately evaluates games dated December 20, 2026 onward using these same rules. That later sample overlaps the cumulative table once results arrive. The comparison always tests the current season on fixed dates, even when viewing a different season in the calculator. The five-factor calculation at the top of this guide supersedes both methods in this archived comparison.
 
 
 ## December 15, 2026 update

@@ -42,7 +42,7 @@ refreshButton.addEventListener('click',async()=>{
   if(responses.some(r=>!r.ok))throw Error('One or more published files could not be fetched.');
   const html=await responses[0].text(),doc=new DOMParser().parseFromString(html,'text/html');
   const next=JSON.parse(doc.getElementById('model-data')?.textContent||'null');
-  if(!next||!Array.isArray(next.teams)||!next.dataThrough)throw Error('The published model did not pass validation.');
+  if(!next||!Array.isArray(next.teams)||!next.dataThrough||!next.pricingVersion||!next.pullSpans||!next.matchPaths)throw Error('The published model did not pass validation.');
   for(const response of responses.slice(1)){const j=await response.json();const view=j.views?.[next.latestSeason],rows=view?.teams||view;if(!j.dataThrough||j.dataThrough!==next.dataThrough||!Array.isArray(rows)||new Set(rows.map(r=>r.team)).size!==32||rows.length!==32)throw Error('A published ranking dataset did not pass validation.');}
   const state={token:page.searchParams.get('_refresh'),previousThrough:data.dataThrough,date:el('fixtureDate').value,game:el('fixtureGame').value,values:Object.fromEntries(liveIds.map(id=>[id,el(id)?.value]))};
   sessionStorage.setItem(refreshKey,JSON.stringify(state));
@@ -184,4 +184,4 @@ const midnightTimer=setInterval(()=>{if(dateNow()!==openedDate){clearInterval(mi
 {const rankingScript=document.createElement('script');rankingScript.src='rankings.js?v=4';document.body.append(rankingScript);}
 
 // Live evidence, clock scenarios and experimental opponent adjustment.
-if(!document.getElementById('liveEvidence')) {const s=document.createElement('script');s.src='refinements.js?v=8';document.body.append(s);}
+if(!document.getElementById('liveEvidence')) {const s=document.createElement('script');s.src='refinements.js?v=9';document.body.append(s);}
