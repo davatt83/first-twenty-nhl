@@ -1,6 +1,10 @@
 # Live model refinements
 
-Load `refinements.js?v=7` immediately before `matchups.js?v=match-1`. Keep `own-net.js?v=3` and the versioned ranking loader. Use window.bindStatsSeason to synchronize every table with the selected season, which defaults to the latest verified season. Keep the fitted baseline separate from the experimental comparison.
+Load `refinements.js?v=8` immediately before `matchups.js?v=fast-1`. Keep `own-net.js?v=4` and rankings.js?v=4. Use window.bindStatsSeason to synchronize every table with the selected season, which defaults to the latest verified season. Use one set of live prices from the fitted model. Keep the separate research calculations offline.
+
+## Live screen
+
+Preserve the combined game and score panel, clock selector and ±30-second buttons, +1 controls, simultaneous Regulation and Game total price tabs, single odds format, sample counts and collapsed analysis panels. Place all ranking tables inside rankingContent and keep the shared season selector in advancedInputs. Do not restore a second price or estimated return.
 
 ## Regulation and team records
 
@@ -28,8 +32,8 @@ Validate temporally: fit indexes using 2025–26 only; compare with 2026–27 si
 
 On refresh failure retain the last verified adjustment and its own cutoff. Never advance its date merely because the model or schedule updated. Fetch current repository scripts and preserve all panels during rebuilds.
 
-## Matchup price comparison
+## Offline comparison
 
-Keep the league baseline first. See GUIDE.md for the fixed sequence-v1 rules. In the source package, build_app.py calls build_match_paths.py to refresh current-season paths from the archived Parquet feeds, then runs compare_prices.js with Node. Python needs NumPy, pandas and a Parquet reader such as DuckDB or PyArrow. The historical 2025–26 game paths are cached in match_paths_2025.json. Regenerate them only when the verified historical feeds or screening rules change, using python build_match_paths.py HISTORICAL_RAW with the directory of 2025–26 play-by-play, roster and shift files.
+Keep one price for each outcome in the calculator and export. See GUIDE.md for the fixed sequence-v1 rules. In the source package, build_app.py calls build_match_paths.py to refresh current-season paths from the archived Parquet feeds, then runs compare_prices.js with Node. Python needs NumPy, pandas and a Parquet reader such as DuckDB or PyArrow. The historical 2025–26 game paths are cached in match_paths_2025.json. Regenerate them only when the verified historical feeds or screening rules change, using python build_match_paths.py HISTORICAL_RAW with the directory of 2025–26 play-by-play, roster and shift files.
 
-Validate both seasonal and combined views with node test_matchup.js and the existing tests. Verify that matchup_validation.json and the delivered accuracy panel cover the same date as model.json. The daily and Tuesday replays use dated coaches and prior games only. Preserve the December 20, 2026 forward sample and fixed rules. Treat any later model revision as a new comparison. Never silently promote the comparison or use a descriptive ranking as a live odds multiplier.
+Validate both seasonal and combined views with node test_matchup.js and the existing tests. Verify that matchup_validation.json and the calculator cover the same date as model.json. The daily and Tuesday replays use dated coaches and prior games only. Preserve the December 20, 2026 forward sample and fixed rules. Treat any later model revision as a new comparison. Never silently promote the comparison or use a descriptive ranking as a live odds multiplier.

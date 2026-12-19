@@ -7,7 +7,9 @@ const data=JSON.parse(el('model-data').textContent);
 const modelStatus=document.createElement('section');
 modelStatus.id='modelDataStatus';
 modelStatus.setAttribute('aria-label','Model data freshness');
-modelStatus.style.cssText='display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;padding:14px 18px;margin-bottom:18px;background:#fff;border:1px solid #dbe5e4;border-radius:12px;color:#183b36;font-size:12px;line-height:1.6';
+const statusDetails=document.createElement('details'),caption=document.createElement('summary');
+statusDetails.append(caption);
+modelStatus.append(statusDetails);
 function formatModelDate(value){
  if(!value)return 'Not recorded';
  if(/^\d{4}-\d{2}-\d{2}$/.test(value)){
@@ -17,27 +19,19 @@ function formatModelDate(value){
  const dt=new Date(value);
  return Number.isNaN(dt.getTime())?'Not recorded':new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(dt);
 }
-for(const [label,value] of [['Games included through',data.dataThrough],['Model last updated',data.updatedAt||data.asOf]]){
- const item=document.createElement('div'),caption=document.createElement('span'),valueEl=document.createElement('strong');
- caption.textContent=label+' ';caption.style.color='#60747c';
- valueEl.textContent=formatModelDate(value);
- if(label==='Games included through'&&data.refresh?.completedGamesThisSeason){
-  valueEl.textContent+=' · '+data.refresh.completedGamesThisSeason+' games this season';
- }item.append(caption,valueEl);modelStatus.append(item);
-}
-if(!(data.updatedAt)&&/^\d{4}-\d{2}-\d{2}$/.test(data.asOf||'')){
- const note=document.createElement('span');note.textContent='Update time not recorded';note.style.cssText='font-size:10px;color:#728078';modelStatus.append(note);
-}
+caption.textContent='Stats through '+formatModelDate(data.dataThrough);
+const statusText=document.createElement('div');
+statusText.textContent=(data.refresh?.completedGamesThisSeason?data.refresh.completedGamesThisSeason+' games this season. ':'')+'Model updated '+formatModelDate(data.updatedAt||data.asOf)+(!data.updatedAt&&/^\d{4}-\d{2}-\d{2}$/.test(data.asOf||'')?' (time not recorded)':'')+'. Updates are scheduled Tuesdays at 4 a.m. Montreal time. Update stats reloads the latest published files. Matchups refresh daily.';
+statusDetails.append(statusText);
 document.querySelector('main').prepend(modelStatus);
 
 const refreshButton=document.createElement('button');
 refreshButton.type='button';refreshButton.id='refreshPublishedStats';refreshButton.className='secondary';refreshButton.textContent='Update stats';
 refreshButton.title='Load the latest published model, rankings and schedule. This does not run a new NHL data rebuild.';
 const refreshStatus=document.createElement('span');refreshStatus.id='refreshStatsStatus';refreshStatus.setAttribute('role','status');refreshStatus.setAttribute('aria-live','polite');refreshStatus.style.flexBasis='100%';
-refreshStatus.textContent='Reloads published stats and matchups. Model updates are scheduled Tuesdays at 4 a.m. Montreal time. Matchups refresh daily.';
 modelStatus.append(refreshButton,refreshStatus);
 const refreshKey='nhl-published-refresh-v1';
-const liveIds=['awayTeam','homeTeam','awayScore','homeScore','clock','season','situation'];
+const liveIds=['awayTeam','homeTeam','awayScore','homeScore','clock','season','situation','timingRecency','oddsFormat','coach'];
 refreshButton.addEventListener('click',async()=>{
  refreshButton.disabled=true;refreshButton.textContent='Checking…';
  refreshStatus.textContent='Checking the published model and both ranking datasets…';
@@ -52,7 +46,7 @@ refreshButton.addEventListener('click',async()=>{
   for(const response of responses.slice(1)){const j=await response.json();const view=j.views?.[next.latestSeason],rows=view?.teams||view;if(!j.dataThrough||j.dataThrough!==next.dataThrough||!Array.isArray(rows)||new Set(rows.map(r=>r.team)).size!==32||rows.length!==32)throw Error('A published ranking dataset did not pass validation.');}
   const state={token:page.searchParams.get('_refresh'),previousThrough:data.dataThrough,date:el('fixtureDate').value,game:el('fixtureGame').value,values:Object.fromEntries(liveIds.map(id=>[id,el(id)?.value]))};
   sessionStorage.setItem(refreshKey,JSON.stringify(state));
-  refreshStatus.textContent='Published files validated. Loading them now…';
+  refreshStatus.textContent='Loading verified files…';
   location.replace(page.href);
  }catch(error){
   refreshStatus.textContent='Update failed: '+error.message+' Your current model and inputs are still available. Try again.';
@@ -68,17 +62,21 @@ function restoreAfterRefresh(){
   const values=saved.values||{};
   const day=schedule?.days.find(d=>d.date===saved.date);
   const match=day?.games.find(g=>String(g.id)===saved.game);
-  const same=match&&data.teams[+values.awayTeam]===match.away&&data.teams[+values.homeTeam]===match.home;
-  if(same&&Array.from(el('fixtureGame').options).some(o=>o.value===saved.game))el('fixtureGame').value=saved.game;
-  for(const id of ['clock','season','situation']){
+  const same=match&&data.teams[+values.awayTeam]===match.away&&data.teams[+values.homeTeam]===match.home&&Array.from(el('fixtureGame').options).some(o=>o.value===saved.game);
+  if(same)el('fixtureGame').value=saved.game;
+  for(const id of ['clock','season','situation','timingRecency','oddsFormat']){
    const field=el(id);
    if(Array.from(field.options).some(o=>o.value===values[id]))field.value=values[id];
   }
   el('season').dispatchEvent(new Event('change'));
   const complete=['awayTeam','homeTeam','awayScore','homeScore'].every(id=>typeof values[id]==='string');
+  if(!same&&saved.game!=='choose')el('fixtureGame').value='';
   selectGame(complete?values:null);
+  if(complete&&Array.from(el('coach').options).some(o=>o.value===values.coach)){
+   el('coach').value=values.coach;el('coach').dispatchEvent(new Event('change'));
+  }
   const checked=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'numeric',minute:'2-digit'}).format(new Date());
-  refreshStatus.textContent='Published files reloaded at '+checked+' ET. '+(saved.previousThrough===data.dataThrough?'Model coverage is unchanged: games through ':'Model now includes games through ')+formatModelDate(data.dataThrough)+'. Each ranking shows its own coverage date. Schedule status appears below. This does not trigger a new data rebuild.';
+  refreshStatus.textContent='Stats reloaded at '+checked+' ET. '+(saved.previousThrough===data.dataThrough?'Coverage unchanged.':'Games through '+formatModelDate(data.dataThrough)+'.');
   const clean=new URL(location.href);clean.searchParams.delete('_refresh');history.replaceState(null,'',clean.href);
  }catch(error){refreshStatus.textContent='Latest page loaded. Re-select your live game inputs if needed.';}
 }
@@ -86,15 +84,27 @@ function restoreAfterRefresh(){
 
 const dateNow=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const panel=document.createElement('section');
-panel.className='panel';panel.id='dailyMatchups';
-panel.innerHTML='<h2>Choose a game</h2><label class="compact-label">Game day<input id="fixtureDate" type="date"></label><label class="compact-label" style="margin-top:8px">Matchup · away @ home<select id="fixtureGame"><option value="">Manual team selection</option></select></label><p id="fixtureStatus" class="small" role="status">Loading the NHL schedule…</p>';
-document.querySelector('.inputs').before(panel);
+panel.id='dailyMatchups';
+panel.innerHTML=`<div class="fixture-header"><label for="fixtureGame">Choose a game</label><label id="dayChoice"><span id="dayText">Today</span><svg width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5M17 3v5M3 11h18"/></svg><input id="fixtureDate" type="date" aria-label="Game day"></label></div>
+<select id="fixtureGame" autocomplete="off"><option value="choose" disabled selected>Loading games…</option><option value="">Pick teams manually</option></select><p id="fixtureStatus" role="status"></p>`;
+el('pickerSlot').append(panel);
+statusDetails.append(el('fixtureStatus'));
 el('fixtureDate').value=dateNow();
-let schedule=null;
+el('fixtureDate').addEventListener('click',e=>{
+ if(typeof e.target.showPicker==='function')try{e.target.showPicker();e.preventDefault();}catch{}
+});
+let schedule=null,loading=true,manualWhileLoading=false;
+el('teamPicker').hidden=true;
+window.setScoreMatchup();
+function showDate(){
+ const value=el('fixtureDate').value;
+ el('dayText').textContent=value===dateNow()?'Today':value?new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z')):'Choose day';
+}
 function selectGame(restored=null){
  const day=schedule?.days.find(d=>d.date===el('fixtureDate').value);
  const game=day?.games.find(g=>String(g.id)===el('fixtureGame').value);
- el('teamPicker').hidden=!!game;
+ const waiting=el('fixtureGame').value==='choose';
+ el('teamPicker').hidden=!!game||waiting;
  if(!game&&restored){
   for(const id of ['awayTeam','homeTeam']){
    const select=el(id);
@@ -105,36 +115,73 @@ function selectGame(restored=null){
 }
 function draw(){
  const date=el('fixtureDate').value,day=schedule?.days.find(d=>d.date===date);
- el('fixtureGame').replaceChildren(new Option('Manual team selection',''));
- if(!day){el('fixtureStatus').textContent='Schedule unavailable for this date. Use manual team selection.';return;}
- for(const g of day.games){
-  if(!data.teams.includes(g.away)||!data.teams.includes(g.home)||['POST','CNCL'].includes(g.scheduleState))continue;
-  const time=g.startUTC?new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'numeric',minute:'2-digit'}).format(new Date(g.startUTC))+' ET':'Time TBD';
+ showDate();
+ const menu=el('fixtureGame'),status=el('fixtureStatus');
+ menu.replaceChildren();
+ const games=(day?.games||[]).filter(g=>data.teams.includes(g.away)&&data.teams.includes(g.home)&&g.away!==g.home&&!['POST','CNCL'].includes(g.scheduleState));
+ if(games.length||loading){
+  const choice=new Option(loading?'Loading games…':games.length+(games.length===1?' game':' games')+' · Away @ Home','choose',true,true);
+  choice.disabled=true;menu.add(choice);
+ }
+ for(const g of games){
+  const time=g.startUTC&&Number.isFinite(Date.parse(g.startUTC))?new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'numeric',minute:'2-digit'}).format(new Date(g.startUTC))+' ET':'Time TBD';
   el('fixtureGame').add(new Option(g.away+' @ '+g.home+' · '+time,g.id));
  }
- const count=el('fixtureGame').options.length-1;
- const checked=new Date(schedule.fetchedAt);
- const stale=Date.now()-checked.getTime()>36*3600000;
- el('fixtureStatus').textContent=(count?count+' games':'No scheduled regular-season games')+' · times in Montreal. Schedule checked '+checked.toLocaleString('en-CA',{timeZone:'America/Toronto',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET.'+(stale?' Older schedule — confirm any changes.':'')+' Enter the score and time left below.';
+ menu.add(new Option('Pick teams manually',''));
+ menu.value=manualWhileLoading||(!loading&&!games.length)?'':'choose';
+ const warning=!loading&&(!day?'Schedule unavailable. Pick teams manually.':!games.length?'No scheduled games. Pick teams manually.':Date.now()-Date.parse(schedule.fetchedAt)>36*3600000?'Older schedule. Check for changes.':'');
+ status.textContent=warning;
+ if(warning)panel.append(status);
+ else{
+  statusDetails.append(status);
+  status.textContent=loading?'Loading schedule…':'Schedule checked '+formatModelDate(schedule.fetchedAt)+'. Game times are Eastern.';
+ }
 }
-el('fixtureDate').addEventListener('change',()=>{draw();selectGame();});
-el('fixtureGame').addEventListener('change',()=>selectGame());
-for(const url of ['https://raw.githubusercontent.com/davatt83/first-twenty-nhl/main/data/upcoming.json','./upcoming.json']){
+showDate();
+el('fixtureDate').addEventListener('change',()=>{manualWhileLoading=false;draw();selectGame();});
+el('fixtureGame').addEventListener('change',()=>{
+ manualWhileLoading=loading&&el('fixtureGame').value==='';
+ selectGame();
+ if(el('fixtureGame').value&&el('fixtureGame').value!=='choose'){
+  el('awayScore').focus({preventScroll:true});
+ }
+});
+// Prefer a recent schedule that covers today. Query the other source if needed.
+const dayAtStart=dateNow();
+const feeds=['./upcoming.json','https://raw.githubusercontent.com/davatt83/first-twenty-nhl/main/data/upcoming.json'];
+async function getSchedule(url){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6500);
  try{
- const r=await fetch(url+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)});
- if(!r.ok)throw Error('Schedule unavailable');
- const j=await r.json();
- if(!Array.isArray(j.days)||!Number.isFinite(Date.parse(j.fetchedAt))||j.days.some(d=>!Array.isArray(d.games)))throw Error('Invalid schedule');
- schedule=j;break;
- }catch(e){}
+  const r=await fetch(url+'?t='+Date.now(),{cache:'no-store',signal:controller.signal});
+  if(!r.ok)throw Error('Schedule unavailable');
+  const j=await r.json();
+  if(!Array.isArray(j.days)||!Number.isFinite(Date.parse(j.fetchedAt))||j.days.some(d=>!d||typeof d.date!=='string'||!Array.isArray(d.games)||d.games.some(g=>!g||!g.id||!g.away||!g.home)))throw Error('Invalid schedule');
+  return j;
+ }finally{clearTimeout(timer);}
 }
+const currentDay=j=>j.days.some(d=>d.date===dayAtStart);
+const jobs=feeds.map(getSchedule);
+try{
+ schedule=await Promise.any(jobs.map(async job=>{
+  const j=await job;
+  if(!currentDay(j)||Date.now()-Date.parse(j.fetchedAt)>36*3600000)throw Error('Check alternate schedule');
+  return j;
+ }));
+}catch{
+ const valid=(await Promise.allSettled(jobs)).filter(x=>x.status==='fulfilled').map(x=>x.value);
+ schedule=valid.sort((a,b)=>Number(currentDay(b))-Number(currentDay(a))||Date.parse(b.fetchedAt)-Date.parse(a.fetchedAt))[0]||null;
+}
+loading=false;
 draw();
-restoreAfterRefresh();
-const openedDate=dateNow();
-setInterval(()=>{if(dateNow()!==openedDate)el('fixtureStatus').textContent='A new Montreal game day has begun. Reload to load today’s matchups.';},60000);
+if(!manualWhileLoading){
+ selectGame();
+ restoreAfterRefresh();
+}
+const openedDate=dayAtStart;
+const midnightTimer=setInterval(()=>{if(dateNow()!==openedDate){clearInterval(midnightTimer);showDate();panel.append(el('fixtureStatus'));el('fixtureStatus').textContent='New game day. Reload for today’s schedule.';}},60000);
 })();
 // Load the independent descriptive ranking panel.
-{const rankingScript=document.createElement('script');rankingScript.src='rankings.js?v=3';document.body.append(rankingScript);}
+{const rankingScript=document.createElement('script');rankingScript.src='rankings.js?v=4';document.body.append(rankingScript);}
 
 // Live evidence, clock scenarios and experimental opponent adjustment.
-if(!document.getElementById('liveEvidence')) {const s=document.createElement('script');s.src='refinements.js?v=7';document.body.append(s);}
+if(!document.getElementById('liveEvidence')) {const s=document.createElement('script');s.src='refinements.js?v=8';document.body.append(s);}
