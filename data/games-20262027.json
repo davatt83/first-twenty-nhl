@@ -20223,18 +20223,341 @@
           "ga": 2
         }
       }
+    },
+    {
+      "id": "2026-12-19_BOS_NJD",
+      "gameId": "2026020567",
+      "date": "2026-12-19",
+      "away": "BOS",
+      "home": "NJD",
+      "hp1": 2,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8474596,
+          "name": "J. Allen"
+        },
+        "away": {
+          "id": 8480022,
+          "name": "M. DiPietro"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8474596,
+          "sa": 10,
+          "ga": 1
+        },
+        "away": {
+          "id": 8480022,
+          "sa": 16,
+          "ga": 2
+        }
+      }
+    },
+    {
+      "id": "2026-12-19_CGY_FLA",
+      "gameId": "2026020568",
+      "date": "2026-12-19",
+      "away": "CGY",
+      "home": "FLA",
+      "hp1": 3,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8474593,
+          "name": "J. Markstrom"
+        },
+        "away": {
+          "id": 8482445,
+          "name": "D. Cooley"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8474593,
+          "sa": 12,
+          "ga": 0
+        },
+        "away": {
+          "id": 8482445,
+          "sa": 12,
+          "ga": 3
+        }
+      }
+    },
+    {
+      "id": "2026-12-19_DAL_WPG",
+      "gameId": "2026020574",
+      "date": "2026-12-19",
+      "away": "DAL",
+      "home": "WPG",
+      "hp1": 1,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8479973,
+          "name": "S. Skinner"
+        },
+        "away": {
+          "id": 8479979,
+          "name": "J. Oettinger"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8479973,
+          "sa": 15,
+          "ga": 1
+        },
+        "away": {
+          "id": 8479979,
+          "sa": 6,
+          "ga": 1
+        }
+      }
+    },
+    {
+      "id": "2026-12-19_LAK_CBJ",
+      "gameId": "2026020572",
+      "date": "2026-12-19",
+      "away": "LAK",
+      "home": "CBJ",
+      "hp1": 1,
+      "ap1": 2,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8482982,
+          "name": "J. Greaves"
+        },
+        "away": {
+          "id": 8476341,
+          "name": "A. Forsberg"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8482982,
+          "sa": 11,
+          "ga": 2
+        },
+        "away": {
+          "id": 8476341,
+          "sa": 11,
+          "ga": 1
+        }
+      }
+    },
+    {
+      "id": "2026-12-19_MTL_MIN",
+      "gameId": "2026020573",
+      "date": "2026-12-19",
+      "away": "MTL",
+      "home": "MIN",
+      "hp1": 0,
+      "ap1": 2,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8482661,
+          "name": "J. Wallstedt"
+        },
+        "away": {
+          "id": 8484170,
+          "name": "J. Fowler"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8482661,
+          "sa": 6,
+          "ga": 2
+        },
+        "away": {
+          "id": 8484170,
+          "sa": 16,
+          "ga": 0
+        }
+      }
+    },
+    {
+      "id": "2026-12-19_SJS_VAN",
+      "gameId": "2026020575",
+      "date": "2026-12-19",
+      "away": "SJS",
+      "home": "VAN",
+      "hp1": 0,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8482447,
+          "name": "L. Meriläinen"
+        },
+        "away": {
+          "id": 8482137,
+          "name": "Y. Askarov"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8482447,
+          "sa": 5,
+          "ga": 1
+        },
+        "away": {
+          "id": 8482137,
+          "sa": 1,
+          "ga": 0
+        }
+      }
+    },
+    {
+      "id": "2026-12-19_STL_WSH",
+      "gameId": "2026020571",
+      "date": "2026-12-19",
+      "away": "STL",
+      "home": "WSH",
+      "hp1": 0,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8480313,
+          "name": "L. Thompson"
+        },
+        "away": {
+          "id": 8480981,
+          "name": "J. Hofer"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8480313,
+          "sa": 6,
+          "ga": 0
+        },
+        "away": {
+          "id": 8480981,
+          "sa": 14,
+          "ga": 0
+        }
+      }
+    },
+    {
+      "id": "2026-12-19_TBL_TOR",
+      "gameId": "2026020570",
+      "date": "2026-12-19",
+      "away": "TBL",
+      "home": "TOR",
+      "hp1": 0,
+      "ap1": 2,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8476932,
+          "name": "A. Stolarz"
+        },
+        "away": {
+          "id": 8483710,
+          "name": "D. Hildeby"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8476932,
+          "sa": 9,
+          "ga": 2
+        },
+        "away": {
+          "id": 8483710,
+          "sa": 7,
+          "ga": 0
+        }
+      }
+    },
+    {
+      "id": "2026-12-19_UTA_EDM",
+      "gameId": "2026020569",
+      "date": "2026-12-19",
+      "away": "UTA",
+      "home": "EDM",
+      "hp1": 1,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8477465,
+          "name": "T. Jarry"
+        },
+        "away": {
+          "id": 8478872,
+          "name": "K. Vejmelka"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8477465,
+          "sa": 5,
+          "ga": 0
+        },
+        "away": {
+          "id": 8478872,
+          "sa": 9,
+          "ga": 1
+        }
+      }
     }
   ],
   "meta": {
-    "checkedAt": "2026-12-19T23:21:10.801Z",
-    "checkedThrough": "2026-12-18",
-    "lastGameDate": "2026-12-18",
-    "verifiedGames": 566,
-    "officialFinalCount": 566,
-    "datesChecked": 81,
-    "daysExpected": 81,
-    "daysComplete": 81,
-    "newOrVerifiedRecords": 0,
+    "checkedAt": "2026-12-20T15:02:49.864Z",
+    "checkedThrough": "2026-12-19",
+    "lastGameDate": "2026-12-19",
+    "verifiedGames": 575,
+    "officialFinalCount": 575,
+    "datesChecked": 82,
+    "daysExpected": 82,
+    "daysComplete": 82,
+    "newOrVerifiedRecords": 9,
     "complete": true,
     "errors": []
   }
