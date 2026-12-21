@@ -2,9 +2,11 @@
 
 Load `refinements.js?v=9` immediately before `matchups.js?v=fast-2`. Keep `own-net.js?v=4` and rankings.js?v=4. Use window.bindStatsSeason to synchronize every table with the selected season, which defaults to the latest verified season. Use one set of live prices from the five-factor model. Keep the separate research calculations offline.
 
-## Pull percentage rankings
+## Combined goalie pull rankings
 
-Preserve #pull-rates as the direct link to the Pull % view in #timingTable. Compute each rate from the same and known counts in model.pullHistory for each team, season and deficit. Exclude unclear decisions. Pool the counts for the NHL and combined seasons. Keep the same deficit and sample filter when switching to Median time. The minimum in Pull % applies to known opportunities. Run python test_pull_rates.py PUBLIC_APP and repeat with the published URL to check rates against individual game records, sorting, filters and price stability.
+Keep median time, first-pull game count, pull percentage and pulls out of known opportunities visible together under all three deficits in #timingTable. Preserve both direct links. The #pull-times link initially ranks by down-one median. The #pull-rates link initially ranks by down-one rate. Each deficit has independent Median and Pull % sort buttons. Preserve the stacked phone layout, the wide paired layout and separate sample sizes. A missing value in one measure must leave the other visible, including 0%.
+
+Compute each rate from the same and known counts in model.pullHistory for each team, season and deficit. Exclude unclear decisions. Pool the counts for the NHL and combined seasons. Apply the minimum to the active stat and deficit. Run python test_pull_rates.py PUBLIC_APP and repeat with the published URL to check both stats together against game records, sorting, filters and price stability.
 
 ## First-pull timing table
 

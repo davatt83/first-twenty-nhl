@@ -253,73 +253,80 @@ header{align-items:center;padding:9px 14px}header h1{font-size:20px}.eyebrow{fon
 .timingControls select{margin-top:4px;padding:7px 6px;border-radius:8px;color:#16483c;background:#f6faf8;font-size:14px;min-height:42px;font-weight:600}
 .timingGuide{margin:15px 0 8px;gap:1px 10px;color:#526f67;font-size:12px}
 .timingGuide strong{color:#10614d;font-weight:650}
-#timingScroll{max-height:clamp(285px,57vh,650px);overflow:auto;border:1px solid #d6e4df;border-radius:11px;scrollbar-width:thin;scrollbar-color:#97bbb0 transparent}
+#timingScroll{max-height:clamp(360px,61vh,690px);overflow:auto;border:1px solid #d6e4df;border-radius:11px;scrollbar-width:thin;scrollbar-color:#97bbb0 transparent}
 #timingTable{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0}
-#timingTable .placeCol{width:7%}#timingTable .teamCol{width:26%}
-#timingTable :is(th,td){padding:8px 4px;font-size:14px;line-height:1.32;vertical-align:middle;text-align:center;border:0;border-bottom:1px solid #e6eeeb;text-transform:none;letter-spacing:0;white-space:nowrap}
+#timingTable .placeCol{width:5%}#timingTable .teamCol{width:24%}
+#timingTable :is(th,td){padding:0;font-size:14px;line-height:1.25;vertical-align:middle;text-align:center;border:0;border-bottom:1px solid #d6e5de;text-transform:none;letter-spacing:0;white-space:nowrap}
 #timingTable thead{position:sticky;top:0;z-index:1}
-#timingTable thead tr:first-child th{padding:0;background:#174840;color:white;font-size:12px}
-#timingTable button{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;border-radius:0;padding:0;min-height:44px;color:white;background:transparent;font-size:13px;font-weight:650;line-height:1}
-#timingTable button span{font-size:12px;color:#a5cfbf}
-#timingTable [aria-sort] button{background:#087356}
-#timingTable [aria-sort] button span{color:white}
+#timingTable thead tr:first-child th{background:#174840;color:white;font-size:13px}
+#timingTable thead tr:first-child .timingHead{padding-top:8px;letter-spacing:.01em;border-left:1px solid #ffffff29}
+#timingTable :is(td,th)[data-deficit]{border-left:1px solid #d9e7e1}
+#timingTable .timingPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#timingTable .timingHead .timingPair{margin-top:7px;background:#1c544b}
+#timingTable button{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;border-radius:0;padding:0;min-height:42px;color:#e9f9f3;background:transparent;font-size:13px;font-weight:600;line-height:1}
+#timingTable button span{font-size:12px;color:#afd5c8}
+#timingTable button:hover{background:#156251}
+#timingTable button[aria-pressed=true]{background:#087356;color:white;box-shadow:inset 0 -3px #83e6bb}
+#timingTable button[aria-pressed=true] span{color:white}
 #timingTable button:focus-visible{outline:2px solid #85f6c0;outline-offset:-3px}
-#timingTable button:hover{background:#116350}
-#timingTable :is(th,td):nth-child(2),#timingTable #timingSort0{text-align:left;justify-content:flex-start;padding-left:8px}
+#timingTable tr th:nth-child(2),#timingTable #timingSort0{text-align:left;justify-content:flex-start;padding-left:6px}
 #timingTable thead tr:first-child th:nth-child(2){padding-left:0}
 #timingTable tbody th{font-weight:650;color:#1a413b;background:transparent}
-#timingTable tbody tr:nth-child(even){background:#f8faf9}
-#timingTable tr .timingActive{background:#eaf6f0;color:#09583f}
-#timingTable tbody tr:hover{background:#f0f6f4}
-#timingTable .timingValue{font-weight:650;font-size:15px}
-#timingTable .timingCount{display:inline-block;margin-left:7px;color:#526d65;font-size:12px;font-weight:450}
-#timingTable tbody .timingFew{color:#8c560e}
+#timingTable tbody tr:nth-child(even){background:#f4f8f6}
+#timingTable tbody tr:hover{background:#eff7f3}
+#timingTable .timingMedian,#timingTable .timingRate{padding:8px 0;line-height:1.25}
+#timingTable .timingRate{color:#10614d}
+#timingTable .timingActive{background:#e6f5ee;color:#07553c}
+#timingTable .timingValue{display:block;font-weight:650;font-size:15px}
+#timingTable .timingCount{display:block;margin-top:2px;color:#526d65;font-size:12px;font-weight:450}
+#timingTable .timingFew{color:#935310}
 #timingTable .timingRank{color:#566c67;font-size:13px}
+#timingTable .timingNone{display:block;color:#60766e;font-weight:500;font-size:15px}
 #timingLeague{background:#e6efec;color:#244f44;font-weight:650}
-#timingLeague th{background:transparent;color:#244f44}#timingLeague .timingActive{background:#d0ebde}
+#timingLeague th{background:transparent;color:#244f44}
+#timingLeague .timingActive{background:#ceeadd}
 #timingLeague :is(th,td){border-bottom:1px solid #bfd6cd}
-#timingTable :is(th,td).timingNone{color:#758880;font-weight:400}
 #pull-times #timingEmpty{padding:18px;text-align:center}
 #pull-times #timingExplanation{margin:10px 0 2px;font-size:12px}
 #timingInfo{margin:0}
 #timingInfo summary{padding:6px 0;font-size:12px;font-weight:600;color:#12614e}
+#timingTable .timingName{margin-left:8px;color:#47625a;font-size:12px;font-weight:450}
+@media(max-width:1000px){
+ #timingTable .timingName{display:none}#timingTable .teamCol{width:11%}
+ #timingTable button{font-size:12px;gap:3px}
+ #timingTable .timingCount{font-size:11px}
+}
 @media(max-width:860px){
  .timingControls{flex:1 1 380px}
- #timingTable .timingCount{display:block;font-size:11px;margin:2px 0 0}
- #timingTable :is(th,td){font-size:13px;padding:6px 2px}
- #timingTable .timingValue{font-size:14px}
+ .timingTop{gap:6px 14px}
+ #timingTable :is(th,td){font-size:13px}
+ #timingTable .timingValue,#timingTable .timingNone{font-size:14px}
+ #timingTable .placeCol{width:6%}
 }
-@media(max-width:620px){
- #timingTable .placeCol{width:8%}#timingTable .teamCol{width:16%}
-  #timingTable button{font-size:12px;gap:3px}
- #timingTable .timingRank,#timingTable button span{font-size:11px}
- #timingTable :is(th,td):nth-child(2),#timingTable #timingSort0{padding-left:3px}
- #timingTable thead tr:first-child th:nth-child(2){padding-left:0}
- #pull-times h2{font-size:19px}.timingControls{gap:8px;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr)}
+@media(max-width:660px){
+ #pull-times h2{font-size:19px}
+ .timingControls{gap:8px;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr)}
  .timingControls select{font-size:14px}
- #timingScroll{max-height:clamp(255px,50dvh,530px)}
+ .timingGuide{margin-top:10px}
+ #timingTable .placeCol{width:8%}#timingTable .teamCol{width:16%}
+ #timingTable .timingRank,#timingTable button span{font-size:11px}
+ #timingTable tr th:nth-child(2),#timingTable #timingSort0{padding-left:3px}
+ #timingTable thead tr:first-child th:nth-child(2){padding-left:0}
+ #timingTable .timingPair{grid-template-columns:minmax(0,1fr)}
+ #timingTable .timingMedian,#timingTable .timingRate{padding:5px 0}
+ #timingTable .timingCount{margin-top:1px}
+ #timingTable .timingRate{border-top:1px solid #173e3910}
+ #timingTable button{min-height:37px}
+ #timingTable .timingHead button+button{border-top:1px solid #ffffff18}
+ #timingTable thead tr:first-child .timingHead{padding-top:6px}
+ #timingTable .timingHead .timingPair{margin-top:6px}
+ #timingScroll{max-height:clamp(368px,65dvh,660px)}
 }
 @media(max-width:360px){
  #timingTable button{font-size:11px;gap:2px}
- #timingTable .timingValue,#timingTable tbody th{font-size:12px}
+ #timingTable .timingValue,#timingTable .timingNone,#timingTable tbody th{font-size:13px}
  #timingTable .timingCount{font-size:10px}
  .timingControls select{font-size:13px}
-}
-#timingTable .timingName{margin-left:10px;color:#47625a;font-size:12px;font-weight:450}
-@media(max-width:940px){#timingTable .timingName{display:none}#timingTable .teamCol{width:16%}}
-.timingMode{display:flex;gap:3px;background:#eaf2ef;border:1px solid #d8e6df;padding:3px;border-radius:11px;min-width:258px}
-.timingMode button{flex:1;color:#335c51;background:transparent;min-height:40px;border-radius:8px;padding:8px 10px;font-size:14px;letter-spacing:-.01em;font-weight:600}
-.timingMode button:hover{background:#dbeae4}
-.timingMode button[aria-pressed="true"]{background:#105949;color:white;box-shadow:0 1px 3px #14463526}
-#pull-times .timingToolbar{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:9px 16px;margin-top:12px}
-#pull-times .timingToolbar .timingControls{flex:0 1 410px}
-#pull-times #timingExcluded{color:#48655d;font-size:12px}
-@media(max-width:820px){
- #pull-times .timingToolbar .timingControls,.timingMode{flex:1 1 100%}
- #pull-times .timingToolbar{margin-top:9px}
- #pull-times .timingGuide{margin-top:10px}
- #timingScroll{max-height:clamp(255px,46dvh,520px)}
- .timingMode{min-width:0}
 }
 </style></head><body>
 <header><div class="brand"><div class="brand-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M5 22V9a9 9 0 0118 0v13H5Z" stroke="currentColor" stroke-width="1.5"/><path d="M10 5v17m8-17v17M5 12h18M5 17h18" stroke="currentColor" opacity=".45"/><circle cx="14" cy="22" r="2.5" fill="currentColor"/></svg></div><div><div class="eyebrow">NHL   /   Third period</div><h1>Late Game Lab</h1></div></div><a class="header-link" href="../">First Twenty <svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="vertical-align:-1px"><path d="M3 11 11 3M4 3h7v7"/></svg></a></header>
@@ -404,43 +411,53 @@ header{align-items:center;padding:9px 14px}header h1{font-size:20px}.eyebrow{fon
 </div></div></div>
 <details class="expand" id="rankingsPanel"><summary>Team rankings · Pull times, rates &amp; empty nets</summary>
 <section id="pull-times" aria-labelledby="timingTitle">
- <h2 id="timingTitle">Goalie pull rankings</h2>
- <p id="timingSubtitle">Time left in the third period when the goalie first came out.</p>
- <div class="timingToolbar">
-  <div class="timingMode" role="group" aria-label="Rank teams by">
-   <button disabled id="timingTimes" type="button" aria-pressed="true" aria-controls="timingTable">Median time</button>
-   <button disabled id="timingRates" type="button" aria-pressed="false" aria-controls="timingTable">Pull %</button>
+ <div class="timingTop">
+  <div>
+   <h2 id="timingTitle">Goalie pull rankings</h2>
+   <p id="timingSubtitle">Median time left and pull rate in the final 10 minutes.</p>
   </div>
   <div class="timingControls">
    <label>Season · all stats<select disabled id="timingSeason" autocomplete="off"></select></label>
-   <label>Minimum sample<select disabled id="timingMinimum" autocomplete="off"><option value="0">All teams</option><option value="2">2+ games</option><option value="3">3+ games</option><option value="5">5+ games</option><option value="10">10+ games</option></select></label>
+   <label><span id="timingMinimumLabel">Min. first pulls</span><select disabled id="timingMinimum" autocomplete="off"><option value="0">All teams</option><option value="2">2+</option><option value="3">3+</option><option value="5">5+</option><option value="10">10+</option></select></label>
   </div>
  </div>
- <div class="timingGuide"><strong id="timingStatus" role="status"></strong><span>Tap a column to sort or reverse.</span></div>
+ <div class="timingGuide"><strong id="timingStatus" role="status"></strong><span>Tap Median or Pull % to sort. Tap again to reverse.</span></div>
  <div id="timingScroll" tabindex="0" role="region" aria-label="Goalie pull rankings">
   <table id="timingTable" aria-labelledby="timingTitle" aria-describedby="timingSubtitle timingExplanation">
    <colgroup><col class="placeCol"><col class="teamCol"><col><col><col></colgroup>
    <thead><tr>
     <th scope="col" aria-label="Rank">#</th>
     <th scope="col"><button disabled type="button" id="timingSort0">Team<span aria-hidden="true"></span></button></th>
-    <th scope="col"><button disabled type="button" id="timingSort1">Down 1<span aria-hidden="true"></span></button></th>
-    <th scope="col"><button disabled type="button" id="timingSort2">Down 2<span aria-hidden="true"></span></button></th>
-    <th scope="col"><button disabled type="button" id="timingSort3">Down 3<span aria-hidden="true"></span></button></th>
+    <th scope="col" class="timingHead">Down 1
+     <div class="timingPair">
+      <button disabled type="button" id="timingSort1">Median<span aria-hidden="true"></span></button>
+      <button disabled type="button" id="timingRateSort1">Pull %<span aria-hidden="true"></span></button>
+     </div>
+    </th>
+    <th scope="col" class="timingHead">Down 2
+     <div class="timingPair">
+      <button disabled type="button" id="timingSort2">Median<span aria-hidden="true"></span></button>
+      <button disabled type="button" id="timingRateSort2">Pull %<span aria-hidden="true"></span></button>
+     </div>
+    </th>
+    <th scope="col" class="timingHead">Down 3
+     <div class="timingPair">
+      <button disabled type="button" id="timingSort3">Median<span aria-hidden="true"></span></button>
+      <button disabled type="button" id="timingRateSort3">Pull %<span aria-hidden="true"></span></button>
+     </div>
+    </th>
    </tr><tr id="timingLeague"></tr></thead>
    <tbody id="timingRows"></tbody>
   </table>
   <p id="timingEmpty" hidden>No team meets this minimum. Choose a smaller sample or both seasons.</p>
  </div>
- <p id="timingExplanation">Rank 1 pulled earliest, with the most time left. Amber counts flag 1 or 2 games. A dash means no qualifying pull.</p>
+ <p id="timingExplanation">Counts show games behind each median and pulls out of known chances. Amber marks samples of 1 or 2. A dash means no qualifying data.</p>
  <details id="timingInfo"><summary id="timingDate">How to read the table</summary>
-  <div id="timingRateInfo" hidden>
-   <p>For each deficit, a team gets one opportunity per game. We start at the first 5-on-5 check with both goalies in, sampled every 30 seconds in the final 10 minutes. A brief opportunity between checks may be missed.</p>
-   <p>A pull counts if the team’s next tactical pull happens at that deficit. A pull at another deficit or no pull counts as a miss. A goalie who returned earlier can be pulled again. We exclude unclear decisions.</p>
-   <p>The minimum applies to known chances in the selected column. Ties share a rank. The NHL row pools all known chances, including those from teams below the minimum. Median time uses only qualifying first pulls, so its game counts can differ.</p>
-   <p id="timingExcluded"></p>
-  </div>
-  <div id="timingTimeInfo"><p>We count each team’s first screened tactical pull per game when it starts in the final 10 minutes of regulation and includes verified 6-on-5 play. The deficit is the one at the pull. Later pulls and games without a qualifying pull are excluded. The counts show games with a qualifying pull. A single game can set a team’s median.</p>
-  <p>Half-seconds appear when the middle two times average to a half-second. Ties share a rank. The minimum applies only to the selected deficit. NHL medians use every qualifying game in the selected season or seasons, even when you filter the teams.</p></div>
+  <p><strong>Median</strong> shows the time left in regulation at the first tactical pull. We count one first pull per team per game if it starts in the final 10 minutes and includes verified 6-on-5 play. We use the deficit at that pull. Half-seconds come from averaging the two middle times.</p>
+  <p><strong>Pull %</strong> counts one opportunity per team, game and deficit. We start at the first 5-on-5 check with both goalies in, sampled every 30 seconds in the final 10 minutes. A brief opportunity between checks may be missed.</p>
+  <p>A pull counts if the team’s next tactical pull happens at that deficit. A pull at a different deficit or no pull counts as a miss. A goalie who returned earlier can be pulled again. This is why a team can have a pull rate without a first-pull median. Unclear decisions are excluded.</p>
+  <p>Rank 1 means the earliest median pull or the highest pull rate. Ties share a rank. The minimum applies to the selected stat and deficit. The NHL row uses every qualifying record even when you filter teams.</p>
+  <p id="timingExcluded"></p>
  </details>
 </section>
 <div id="rankingContent"></div></details>
@@ -1223,11 +1240,14 @@ $('oddsFormat').addEventListener('change',()=>{for(const id of ['spreadPrice','n
 $('coachExplorer').addEventListener('change',renderCoachExplorer);function followCoach(){if(DATA.coachLandscape[seasonField.value].coaches[$('coach').value]?.gamesCoached)$('coachExplorer').value=$('coach').value;}
 $('coach').addEventListener('change',followCoach);['season','coach','clock','timingRecency','situation','oddsFormat'].forEach(id=>$(id).addEventListener('change',render));['horizon','noGoal','nextSide','spreadSide','handicap','totalRule','moreGoals'].forEach(id=>$(id).addEventListener('change',renderMarkets));['nextPrice','spreadPrice','totalPrice'].forEach(id=>$(id).addEventListener('input',renderMarkets));$('download').addEventListener('click',()=>{if(!lastExport){alert('Choose a supported situation before exporting.');return;}const blob=new Blob([JSON.stringify(lastExport,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='NHL_estimate.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});validation();window.__model=model;window.__query=()=>current;
 
-// Both ranking modes are descriptive. Price weights never enter this table.
+// Both metrics are always visible. Price weights never enter this table.
 function initPullTimes(){
  const timing={"through":"2026-12-14","views":{"2025":{"teams":{"VGK":[[104,15],[191.5,6],[215.5,2]],"OTT":[[119.0,12],[144,5],[266.5,4]],"NYI":[[137.5,10],[245.5,12],[481.0,6]],"EDM":[[100,15],[215.0,4],[257,3]],"NJD":[[135.0,12],[212,7],[358.5,2]],"MTL":[[111.5,16],[214,5],[292.0,2]],"ANA":[[120,15],[169.5,10],[233,3]],"PIT":[[127,13],[148,3],[284.5,6]],"DAL":[[172.0,8],[238.0,6],[276.0,4]],"CAR":[[112,7],[150,9],[253,1]],"VAN":[[131.0,8],[237.5,12],[222,7]],"WPG":[[101.5,18],[161.5,8],[161,1]],"LAK":[[125,13],[141.0,6],[302.0,2]],"CBJ":[[107,15],[210.5,4],[309,1]],"TBL":[[133.0,12],[234.0,4],[293.5,2]],"COL":[[137.5,8],[209.0,2],[255.0,2]],"BOS":[[105.5,8],[186.0,6],[217,1]],"STL":[[116,7],[224,9],[null,0]],"UTA":[[106,17],[178,7],[null,0]],"NSH":[[126.0,14],[241.0,8],[199,1]],"WSH":[[120.0,12],[195.0,8],[191.0,2]],"CHI":[[91.0,16],[145.0,6],[322,3]],"DET":[[135,7],[215,13],[null,0]],"FLA":[[163,13],[235,9],[null,0]],"PHI":[[127.0,8],[164.5,6],[254.0,2]],"SJS":[[134.0,12],[223,9],[243,1]],"SEA":[[108,17],[175.5,8],[200.5,4]],"NYR":[[103,19],[169,11],[199.5,2]],"TOR":[[99,9],[188.5,12],[308.0,4]],"MIN":[[127,7],[169.5,6],[220,1]],"CGY":[[98.5,14],[185,11],[null,0]],"BUF":[[117.5,8],[134.5,6],[164,1]]},"league":[[118,385],[192.0,238],[273.0,70]]},"2026":{"teams":{"NSH":[[106,5],[161.5,2],[null,0]],"DET":[[138.0,14],[217,3],[null,0]],"WPG":[[117,5],[154.0,4],[267,1]],"COL":[[122,1],[230.0,4],[null,0]],"DAL":[[104,7],[167,3],[null,0]],"FLA":[[148.5,4],[189.0,4],[321,1]],"ANA":[[123,5],[77,3],[389,1]],"EDM":[[141,5],[129.5,2],[139,1]],"MTL":[[112.5,6],[194,3],[275,1]],"PIT":[[145.0,10],[232.0,4],[386,1]],"SEA":[[34.5,2],[198.0,2],[425,1]],"VAN":[[116.0,6],[187.5,8],[205,1]],"CAR":[[109.0,2],[209,1],[null,0]],"CBJ":[[105,7],[208,3],[265,3]],"MIN":[[76,3],[187,1],[null,0]],"BUF":[[95,3],[147.5,4],[null,0]],"UTA":[[105,5],[85.0,2],[152.0,2]],"PHI":[[105,7],[164.5,4],[null,0]],"OTT":[[130,5],[263,1],[232,3]],"STL":[[100.0,4],[292.0,2],[403,1]],"BOS":[[115,5],[219,3],[307,1]],"TOR":[[108.0,8],[167,3],[null,0]],"NYI":[[127.0,6],[158.5,2],[175,1]],"WSH":[[116.0,4],[167.0,8],[null,0]],"VGK":[[140,1],[211.0,4],[null,0]],"NJD":[[109,1],[200.5,2],[null,0]],"CGY":[[100,5],[169,3],[336,1]],"LAK":[[117,5],[182.5,6],[null,0]],"NYR":[[105,3],[170,3],[327,1]],"CHI":[[119.5,6],[190.5,6],[272.0,2]],"SJS":[[98.0,6],[197,5],[302,1]],"TBL":[[122.0,2],[169,1],[327.0,2]]},"league":[[113.5,158],[183.0,106],[280.0,26]]},"combined":{"teams":{"EDM":[[115.5,20],[190.0,6],[251.5,4]],"NYI":[[129.5,16],[236.5,14],[478,7]],"OTT":[[125,17],[174.5,6],[257,7]],"DAL":[[130,15],[235,9],[276.0,4]],"VGK":[[107.0,16],[197.0,10],[215.5,2]],"ANA":[[121.0,20],[160,13],[280.5,4]],"MTL":[[112.0,22],[208.0,8],[289,3]],"WPG":[[103,23],[161.5,12],[214.0,2]],"COL":[[136,9],[223.0,6],[255.0,2]],"NJD":[[128,13],[212,9],[358.5,2]],"PIT":[[143,23],[224,7],[319,7]],"NSH":[[122,19],[237.5,10],[199,1]],"DET":[[135,21],[215.5,16],[null,0]],"CAR":[[111,9],[164.0,10],[253,1]],"VAN":[[127.0,14],[208.5,20],[213.5,8]],"CBJ":[[106.0,22],[210,7],[275.0,4]],"FLA":[[162,17],[222,13],[321,1]],"UTA":[[105.5,22],[175,9],[152.0,2]],"STL":[[110,11],[224,11],[403,1]],"BOS":[[115,13],[199,9],[262.0,2]],"LAK":[[120.5,18],[174.0,12],[302.0,2]],"WSH":[[120.0,16],[181.5,16],[191.0,2]],"PHI":[[114,15],[164.5,10],[254.0,2]],"TBL":[[133.0,14],[187,5],[293.5,4]],"SEA":[[107,19],[175.5,10],[228,5]],"CHI":[[106.5,22],[167.5,12],[309,5]],"MIN":[[123.0,10],[173,7],[220,1]],"TOR":[[108,17],[183,15],[308.0,4]],"SJS":[[116.0,18],[200.0,14],[272.5,2]],"NYR":[[104.0,22],[169.5,14],[305,3]],"CGY":[[99,19],[173.5,14],[336,1]],"BUF":[[117,11],[147.5,10],[164,1]]},"league":[[116,543],[190.0,344],[275.5,96]]}}},rateViews=new Map();
  const select=$('timingSeason'),minimum=$('timingMinimum'),panel=$('rankingsPanel');
- const buttons=[0,1,2,3].map(d=>$('timingSort'+d));
+ const buttons=[{el:$('timingSort0'),d:0}];
+ for(const d of [1,2,3]){
+  buttons.push({el:$('timingSort'+d),d,byRate:false},{el:$('timingRateSort'+d),d,byRate:true});
+ }
  let deficit=1,sort=1,reverse=false,rates=location.hash==='#pull-rates';
  const time=s=>clock(Math.floor(s))+(Number.isInteger(s)?'':'.5');
  // Use precisely the same observations and labels as the live "pulls down"
@@ -1251,27 +1271,32 @@ function initPullTimes(){
   const el=document.createElement(tag);
   el.className=cls;el.textContent=value;row.append(el);return el;
  }
- function cells(row,splits,league=false){
-  splits.forEach(([value,n,hits,unclear],i)=>{
-   const td=append(row,'td','',i+1===deficit?'timingActive':'');
-   td.dataset.deficit=i+1;td.dataset.games=n;
-   if(rates){
-    td.dataset.pulls=hits;td.dataset.unclear=unclear;
-    const label=(n?hits+' pulls in '+n+' known opportunities ('+pct(value)+')':'No known opportunities')+' · '+unclear+' unclear excluded';
-    td.title=label;td.setAttribute('aria-label',label);
-   }else td.dataset.seconds=value??'';
-   if(!n){
-    td.textContent='—';td.classList.add('timingNone');
-    if(!rates)td.setAttribute('aria-label','No qualifying pulls');
-    return;
+ // The two observations can have different denominators. Display each
+ // sample even when its partner is unavailable, including true zero rates.
+ function cells(row,medians,records,league=false){
+  medians.forEach(([seconds,games],i)=>{
+   const [rate,known,hits,unclear]=records[i];
+   const td=append(row,'td','');
+   Object.assign(td.dataset,{deficit:i+1,seconds:seconds??'',games,known,pulls:hits,unclear});
+   const split=append(td,'div','','timingPair');
+   function metric(isRate,value,n,count){
+    const active=i+1===deficit&&rates===isRate;
+    const block=append(split,'div','',(isRate?'timingRate':'timingMedian')+(active?' timingActive':''));
+    append(block,'span',value,n?'timingValue':'timingNone');
+    append(block,'span',count,'timingCount'+(!league&&n>0&&n<3?' timingFew':''));
    }
-   append(td,'span',rates?pct(value):time(value),'timingValue');
-   const count=rates?hits+' of '+n:n+(n===1?' game':' games');
-   append(td,'span',count,'timingCount'+(!league&&n<3?' timingFew':''));
+   const sample=games+(games===1?' game':' games');
+   metric(false,games?time(seconds):'—',games,sample);
+   metric(true,pct(rate),known,known?hits+' of '+known:'0 chances');
+   const medianLabel=games?'Median '+time(seconds)+' left in '+sample:'No qualifying first pull';
+   const rateLabel=known?'Pull rate '+pct(rate)+', '+hits+' of '+known+' chances':'No known opportunities';
+   const label=medianLabel+'. '+rateLabel+'. '+unclear+' unclear excluded.';
+   td.title=label;td.setAttribute('aria-label',label);
   });
  }
  function draw(){
-  const view=rates?rateView(select.value):timing.views[select.value],k=deficit-1;
+  const medians=timing.views[select.value],records=rateView(select.value),k=deficit-1;
+  const view=rates?records:medians;
   const teams=Object.entries(view.teams).filter(([,stats])=>stats[k][1]>=+minimum.value);
   const values=teams.map(([,stats])=>stats[k][0]).filter(s=>s!==null).sort((a,b)=>b-a);
   const alpha=(a,b)=>a.localeCompare(b,'en');
@@ -1283,16 +1308,20 @@ function initPullTimes(){
    return reverse?t-u:u-t;
   });
   const best=rates?'Highest first':'Earliest first',other=rates?'Lowest first':'Latest first';
-  buttons.forEach((button,i)=>{
-   const active=sort===i,asc=i===0?!reverse:reverse;
-   if(active)button.parentElement.setAttribute('aria-sort',asc?'ascending':'descending');
-   else button.parentElement.removeAttribute('aria-sort');
-   button.firstElementChild.textContent=active?(asc?'↑':'↓'):'↕';
-   const action=i===0?(active&&!reverse?'Z to A':'A to Z'):(active&&!reverse?other:best);
-   button.setAttribute('aria-label',(i?'Down '+i:'Team')+', sort '+action);
-  });
+  // Each deficit has two sort buttons in a single column header.
+  for(const th of $('timingTable').querySelectorAll('th[aria-sort]'))th.removeAttribute('aria-sort');
+  for(const {el,d,byRate} of buttons){
+   const active=sort===d&&(!d||rates===byRate),asc=d===0?!reverse:reverse;
+   if(active)el.closest('th').setAttribute('aria-sort',asc?'ascending':'descending');
+   el.setAttribute('aria-pressed',String(active));
+   el.firstElementChild.textContent=active?(asc?'↑':'↓'):'↕';
+   const order=d===0?['A to Z','Z to A']:byRate?['highest first','lowest first']:['earliest first','latest first'];
+   const metric=d?'Down '+d+', '+(byRate?'pull percentage':'median time remaining'):'Team';
+   el.setAttribute('aria-label',metric+', sort '+order[active&&!reverse?1:0]);
+  }
   const league=$('timingLeague');league.replaceChildren();
-  append(league,'td','');append(league,'th','NHL').scope='row';cells(league,view.league,true);
+  append(league,'td','');append(league,'th','NHL').scope='row';
+  cells(league,medians.league,records.league,true);
   const body=document.createDocumentFragment();
   for(const [team,stats] of teams){
    const row=document.createElement('tr'),value=stats[k][0];
@@ -1301,50 +1330,43 @@ function initPullTimes(){
    append(row,'td',rank||'—','timingRank');
    const th=append(row,'th',team);th.scope='row';th.title=NAMES[team];th.setAttribute('aria-label',NAMES[team]);
    append(th,'span',NAMES[team].split(' / ')[0],'timingName');
-   cells(row,stats);body.append(row);
+   cells(row,medians.teams[team],records.teams[team]);
+   body.append(row);
   }
   $('timingRows').replaceChildren(body);$('timingScroll').scrollTop=0;
   $('timingEmpty').hidden=teams.length!==0;
   const order=sort===0?(reverse?'Z to A':'A to Z'):(reverse?other:best);
-  $('timingStatus').textContent='Down '+deficit+' · '+order+' · '+values.length+' ranked';
-  $('timingRates').setAttribute('aria-pressed',String(rates));
-  $('timingTimes').setAttribute('aria-pressed',String(!rates));
-  $('timingSubtitle').textContent=rates?'Pulls at each deficit out of known chances in the final 10 minutes.':'Time left in the third period when the goalie first came out.';
-  $('timingExplanation').textContent=rates?'Rank 1 pulled most often. Amber counts flag 1 or 2 chances. A dash means no known chances.':'Rank 1 pulled earliest, with the most time left. Amber counts flag 1 or 2 games. A dash means no qualifying pull.';
-  $('timingDate').textContent=(rates?'How opportunities are counted':'How to read the table')+' · through '+(rates?DATA.dataThrough:timing.through);
-  $('timingTimeInfo').hidden=rates;$('timingRateInfo').hidden=!rates;
-  if(rates)$('timingExcluded').textContent='Unclear decisions excluded across the NHL · '+view.league.map((c,i)=>'Down '+(i+1)+' ('+c[3]+')').join(' · ');
+  const metric=rates?'Pull %':'Median';
+  $('timingStatus').textContent='Down '+deficit+' · '+metric+' · '+order+' · '+values.length+' ranked';
+  $('timingMinimumLabel').textContent=rates?'Min. opportunities':'Min. first pulls';
+  $('timingExcluded').textContent='Unclear decisions excluded across the NHL · '+records.league.map((c,i)=>'Down '+(i+1)+' ('+c[3]+')').join(' · ');
  }
- for(const [i,button] of buttons.entries())button.addEventListener('click',()=>{
-  reverse=sort===i?!reverse:false;sort=i;if(i)deficit=i;draw();
+ for(const {el,d,byRate} of buttons)el.addEventListener('click',()=>{
+  reverse=sort===d&&(!d||rates===byRate)?!reverse:false;
+  sort=d;
+  if(d){deficit=d;rates=byRate;}
+  draw();
  });
  window.bindStatsSeason('timingSeason',draw);
  for(const option of select.options){
   option.textContent=option.value==='combined'?'Both seasons':seasonName(+option.value)+' only';
  }
  select.addEventListener('change',draw);minimum.addEventListener('change',draw);
- function changeMode(next){
-  if(rates===next)return;
-  rates=next;sort=deficit;reverse=false;draw();
- }
- for(const [id,isRate] of [['timingTimes',false],['timingRates',true]]){
-  $(id).addEventListener('click',()=>{
-   changeMode(isRate);
-   if(location.protocol==='http:'||location.protocol==='https:'){
-    history.replaceState(history.state,'',isRate?'#pull-rates':'#pull-times');
-   }
-  });
- }
+ $('timingDate').textContent='How to read the table · '+(timing.through===DATA.dataThrough?
+  'through '+timing.through:'Medians through '+timing.through+' · Rates through '+DATA.dataThrough);
  draw();
+ function scrollTable(){
+  requestAnimationFrame(()=>$('pull-times').scrollIntoView({behavior:'instant',block:'start'}));
+ }
  function showTable(){
   if(!['#pull-times','#pull-rates'].includes(location.hash))return;
-  changeMode(location.hash==='#pull-rates');
-  panel.open=true;
-  requestAnimationFrame(()=>$('pull-times').scrollIntoView({behavior:'instant',block:'start'}));
+  rates=location.hash==='#pull-rates';deficit=sort=1;reverse=false;
+  panel.open=true;draw();scrollTable();
  }
  window.addEventListener('hashchange',showTable);
  if(['#pull-times','#pull-rates'].includes(location.hash)){
-  showTable();window.addEventListener('load',showTable,{once:true});
+  panel.open=true;scrollTable();
+  window.addEventListener('load',()=>{if(panel.open)scrollTable();},{once:true});
  }
 }
 initPullTimes();

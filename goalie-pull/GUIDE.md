@@ -1,14 +1,30 @@
 # NHL Late Game Lab
 
-## December 20, 2026 · How often teams pull
+## December 20, 2026 · Goalie pull rankings
 
-[Open the pull percentages](https://davatt83.github.io/first-twenty-nhl/goalie-pull/#pull-rates) or select **Pull %** in the goalie pull rankings. Tap **Down 1**, **Down 2** or **Down 3** to rank teams from highest to lowest, then tap again to reverse. Switch to **Median time** to compare timing for the same deficit. Both views keep your season and minimum sample settings.
+[Open the rankings](https://davatt83.github.io/first-twenty-nhl/goalie-pull/#pull-times) or expand **Team rankings · Pull times, rates & empty nets** below the calculator. You can compare all 32 teams before entering a score. Each deficit shows the median time left, how many games contributed to that median, the pull percentage and the number of pulls out of known opportunities. On a phone, the rate is just below the time.
 
-Each percentage shows how often a team pulled at that deficit. The numbers underneath give **pulls out of known opportunities**. For example, through December 14, 2026, Calgary pulled down three in **1 of 6** opportunities (16.7%). A zero means the team had known chances and never pulled at that deficit. A dash means there were no known chances. Amber counts flag one or two chances.
+Tap **Median** or **Pull %** under **Down 1**, **Down 2** or **Down 3** to rank teams. Tap the same heading again to reverse the order. Tap **Team** for alphabetical order while keeping the current ranks. The table starts with down-one medians for the current verified season. The [pull percentage link](https://davatt83.github.io/first-twenty-nhl/goalie-pull/#pull-rates) opens the same table ranked by down-one frequency.
+
+The minimum applies to the selected stat and deficit. For **Median**, it sets the minimum number of qualifying first pulls. For **Pull %**, it sets the minimum number of known opportunities. The other stat remains visible. Sorting and filtering leave the score, clock and live prices unchanged. The season setting applies across the calculator.
+
+For example, through December 14, Calgary's 2026–27 results were as follows.
+
+| Deficit | Median time left | First-pull games | Pull rate | Pulls out of known opportunities |
+| --- | ---: | ---: | ---: | ---: |
+| Down 1 | 1:40 | 5 | 71.4% | 5 of 7 |
+| Down 2 | 2:49 | 3 | 50.0% | 2 of 4 |
+| Down 3 | 5:36 | 1 | 16.7% | 1 of 6 |
+
+The timing and rate samples can differ. A team may have a qualifying first pull without an eligible 5-on-5 check at that deficit. A later pull after a goalie return can also count toward the rate even though only first pulls qualify for the median. Each stat shows its own sample. A dash affects only the stat with no qualifying observations.
+
+### How often teams pull
+
+Each percentage shows how often a team pulled at that deficit. The numbers below each percentage give **pulls out of known opportunities**. For example, through December 14, 2026, Calgary pulled down three in **1 of 6** opportunities (16.7%). A zero means the team had known chances and never pulled at that deficit. A dash means there were no known chances. Amber counts flag one or two chances.
 
 Each team can have one opportunity per game for each deficit. We use the first 5-on-5 observation with both goalies in, checked every 30 seconds during the final ten minutes of regulation. A brief chance between checks may be missed. A success means the team's next tactical pull came at the same deficit. A pull at another deficit or no pull counts as a miss. A team that put its goalie back in can qualify for a later pull. Unclear decisions are excluded. These are the same records shown under the calculator’s team history for that deficit.
 
-Rank 1 has the highest exact rate. Tied rates share a rank, with the larger sample shown first. The minimum applies to known opportunities in the selected column. The NHL row pools pulls and chances across all clubs, even when a filter hides teams. Both seasons combined also pools the underlying records. Sorting or changing views leaves live prices unchanged.
+When sorting by Pull %, rank 1 has the highest exact rate. Tied rates share a rank, with the larger sample shown first. The minimum applies to known opportunities in the selected column. The NHL row pools pulls and chances across all clubs, even when a filter hides teams. Both seasons combined also pools the underlying records.
 
 | 2026–27 through December 14 | Pulls | Known chances | Pull rate | Unclear decisions excluded |
 | --- | ---: | ---: | ---: | ---: |
@@ -16,13 +32,9 @@ Rank 1 has the highest exact rate. Tied rates share a rank, with the larger samp
 | Down 2 | 107 | 180 | 59.4% | 26 |
 | Down 3 | 30 | 164 | 18.3% | 12 |
 
-The percentage answers how often a team pulled when it had the chance. The median uses only qualifying first pulls. Its game count can differ from both counts in the percentage view.
+### Median goalie pull times
 
-## December 20, 2026 · Median goalie pull times
-
-[Open the rankings](https://davatt83.github.io/first-twenty-nhl/goalie-pull/#pull-times) before entering a score, or expand **Team rankings · Pull times, rates & empty nets** below the calculator. The table opens on **Down 1** for the current verified season. Tap **Down 1**, **Down 2** or **Down 3** to rank teams by that deficit. Tap the same column again to reverse the order. Tap **Team** to sort by abbreviation while keeping the selected deficit’s ranks.
-
-**Rank 1 means the earliest median pull**, with the most time left in regulation. Exact ties share a rank. Each time has a count of games with a qualifying pull. A dash means there was no qualifying pull in the sample. The minimum-games filter applies only to the selected deficit and recalculates ranks among the teams shown. The NHL row uses every qualifying game in that season, including games from clubs below the minimum.
+**When sorting by Median, rank 1 means the earliest median pull**, with the most time left in regulation. Exact ties share a rank. Each time has a count of games with a qualifying pull. A dash means there was no qualifying pull in the sample. The minimum-games filter applies only to the selected deficit and recalculates ranks among the teams shown. The NHL row uses every qualifying game in that season, including games from clubs below the minimum.
 
 Each team contributes at most one observation per game. We use its first screened tactical pull when it begins in the final ten minutes of regulation and includes verified 6-on-5 play. We group by the deficit at that pull. If the first screened pull fails to qualify, a later pull cannot take its place. The sample excludes games with no qualifying pull. It describes **when** a team pulled, while the calculator’s opportunity records describe **how often** it pulled.
 
