@@ -2,9 +2,13 @@
 
 Load `refinements.js?v=9` immediately before `matchups.js?v=fast-2`. Keep `own-net.js?v=4` and rankings.js?v=4. Use window.bindStatsSeason to synchronize every table with the selected season, which defaults to the latest verified season. Use one set of live prices from the five-factor model. Keep the separate research calculations offline.
 
+## First-pull timing table
+
+Preserve the #pull-times link, #timingTable, season sync, and sample filter. The source build embeds a compact table that also works offline. After rebuilding the own-net files, copy both ranking JSONs and both CSVs to public_app before the final build_app.py run. build_pull_times.py checks unique games, first pulls against screened episodes, eligible exposure, medians and counts. Run python test_pull_times.py PUBLIC_APP before release and repeat with the published URL. Check the timing cutoff against own-net-rankings.json. Keep the previous timing date if refreshed rankings are unavailable.
+
 ## Live screen
 
-Preserve the combined game and score panel, clock selector and ±30-second buttons, +1 controls, simultaneous Regulation and Game total price tabs, single odds format, sample counts and collapsed analysis panels. Place all ranking tables inside rankingContent and keep the shared season selector in advancedInputs. Do not restore a second price or estimated return.
+Preserve the combined game and score panel, clock selector and ±30-second buttons, +1 controls, simultaneous Regulation and Game total price tabs, single odds format, sample counts and collapsed analysis panels. Keep pull-times first under rankingsPanel, followed by the other ranking tables inside rankingContent and keep the shared season selector in advancedInputs. Do not restore a second price or estimated return.
 
 ## Regulation and team records
 

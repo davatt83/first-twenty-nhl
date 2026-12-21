@@ -1,5 +1,17 @@
 # NHL Late Game Lab
 
+## December 20, 2026 · Median goalie pull times
+
+[Open the rankings](https://davatt83.github.io/first-twenty-nhl/goalie-pull/#pull-times) before entering a score, or expand **Team rankings · Pull times & empty nets** below the calculator. The table opens on **Down 1** for the current verified season. Tap **Down 1**, **Down 2** or **Down 3** to rank teams by that deficit. Tap the same column again to reverse the order. Tap **Team** to sort by abbreviation while keeping the selected deficit’s ranks.
+
+**Rank 1 means the earliest median pull**, with the most time left in regulation. Exact ties share a rank. Each time has a count of games with a qualifying pull. A dash means there was no qualifying pull in the sample. The minimum-games filter applies only to the selected deficit and recalculates ranks among the teams shown. The NHL row uses every qualifying game in that season, including games from clubs below the minimum.
+
+Each team contributes at most one observation per game. We use its first screened tactical pull when it begins in the final ten minutes of regulation and includes verified 6-on-5 play. We group by the deficit at that pull. If the first screened pull fails to qualify, a later pull cannot take its place. The sample excludes games with no qualifying pull. It describes **when** a team pulled, while the calculator’s opportunity records describe **how often** it pulled.
+
+Half-seconds are exact medians of two middle observations. The individual team detail view rounds to the nearest second. In the combined view we pool both seasons’ game records. The live clock estimate also accounts for the score and time left, and can differ from the raw first-pull median.
+
+Through December 14, 2026, the current-season medians for the NHL were **1:53.5** down one (158 games), **3:03** down two (106) and **4:40** down three (26). Only 19 teams recorded a qualifying pull down three. The highlighted counts flag just one or two games. Sorting and sample filters leave fair prices unchanged. The season setting applies across the calculator.
+
 ## December 19, 2026 · Faster live entry
 
 Select today's game and enter the away score, home score and time remaining. You can type **4-1** straight through from the away box, paste the pair into either box, or enter each score separately. Tap **+1** after a goal. Select a clock from 0:30 to 10:00 or adjust it with **−30s** and **+30s**. The clock is manual and a new game starts at 3:00. Choose **Pick teams manually** at the bottom of the game menu for any other matchup. The standalone HTML also supports manual entry without an internet connection.
@@ -88,7 +100,7 @@ This pricing update preserves the data cutoff, verification timestamp, historica
 
 Open **Results by pull timing** to see the raw hit counts for each selection. For Calgary trailing Edmonton 1–4 at 3:00, among 42 games the leader covered −3.5 in 4 of 6 when the goalie left before a further goal, 0 of 3 when a goal came before a later pull, 3 of 31 with no recorded tactical pull and 1 of 2 with unclear status. These counts describe past outcomes and cannot tell us how a game would have ended under a different decision.
 
-**Empty-net scoring & team tendencies** keeps the scoring and conceding histories, next-minute pull forecast and timing details. **Coach history & model details** contains further evidence and the clock comparison. The four team tables live under **Team rankings**. Expand the date at the top of the page for a precise update time. **Update stats** reloads published data. It does not start a fresh NHL data collection.
+**Empty-net scoring & team tendencies** keeps the scoring and conceding histories, next-minute pull forecast and timing details. **Coach history & model details** contains further evidence and the clock comparison. The five team tables live under **Team rankings**. Expand the date at the top of the page for a precise update time. **Update stats** reloads published data. It does not start a fresh NHL data collection.
 
 ## Archive · Earlier market weighting comparison
 
