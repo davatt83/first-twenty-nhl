@@ -1,7 +1,7 @@
 {
   "source": "NHL official daily score endpoint",
   "timezone": "America/Toronto",
-  "fetchedAt": "2026-12-21T18:37:55.361Z",
+  "fetchedAt": "2026-12-21T20:51:50.261Z",
   "date": "2026-12-21",
   "through": "2026-12-28",
   "days": [
@@ -14,7 +14,7 @@
           "away": "WSH",
           "home": "TOR",
           "startUTC": "2026-12-21T19:00:00Z",
-          "status": "PRE",
+          "status": "LIVE",
           "scheduleState": "OK"
         },
         {
