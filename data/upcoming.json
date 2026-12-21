@@ -1,7 +1,7 @@
 {
   "source": "NHL official daily score endpoint",
   "timezone": "America/Toronto",
-  "fetchedAt": "2026-12-20T16:56:04.075Z",
+  "fetchedAt": "2026-12-21T00:44:38.365Z",
   "date": "2026-12-20",
   "through": "2026-12-27",
   "days": [
@@ -23,7 +23,7 @@
           "away": "PHI",
           "home": "BOS",
           "startUTC": "2026-12-20T18:00:00Z",
-          "status": "FUT",
+          "status": "OFF",
           "scheduleState": "OK"
         },
         {
@@ -32,7 +32,7 @@
           "away": "TBL",
           "home": "DET",
           "startUTC": "2026-12-20T22:00:00Z",
-          "status": "FUT",
+          "status": "FINAL",
           "scheduleState": "OK"
         },
         {
@@ -41,7 +41,7 @@
           "away": "DAL",
           "home": "WPG",
           "startUTC": "2026-12-20T22:00:00Z",
-          "status": "FUT",
+          "status": "FINAL",
           "scheduleState": "OK"
         },
         {
@@ -50,7 +50,7 @@
           "away": "LAK",
           "home": "BUF",
           "startUTC": "2026-12-20T23:00:00Z",
-          "status": "FUT",
+          "status": "LIVE",
           "scheduleState": "OK"
         },
         {
@@ -59,7 +59,7 @@
           "away": "NSH",
           "home": "NJD",
           "startUTC": "2026-12-21T00:00:00Z",
-          "status": "FUT",
+          "status": "LIVE",
           "scheduleState": "OK"
         },
         {
@@ -68,7 +68,7 @@
           "away": "NYR",
           "home": "NYI",
           "startUTC": "2026-12-21T00:00:00Z",
-          "status": "FUT",
+          "status": "LIVE",
           "scheduleState": "OK"
         },
         {
@@ -77,7 +77,7 @@
           "away": "ANA",
           "home": "EDM",
           "startUTC": "2026-12-21T00:00:00Z",
-          "status": "FUT",
+          "status": "LIVE",
           "scheduleState": "OK"
         },
         {
@@ -86,7 +86,7 @@
           "away": "SEA",
           "home": "COL",
           "startUTC": "2026-12-21T01:00:00Z",
-          "status": "FUT",
+          "status": "PRE",
           "scheduleState": "OK"
         }
       ],
