@@ -2,6 +2,10 @@
 
 Load `refinements.js?v=9` immediately before `matchups.js?v=fast-2`. Keep `own-net.js?v=4` and rankings.js?v=4. Use window.bindStatsSeason to synchronize every table with the selected season, which defaults to the latest verified season. Use one set of live prices from the five-factor model. Keep the separate research calculations offline.
 
+## Pull percentage rankings
+
+Preserve #pull-rates as the direct link to the Pull % view in #timingTable. Compute each rate from the same and known counts in model.pullHistory for each team, season and deficit. Exclude unclear decisions. Pool the counts for the NHL and combined seasons. Keep the same deficit and sample filter when switching to Median time. The minimum in Pull % applies to known opportunities. Run python test_pull_rates.py PUBLIC_APP and repeat with the published URL to check rates against individual game records, sorting, filters and price stability.
+
 ## First-pull timing table
 
 Preserve the #pull-times link, #timingTable, season sync, and sample filter. The source build embeds a compact table that also works offline. After rebuilding the own-net files, copy both ranking JSONs and both CSVs to public_app before the final build_app.py run. build_pull_times.py checks unique games, first pulls against screened episodes, eligible exposure, medians and counts. Run python test_pull_times.py PUBLIC_APP before release and repeat with the published URL. Check the timing cutoff against own-net-rankings.json. Keep the previous timing date if refreshed rankings are unavailable.
