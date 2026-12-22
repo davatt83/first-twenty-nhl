@@ -1,5 +1,13 @@
 # NHL Late Game Lab
 
+## December 22, 2026 update
+
+**589 completed regular-season games through December 21 (Toronto).** The 54 new games join all 535 previously accepted games, including all 184 through October 25. Updated 2026-12-22T09:07:09.306609+00:00. The official schedules, dated coaches, final scores, regulation endings, rosters and shifts were reconciled. For each addition both official time-on-ice reports were checked against the boxscore. Diagnostics are in `audit_2026-12-21/`.
+
+The model and descriptive rankings cover December 21. The current season contributes 7,471 states from 511 qualifying games and 452 screened pulls. Choose a matchup and enter scores and regulation time. The live screen defaults to the current season and a single pre-pull 5-on-5 fair price per outcome. Season-specific coach and team histories remain selectable. Update stats reloads the published files. The weekly forward replay beginning December 20 now has 14 games and 180 states. Both the spread and total Brier-score difference intervals include zero; this does not establish an improvement. Frozen historical scores and pricing rules are unchanged. The official time-on-ice reports resolved shift discrepancies in games 2026020563 and 2026020565.
+
+### Previous releases
+
 ## December 20, 2026 · Goalie pull rankings
 
 [Open the rankings](https://davatt83.github.io/first-twenty-nhl/goalie-pull/#pull-times) or expand **Team rankings · Pull times, rates & empty nets** below the calculator. You can compare all 32 teams before entering a score. Each deficit shows the median time left, how many games contributed to that median, the pull percentage and the number of pulls out of known opportunities. On a phone, the rate is just below the time.
