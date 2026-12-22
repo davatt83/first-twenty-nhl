@@ -20870,18 +20870,198 @@
           "ga": 0
         }
       }
+    },
+    {
+      "id": "2026-12-21_CAR_VGK",
+      "gameId": "2026020589",
+      "date": "2026-12-21",
+      "away": "CAR",
+      "home": "VGK",
+      "hp1": 3,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8478499,
+          "name": "A. Hill"
+        },
+        "away": {
+          "id": 8483548,
+          "name": "B. Bussi"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8478499,
+          "sa": 12,
+          "ga": 0
+        },
+        "away": {
+          "id": 8483548,
+          "sa": 12,
+          "ga": 3
+        }
+      }
+    },
+    {
+      "id": "2026-12-21_CBJ_PHI",
+      "gameId": "2026020587",
+      "date": "2026-12-21",
+      "away": "CBJ",
+      "home": "PHI",
+      "hp1": 1,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8479361,
+          "name": "J. Woll"
+        },
+        "away": {
+          "id": 8475660,
+          "name": "C. Talbot"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8479361,
+          "sa": 5,
+          "ga": 0
+        },
+        "away": {
+          "id": 8475660,
+          "sa": 6,
+          "ga": 1
+        }
+      }
+    },
+    {
+      "id": "2026-12-21_STL_FLA",
+      "gameId": "2026020586",
+      "date": "2026-12-21",
+      "away": "STL",
+      "home": "FLA",
+      "hp1": 2,
+      "ap1": 3,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8474593,
+          "name": "J. Markstrom"
+        },
+        "away": {
+          "id": 8476412,
+          "name": "J. Binnington"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8474593,
+          "sa": 9,
+          "ga": 3
+        },
+        "away": {
+          "id": 8476412,
+          "sa": 14,
+          "ga": 2
+        }
+      }
+    },
+    {
+      "id": "2026-12-21_UTA_VAN",
+      "gameId": "2026020588",
+      "date": "2026-12-21",
+      "away": "UTA",
+      "home": "VAN",
+      "hp1": 1,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8482447,
+          "name": "L. Meriläinen"
+        },
+        "away": {
+          "id": 8478872,
+          "name": "K. Vejmelka"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8482447,
+          "sa": 9,
+          "ga": 0
+        },
+        "away": {
+          "id": 8478872,
+          "sa": 9,
+          "ga": 1
+        }
+      }
+    },
+    {
+      "id": "2026-12-21_WSH_TOR",
+      "gameId": "2026020585",
+      "date": "2026-12-21",
+      "away": "WSH",
+      "home": "TOR",
+      "hp1": 0,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8475683,
+          "name": "S. Bobrovsky"
+        },
+        "away": {
+          "id": 8480313,
+          "name": "L. Thompson"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8475683,
+          "sa": 10,
+          "ga": 0
+        },
+        "away": {
+          "id": 8480313,
+          "sa": 7,
+          "ga": 0
+        }
+      }
     }
   ],
   "meta": {
-    "checkedAt": "2026-12-21T20:51:49.528Z",
-    "checkedThrough": "2026-12-20",
-    "lastGameDate": "2026-12-20",
-    "verifiedGames": 584,
-    "officialFinalCount": 584,
-    "datesChecked": 83,
-    "daysExpected": 83,
-    "daysComplete": 83,
-    "newOrVerifiedRecords": 0,
+    "checkedAt": "2026-12-22T09:10:04.915Z",
+    "checkedThrough": "2026-12-21",
+    "lastGameDate": "2026-12-21",
+    "verifiedGames": 589,
+    "officialFinalCount": 589,
+    "datesChecked": 84,
+    "daysExpected": 84,
+    "daysComplete": 84,
+    "newOrVerifiedRecords": 5,
     "complete": true,
     "errors": []
   }
