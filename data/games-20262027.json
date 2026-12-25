@@ -21447,14 +21447,14 @@
     }
   ],
   "meta": {
-    "checkedAt": "2026-12-24T18:23:14.820Z",
-    "checkedThrough": "2026-12-23",
+    "checkedAt": "2026-12-25T16:14:04.747Z",
+    "checkedThrough": "2026-12-24",
     "lastGameDate": "2026-12-22",
     "verifiedGames": 600,
     "officialFinalCount": 600,
-    "datesChecked": 86,
-    "daysExpected": 86,
-    "daysComplete": 86,
+    "datesChecked": 87,
+    "daysExpected": 87,
+    "daysComplete": 87,
     "newOrVerifiedRecords": 0,
     "complete": true,
     "errors": []
