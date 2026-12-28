@@ -1,5 +1,36 @@
 # NHL Late Game Lab
 
+## December 27, 2026 · Goalie pulls and score changes
+
+**The two estimates under the prices answer different questions.** “Pull before next goal” means the trailing goalie comes out while the score is still unchanged, including a pull followed by a scoreless finish. “Any pull by end” includes every later tactical pull, even if the score changed first. The median uses only games with a pull.
+
+The history table uses the same definitions in both columns. The selected clock gives the closest historical comparison. The final ten minutes use the first eligible 5-on-5 check with both goalies in at that deficit, at 30-second intervals. The samples overlap. Each game counts once per column. Expand the game list for the starting score, pull clock and margin, and regulation final. The trailing team appears first. If the goalie had already returned, the record concerns the next pull.
+
+A pull after scoring and reducing the deficit counts as a separate outcome. Pulls after falling further behind and pulls after both teams score and restore the same gap get their own rows when observed. Unclear decisions are excluded from pull percentages. Known game results still count for the markets. The team rankings retain their existing question about the margin at the next pull, including restored margins.
+
+For New Jersey down three at 6:00, the verified sample through December 21 has three games. None had a pull before the next goal. New Jersey reduced the deficit to two before pulling in two games and kept its goalie in for the third. All three had another goal. The leader covered −3.5 in zero games. These are raw records against all opponents and both venues. They are too small to set a price on their own.
+
+### How the price changes
+
+The live engine (five-v2) still weights whole game histories and issues one fair price per market. It retains the five factors described below, including the pull-before-goal adjustment, time out of net, voluntary returns and scoring rates. The old version grouped all pulls after a goal. The new version separates games where the trailing team scored first from those where the leader scored first. Within each group it estimates how often the next pull came with a narrower, wider or restored deficit, or never happened. A later pull cannot give extra weight to the event of having already scored.
+
+For each first scorer, start with the shares of the four outcomes after adjusting for execution and return timing. Blend those shares with the corresponding team, coach and opponent counts using the existing 32-game prior. In a group with total matched weight n, the adjusted share for a category is (32 × starting share + matched weight in that category) / (32 + n). Absent paths are never created. The two groups each keep their total probability. The resulting weights are shared across spreads, totals, next goal, empty-net goals and timing. Unclear decisions retain their original market weight.
+
+The over counts each goal once. At 4–1, a goal by the trailing team clears Over 5.5. A subsequent empty-net goal makes it 5–2 and the leader still misses −3.5. Historical total records use the same number of additional goals required from the selected clock. They follow the chosen line and settlement rule even when a past game's starting score differs.
+
+### Validation and coverage
+
+The underlying game data and refresh timestamp are unchanged. The latest verified data cover 589 completed regular-season games through December 21. The weekly walk-forward comparison against five-v1 covered 3,997 states in 314 games from November 1 through December 21, with training through the preceding Monday. Each game had equal weight after averaging its states. Of these states, 1,697 were provisional.
+
+| Market | Previous Brier score | Revised Brier score |
+| --- | ---: | ---: |
+| Leader extends the margin | 0.208410 | 0.208483 |
+| At least one more regulation goal | 0.182135 | 0.182139 |
+
+Lower is better. Both changes are very small and both paired 95% intervals include zero. The replay provides no clear evidence of improved accuracy or a betting edge. The system checks 11,550 known pull observations across both seasons against the recorded pull deficit. Multiple clocks can belong to the same game.
+
+The source package keeps the December 20 monitoring window for five-v1 in five_v1_monitor.json and the December 21 snapshot in five_v1_validation_2026-12-21.json. The revised rules start their separate forward window December 28. The weekly and daily comparisons against the original pre-five-factor model remain in five_validation.json. The direct v1 versus v2 comparison is in sequence_validation.json. No validation score feeds into a live quote.
+
 ## December 22, 2026 update
 
 **589 completed regular-season games through December 21 (Toronto).** The 54 new games join all 535 previously accepted games, including all 184 through October 25. Updated 2026-12-22T09:07:09.306609+00:00. The official schedules, dated coaches, final scores, regulation endings, rosters and shifts were reconciled. For each addition both official time-on-ice reports were checked against the boxscore. Diagnostics are in `audit_2026-12-21/`.
