@@ -1,79 +1,10 @@
 {
   "source": "NHL official daily score endpoint",
   "timezone": "America/Toronto",
-  "fetchedAt": "2026-12-28T02:37:03.350Z",
-  "date": "2026-12-27",
-  "through": "2027-01-03",
+  "fetchedAt": "2026-12-28T19:45:38.903Z",
+  "date": "2026-12-28",
+  "through": "2027-01-04",
   "days": [
-    {
-      "date": "2026-12-27",
-      "games": [
-        {
-          "id": "2026020612",
-          "date": "2026-12-27",
-          "away": "PHI",
-          "home": "CHI",
-          "startUTC": "2026-12-27T20:00:00Z",
-          "status": "OFF",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020614",
-          "date": "2026-12-27",
-          "away": "NYR",
-          "home": "STL",
-          "startUTC": "2026-12-27T22:00:00Z",
-          "status": "OFF",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020613",
-          "date": "2026-12-27",
-          "away": "EDM",
-          "home": "CBJ",
-          "startUTC": "2026-12-27T23:00:00Z",
-          "status": "OFF",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020615",
-          "date": "2026-12-27",
-          "away": "DAL",
-          "home": "MTL",
-          "startUTC": "2026-12-28T00:00:00Z",
-          "status": "CRIT",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020616",
-          "date": "2026-12-27",
-          "away": "BOS",
-          "home": "NJD",
-          "startUTC": "2026-12-28T00:00:00Z",
-          "status": "CRIT",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020617",
-          "date": "2026-12-27",
-          "away": "OTT",
-          "home": "NYI",
-          "startUTC": "2026-12-28T00:00:00Z",
-          "status": "LIVE",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020618",
-          "date": "2026-12-27",
-          "away": "COL",
-          "home": "ANA",
-          "startUTC": "2026-12-28T01:00:00Z",
-          "status": "LIVE",
-          "scheduleState": "OK"
-        }
-      ],
-      "excluded": []
-    },
     {
       "date": "2026-12-28",
       "games": [
@@ -83,7 +14,7 @@
           "away": "VGK",
           "home": "MIN",
           "startUTC": "2026-12-28T19:00:00Z",
-          "status": "FUT",
+          "status": "LIVE",
           "scheduleState": "OK"
         },
         {
@@ -605,6 +536,75 @@
           "away": "VAN",
           "home": "SEA",
           "startUTC": "2027-01-04T01:00:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        }
+      ],
+      "excluded": []
+    },
+    {
+      "date": "2027-01-04",
+      "games": [
+        {
+          "id": "2026020674",
+          "date": "2027-01-04",
+          "away": "WPG",
+          "home": "BUF",
+          "startUTC": "2027-01-05T00:30:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020675",
+          "date": "2027-01-04",
+          "away": "CHI",
+          "home": "MTL",
+          "startUTC": "2027-01-05T00:30:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020676",
+          "date": "2027-01-04",
+          "away": "TOR",
+          "home": "WSH",
+          "startUTC": "2027-01-05T00:30:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020677",
+          "date": "2027-01-04",
+          "away": "DET",
+          "home": "DAL",
+          "startUTC": "2027-01-05T01:00:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020678",
+          "date": "2027-01-04",
+          "away": "VGK",
+          "home": "COL",
+          "startUTC": "2027-01-05T02:00:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020679",
+          "date": "2027-01-04",
+          "away": "PHI",
+          "home": "LAK",
+          "startUTC": "2027-01-05T03:00:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020680",
+          "date": "2027-01-04",
+          "away": "NJD",
+          "home": "SJS",
+          "startUTC": "2027-01-05T03:00:00Z",
           "status": "FUT",
           "scheduleState": "OK"
         }

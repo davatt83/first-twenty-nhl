@@ -21839,18 +21839,270 @@
           "ga": 0
         }
       }
+    },
+    {
+      "id": "2026-12-27_BOS_NJD",
+      "gameId": "2026020616",
+      "date": "2026-12-27",
+      "away": "BOS",
+      "home": "NJD",
+      "hp1": 1,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8474596,
+          "name": "J. Allen"
+        },
+        "away": {
+          "id": 8480022,
+          "name": "M. DiPietro"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8474596,
+          "sa": 7,
+          "ga": 1
+        },
+        "away": {
+          "id": 8480022,
+          "sa": 12,
+          "ga": 1
+        }
+      }
+    },
+    {
+      "id": "2026-12-27_COL_ANA",
+      "gameId": "2026020618",
+      "date": "2026-12-27",
+      "away": "COL",
+      "home": "ANA",
+      "hp1": 1,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8478024,
+          "name": "V. Husso"
+        },
+        "away": {
+          "id": 8475809,
+          "name": "S. Wedgewood"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8478024,
+          "sa": 12,
+          "ga": 0
+        },
+        "away": {
+          "id": 8475809,
+          "sa": 11,
+          "ga": 1
+        }
+      }
+    },
+    {
+      "id": "2026-12-27_DAL_MTL",
+      "gameId": "2026020615",
+      "date": "2026-12-27",
+      "away": "DAL",
+      "home": "MTL",
+      "hp1": 1,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8484170,
+          "name": "J. Fowler"
+        },
+        "away": {
+          "id": 8479979,
+          "name": "J. Oettinger"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8484170,
+          "sa": 6,
+          "ga": 1
+        },
+        "away": {
+          "id": 8479979,
+          "sa": 9,
+          "ga": 1
+        }
+      }
+    },
+    {
+      "id": "2026-12-27_EDM_CBJ",
+      "gameId": "2026020613",
+      "date": "2026-12-27",
+      "away": "EDM",
+      "home": "CBJ",
+      "hp1": 1,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8475660,
+          "name": "C. Talbot"
+        },
+        "away": {
+          "id": 8482221,
+          "name": "D. Levi"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8475660,
+          "sa": 7,
+          "ga": 1
+        },
+        "away": {
+          "id": 8482221,
+          "sa": 13,
+          "ga": 1
+        }
+      }
+    },
+    {
+      "id": "2026-12-27_NYR_STL",
+      "gameId": "2026020614",
+      "date": "2026-12-27",
+      "away": "NYR",
+      "home": "STL",
+      "hp1": 0,
+      "ap1": 2,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8480981,
+          "name": "J. Hofer"
+        },
+        "away": {
+          "id": 8476914,
+          "name": "J. Korpisalo"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8480981,
+          "sa": 9,
+          "ga": 2
+        },
+        "away": {
+          "id": 8476914,
+          "sa": 6,
+          "ga": 0
+        }
+      }
+    },
+    {
+      "id": "2026-12-27_OTT_NYI",
+      "gameId": "2026020617",
+      "date": "2026-12-27",
+      "away": "OTT",
+      "home": "NYI",
+      "hp1": 0,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8473575,
+          "name": "S. Varlamov"
+        },
+        "away": {
+          "id": 8476999,
+          "name": "L. Ullmark"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8473575,
+          "sa": 12,
+          "ga": 1
+        },
+        "away": {
+          "id": 8476999,
+          "sa": 6,
+          "ga": 0
+        }
+      }
+    },
+    {
+      "id": "2026-12-27_PHI_CHI",
+      "gameId": "2026020612",
+      "date": "2026-12-27",
+      "away": "PHI",
+      "home": "CHI",
+      "hp1": 0,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8481519,
+          "name": "S. Knight"
+        },
+        "away": {
+          "id": 8479361,
+          "name": "J. Woll"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8481519,
+          "sa": 7,
+          "ga": 0
+        },
+        "away": {
+          "id": 8479361,
+          "sa": 7,
+          "ga": 0
+        }
+      }
     }
   ],
   "meta": {
-    "checkedAt": "2026-12-28T02:36:54.452Z",
-    "checkedThrough": "2026-12-26",
-    "lastGameDate": "2026-12-26",
-    "verifiedGames": 611,
-    "officialFinalCount": 611,
-    "datesChecked": 89,
-    "daysExpected": 89,
-    "daysComplete": 89,
-    "newOrVerifiedRecords": 0,
+    "checkedAt": "2026-12-28T19:45:38.719Z",
+    "checkedThrough": "2026-12-27",
+    "lastGameDate": "2026-12-27",
+    "verifiedGames": 618,
+    "officialFinalCount": 618,
+    "datesChecked": 90,
+    "daysExpected": 90,
+    "daysComplete": 90,
+    "newOrVerifiedRecords": 7,
     "complete": true,
     "errors": []
   }
