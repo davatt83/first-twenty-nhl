@@ -1,7 +1,7 @@
 {
   "source": "NHL official daily score endpoint",
   "timezone": "America/Toronto",
-  "fetchedAt": "2026-12-28T19:45:38.903Z",
+  "fetchedAt": "2026-12-28T22:02:06.734Z",
   "date": "2026-12-28",
   "through": "2027-01-04",
   "days": [
@@ -14,7 +14,7 @@
           "away": "VGK",
           "home": "MIN",
           "startUTC": "2026-12-28T19:00:00Z",
-          "status": "LIVE",
+          "status": "FINAL",
           "scheduleState": "OK"
         },
         {
