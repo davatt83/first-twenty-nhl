@@ -1,5 +1,13 @@
 # NHL Late Game Lab
 
+## December 29, 2026 update
+
+**625 completed 2026–27 regular-season games through December 28 (Toronto).** This refresh adds 36 games and retains all 589 previously accepted games, including the 184 through October 25. Updated 2026-12-29T09:08:56.094382+00:00. All 91 official daily schedules were reconciled. The boxscores, play-by-play, rosters, regulation endings and dated coach assignments were checked. Both official time-on-ice reports were reconciled to the boxscore for each new game. Games requiring shift corrections: 2026020590, 2026020592, 2026020611, 2026020614, 2026020616, 2026020622, 2026020624. Season diagnostics and source evidence are in `audit_2026-12-28/`.
+
+The 2026–27 season contributes 7,929 model states from 541 qualifying games and 481 screened pulls. Both empty-net rankings and the descriptive opponent adjustment cover December 28. The pre-pull five-v2 model and pricing rules are unchanged. Frozen historical validation scores are unchanged. Weekly forward monitoring is separate: v1 from December 20 (44 games) and v2 from December 28 (5 games). Neither a short monitoring window nor descriptive rankings establish predictive improvement.
+
+### Previous releases
+
 ## December 27, 2026 · Goalie pulls and score changes
 
 **The two estimates under the prices answer different questions.** “Pull before next goal” means the trailing goalie comes out while the score is still unchanged, including a pull followed by a scoreless finish. “Any pull by end” includes every later tactical pull, even if the score changed first. The median uses only games with a pull.
