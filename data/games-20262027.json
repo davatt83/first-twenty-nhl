@@ -22091,18 +22091,270 @@
           "ga": 0
         }
       }
+    },
+    {
+      "id": "2026-12-28_DET_BUF",
+      "gameId": "2026020620",
+      "date": "2026-12-28",
+      "away": "DET",
+      "home": "BUF",
+      "hp1": 0,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8481551,
+          "name": "C. Ellis"
+        },
+        "away": {
+          "id": 8485545,
+          "name": "M. Postava"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8481551,
+          "sa": 7,
+          "ga": 0
+        },
+        "away": {
+          "id": 8485545,
+          "sa": 11,
+          "ga": 0
+        }
+      }
+    },
+    {
+      "id": "2026-12-28_EDM_WSH",
+      "gameId": "2026020622",
+      "date": "2026-12-28",
+      "away": "EDM",
+      "home": "WSH",
+      "hp1": 2,
+      "ap1": 2,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8480313,
+          "name": "L. Thompson"
+        },
+        "away": {
+          "id": 8477465,
+          "name": "T. Jarry"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8480313,
+          "sa": 10,
+          "ga": 2
+        },
+        "away": {
+          "id": 8477465,
+          "sa": 12,
+          "ga": 2
+        }
+      }
+    },
+    {
+      "id": "2026-12-28_LAK_VAN",
+      "gameId": "2026020625",
+      "date": "2026-12-28",
+      "away": "LAK",
+      "home": "VAN",
+      "hp1": 2,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8480947,
+          "name": "K. Lankinen"
+        },
+        "away": {
+          "id": 8476341,
+          "name": "A. Forsberg"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8480947,
+          "sa": 10,
+          "ga": 1
+        },
+        "away": {
+          "id": 8476341,
+          "sa": 7,
+          "ga": 2
+        }
+      }
+    },
+    {
+      "id": "2026-12-28_NSH_FLA",
+      "gameId": "2026020621",
+      "date": "2026-12-28",
+      "away": "NSH",
+      "home": "FLA",
+      "hp1": 0,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8481033,
+          "name": "A. Schmid"
+        },
+        "away": {
+          "id": 8481020,
+          "name": "J. Annunen"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8481033,
+          "sa": 10,
+          "ga": 0
+        },
+        "away": {
+          "id": 8481020,
+          "sa": 12,
+          "ga": 0
+        }
+      }
+    },
+    {
+      "id": "2026-12-28_SJS_WPG",
+      "gameId": "2026020624",
+      "date": "2026-12-28",
+      "away": "SJS",
+      "home": "WPG",
+      "hp1": 0,
+      "ap1": 3,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8479973,
+          "name": "S. Skinner"
+        },
+        "away": {
+          "id": 8477968,
+          "name": "A. Nedeljkovic"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8479973,
+          "sa": 7,
+          "ga": 3
+        },
+        "away": {
+          "id": 8477968,
+          "sa": 12,
+          "ga": 0
+        }
+      }
+    },
+    {
+      "id": "2026-12-28_TBL_CAR",
+      "gameId": "2026020623",
+      "date": "2026-12-28",
+      "away": "TBL",
+      "home": "CAR",
+      "hp1": 2,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8481611,
+          "name": "P. Kochetkov"
+        },
+        "away": {
+          "id": 8476883,
+          "name": "A. Vasilevskiy"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8481611,
+          "sa": 2,
+          "ga": 0
+        },
+        "away": {
+          "id": 8476883,
+          "sa": 9,
+          "ga": 2
+        }
+      }
+    },
+    {
+      "id": "2026-12-28_VGK_MIN",
+      "gameId": "2026020619",
+      "date": "2026-12-28",
+      "away": "VGK",
+      "home": "MIN",
+      "hp1": 1,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8479406,
+          "name": "F. Gustavsson"
+        },
+        "away": {
+          "id": 8479394,
+          "name": "C. Hart"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8479406,
+          "sa": 5,
+          "ga": 0
+        },
+        "away": {
+          "id": 8479394,
+          "sa": 9,
+          "ga": 1
+        }
+      }
     }
   ],
   "meta": {
-    "checkedAt": "2026-12-28T22:02:06.346Z",
-    "checkedThrough": "2026-12-27",
-    "lastGameDate": "2026-12-27",
-    "verifiedGames": 618,
-    "officialFinalCount": 618,
-    "datesChecked": 90,
-    "daysExpected": 90,
-    "daysComplete": 90,
-    "newOrVerifiedRecords": 0,
+    "checkedAt": "2026-12-29T09:13:16.754Z",
+    "checkedThrough": "2026-12-28",
+    "lastGameDate": "2026-12-28",
+    "verifiedGames": 625,
+    "officialFinalCount": 625,
+    "datesChecked": 91,
+    "daysExpected": 91,
+    "daysComplete": 91,
+    "newOrVerifiedRecords": 7,
     "complete": true,
     "errors": []
   }
