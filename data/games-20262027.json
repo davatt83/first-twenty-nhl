@@ -22738,18 +22738,197 @@
           "ga": 1
         }
       }
+    },
+    {
+      "id": "2026-12-30_BUF_FLA",
+      "gameId": "2026020638",
+      "date": "2026-12-30",
+      "away": "BUF",
+      "home": "FLA",
+      "hp1": 1,
+      "ap1": 3,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8474593,
+          "name": "J. Markstrom"
+        },
+        "away": {
+          "id": 8480045,
+          "name": "U. Luukkonen"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8474593,
+          "sa": 17,
+          "ga": 3
+        },
+        "away": {
+          "id": 8480045,
+          "sa": 17,
+          "ga": 1
+        }
+      }
+    },
+    {
+      "id": "2026-12-30_EDM_BOS",
+      "gameId": "2026020639",
+      "date": "2026-12-30",
+      "away": "EDM",
+      "home": "BOS",
+      "hp1": 1,
+      "ap1": 2,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8480022,
+          "name": "M. DiPietro"
+        },
+        "away": {
+          "id": 8482221,
+          "name": "D. Levi"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8480022,
+          "sa": 6,
+          "ga": 2
+        },
+        "away": {
+          "id": 8482221,
+          "sa": 9,
+          "ga": 1
+        }
+      }
+    },
+    {
+      "id": "2026-12-30_SEA_VAN",
+      "gameId": "2026020640",
+      "date": "2026-12-30",
+      "away": "SEA",
+      "home": "VAN",
+      "hp1": 2,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8482447,
+          "name": "L. Meriläinen"
+        },
+        "away": {
+          "id": 8478916,
+          "name": "J. Daccord"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8482447,
+          "sa": 7,
+          "ga": 0
+        },
+        "away": {
+          "id": 8478916,
+          "sa": 9,
+          "ga": 2
+        }
+      }
+    },
+    {
+      "id": "2026-12-30_TOR_LAK",
+      "gameId": "2026020641",
+      "date": "2026-12-30",
+      "away": "TOR",
+      "home": "LAK",
+      "hp1": 0,
+      "ap1": 2,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8476341,
+          "name": "A. Forsberg"
+        },
+        "away": {
+          "id": 8475683,
+          "name": "S. Bobrovsky"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8476341,
+          "sa": 11,
+          "ga": 2
+        },
+        "away": {
+          "id": 8475683,
+          "sa": 6,
+          "ga": 0
+        }
+      }
+    },
+    {
+      "id": "2026-12-30_WSH_NYI",
+      "gameId": "2026020637",
+      "date": "2026-12-30",
+      "away": "WSH",
+      "home": "NYI",
+      "hp1": 0,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8478009,
+          "name": "I. Sorokin"
+        },
+        "away": {
+          "id": 8480313,
+          "name": "L. Thompson"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8478009,
+          "sa": 13,
+          "ga": 0
+        },
+        "away": {
+          "id": 8480313,
+          "sa": 8,
+          "ga": 0
+        }
+      }
     }
   ],
   "meta": {
-    "checkedAt": "2026-12-30T19:07:36.315Z",
-    "checkedThrough": "2026-12-29",
-    "lastGameDate": "2026-12-29",
-    "verifiedGames": 636,
-    "officialFinalCount": 636,
-    "datesChecked": 92,
-    "daysExpected": 92,
-    "daysComplete": 92,
-    "newOrVerifiedRecords": 0,
+    "checkedAt": "2026-12-31T16:59:13.886Z",
+    "checkedThrough": "2026-12-30",
+    "lastGameDate": "2026-12-30",
+    "verifiedGames": 641,
+    "officialFinalCount": 641,
+    "datesChecked": 93,
+    "daysExpected": 93,
+    "daysComplete": 93,
+    "newOrVerifiedRecords": 5,
     "complete": true,
     "errors": []
   }
