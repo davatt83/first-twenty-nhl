@@ -1,61 +1,10 @@
 {
   "source": "NHL official daily score endpoint",
   "timezone": "America/Toronto",
-  "fetchedAt": "2027-01-01T19:31:13.364Z",
-  "date": "2027-01-01",
-  "through": "2027-01-08",
+  "fetchedAt": "2027-01-02T15:58:56.100Z",
+  "date": "2027-01-02",
+  "through": "2027-01-09",
   "days": [
-    {
-      "date": "2027-01-01",
-      "games": [
-        {
-          "id": "2026020650",
-          "date": "2027-01-01",
-          "away": "FLA",
-          "home": "NSH",
-          "startUTC": "2027-01-01T19:00:00Z",
-          "status": "LIVE",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020651",
-          "date": "2027-01-01",
-          "away": "BOS",
-          "home": "CHI",
-          "startUTC": "2027-01-01T20:00:00Z",
-          "status": "PRE",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020652",
-          "date": "2027-01-01",
-          "away": "NJD",
-          "home": "ANA",
-          "startUTC": "2027-01-01T21:00:00Z",
-          "status": "FUT",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020653",
-          "date": "2027-01-01",
-          "away": "PHI",
-          "home": "SJS",
-          "startUTC": "2027-01-01T21:00:00Z",
-          "status": "FUT",
-          "scheduleState": "OK"
-        },
-        {
-          "id": "2026020654",
-          "date": "2027-01-01",
-          "away": "MIN",
-          "home": "PIT",
-          "startUTC": "2027-01-01T23:00:00Z",
-          "status": "FUT",
-          "scheduleState": "OK"
-        }
-      ],
-      "excluded": []
-    },
     {
       "date": "2027-01-02",
       "games": [
@@ -578,6 +527,129 @@
           "away": "WSH",
           "home": "SJS",
           "startUTC": "2027-01-09T03:00:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        }
+      ],
+      "excluded": []
+    },
+    {
+      "date": "2027-01-09",
+      "games": [
+        {
+          "id": "2026020709",
+          "date": "2027-01-09",
+          "away": "CHI",
+          "home": "NJD",
+          "startUTC": "2027-01-09T17:00:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020710",
+          "date": "2027-01-09",
+          "away": "TBL",
+          "home": "CGY",
+          "startUTC": "2027-01-09T20:30:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020711",
+          "date": "2027-01-09",
+          "away": "NYI",
+          "home": "EDM",
+          "startUTC": "2027-01-09T20:30:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020712",
+          "date": "2027-01-09",
+          "away": "CAR",
+          "home": "BUF",
+          "startUTC": "2027-01-10T00:00:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020713",
+          "date": "2027-01-09",
+          "away": "PHI",
+          "home": "TOR",
+          "startUTC": "2027-01-10T00:00:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020714",
+          "date": "2027-01-09",
+          "away": "PIT",
+          "home": "MTL",
+          "startUTC": "2027-01-10T00:00:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020715",
+          "date": "2027-01-09",
+          "away": "BOS",
+          "home": "DET",
+          "startUTC": "2027-01-10T00:00:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020716",
+          "date": "2027-01-09",
+          "away": "UTA",
+          "home": "WPG",
+          "startUTC": "2027-01-10T00:00:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020717",
+          "date": "2027-01-09",
+          "away": "NSH",
+          "home": "MIN",
+          "startUTC": "2027-01-10T01:00:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020718",
+          "date": "2027-01-09",
+          "away": "DAL",
+          "home": "LAK",
+          "startUTC": "2027-01-10T02:00:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020719",
+          "date": "2027-01-09",
+          "away": "FLA",
+          "home": "VAN",
+          "startUTC": "2027-01-10T03:00:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020720",
+          "date": "2027-01-09",
+          "away": "SEA",
+          "home": "VGK",
+          "startUTC": "2027-01-10T03:00:00Z",
+          "status": "FUT",
+          "scheduleState": "OK"
+        },
+        {
+          "id": "2026020721",
+          "date": "2027-01-09",
+          "away": "NYR",
+          "home": "SJS",
+          "startUTC": "2027-01-10T03:00:00Z",
           "status": "FUT",
           "scheduleState": "OK"
         }

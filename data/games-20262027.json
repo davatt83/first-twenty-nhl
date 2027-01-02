@@ -23205,18 +23205,197 @@
           "ga": 2
         }
       }
+    },
+    {
+      "id": "2027-01-01_BOS_CHI",
+      "gameId": "2026020651",
+      "date": "2027-01-01",
+      "away": "BOS",
+      "home": "CHI",
+      "hp1": 0,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8482123,
+          "name": "D. Commesso"
+        },
+        "away": {
+          "id": 8480280,
+          "name": "J. Swayman"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8482123,
+          "sa": 7,
+          "ga": 0
+        },
+        "away": {
+          "id": 8480280,
+          "sa": 7,
+          "ga": 0
+        }
+      }
+    },
+    {
+      "id": "2027-01-01_FLA_NSH",
+      "gameId": "2026020650",
+      "date": "2027-01-01",
+      "away": "FLA",
+      "home": "NSH",
+      "hp1": 3,
+      "ap1": 2,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8481020,
+          "name": "J. Annunen"
+        },
+        "away": {
+          "id": 8481033,
+          "name": "A. Schmid"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8481020,
+          "sa": 12,
+          "ga": 2
+        },
+        "away": {
+          "id": 8481033,
+          "sa": 10,
+          "ga": 3
+        }
+      }
+    },
+    {
+      "id": "2027-01-01_MIN_PIT",
+      "gameId": "2026020654",
+      "date": "2027-01-01",
+      "away": "MIN",
+      "home": "PIT",
+      "hp1": 2,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8483703,
+          "name": "S. Murashov"
+        },
+        "away": {
+          "id": 8482661,
+          "name": "J. Wallstedt"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8483703,
+          "sa": 10,
+          "ga": 1
+        },
+        "away": {
+          "id": 8482661,
+          "sa": 9,
+          "ga": 2
+        }
+      }
+    },
+    {
+      "id": "2027-01-01_NJD_ANA",
+      "gameId": "2026020652",
+      "date": "2027-01-01",
+      "away": "NJD",
+      "home": "ANA",
+      "hp1": 0,
+      "ap1": 0,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8476316,
+          "name": "L. Brossoit"
+        },
+        "away": {
+          "id": 8476945,
+          "name": "C. Hellebuyck"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8476316,
+          "sa": 11,
+          "ga": 0
+        },
+        "away": {
+          "id": 8476945,
+          "sa": 7,
+          "ga": 0
+        }
+      }
+    },
+    {
+      "id": "2027-01-01_PHI_SJS",
+      "gameId": "2026020653",
+      "date": "2027-01-01",
+      "away": "PHI",
+      "home": "SJS",
+      "hp1": 0,
+      "ap1": 1,
+      "source": "nhl-official",
+      "sourceMethods": [
+        "score",
+        "gamecenter"
+      ],
+      "starters": {
+        "home": {
+          "id": 8477968,
+          "name": "A. Nedeljkovic"
+        },
+        "away": {
+          "id": 8479361,
+          "name": "J. Woll"
+        }
+      },
+      "goalieShots": {
+        "home": {
+          "id": 8477968,
+          "sa": 11,
+          "ga": 1
+        },
+        "away": {
+          "id": 8479361,
+          "sa": 1,
+          "ga": 0
+        }
+      }
     }
   ],
   "meta": {
-    "checkedAt": "2027-01-01T19:31:13.110Z",
-    "checkedThrough": "2026-12-31",
-    "lastGameDate": "2026-12-31",
-    "verifiedGames": 649,
-    "officialFinalCount": 649,
-    "datesChecked": 94,
-    "daysExpected": 94,
-    "daysComplete": 94,
-    "newOrVerifiedRecords": 0,
+    "checkedAt": "2027-01-02T15:58:55.481Z",
+    "checkedThrough": "2027-01-01",
+    "lastGameDate": "2027-01-01",
+    "verifiedGames": 654,
+    "officialFinalCount": 654,
+    "datesChecked": 95,
+    "daysExpected": 95,
+    "daysComplete": 95,
+    "newOrVerifiedRecords": 5,
     "complete": true,
     "errors": []
   }
